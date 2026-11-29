@@ -134,7 +134,19 @@ class SiteTest(unittest.TestCase):
             for attrs in tracked
             if attrs["data-track"] == "begin_checkout" and attrs.get("data-billing") == "annual"
         }
-        self.assertEqual(checkout_plans, {"personal", "couple", "family", "business"})
+        self.assertEqual(checkout_plans, {"personal", "couple", "family"})
+        monthly_checkout_plans = {
+            attrs.get("data-plan")
+            for attrs in tracked
+            if attrs["data-track"] == "begin_checkout" and attrs.get("data-billing") == "monthly"
+        }
+        self.assertEqual(monthly_checkout_plans, {"personal", "couple", "family"})
+        all_checkout_plans = {
+            attrs.get("data-plan")
+            for attrs in tracked
+            if attrs["data-track"] == "begin_checkout"
+        }
+        self.assertNotIn("business", all_checkout_plans)
 
         # Preserve privacy.html contract: no third-party scripts loaded anywhere on the site.
         for page, elements in self.pages.items():
@@ -143,6 +155,17 @@ class SiteTest(unittest.TestCase):
                     src = urlsplit(attrs["src"])
                     with self.subTest(page=page, src=attrs["src"]):
                         self.assertFalse(src.scheme or src.netloc)
+
+    def test_business_plan_is_annual_only(self):
+        for page in ("pricing.html", "compare.html"):
+            text = (ROOT / page).read_text(encoding="utf-8")
+            with self.subTest(page=page):
+                self.assertIn("annual only", text.lower())
+                self.assertNotIn("$9.99 per user/mo", text)
+                self.assertNotIn("$9.99/mo per user", text)
+        founders_text = (ROOT / "founders.html").read_text(encoding="utf-8")
+        self.assertNotIn("Request Business", founders_text)
+        self.assertNotIn('data-plan="business"', founders_text)
 
     def test_support_email_linked_and_no_ky_contact(self):
         for page, elements in self.pages.items():
