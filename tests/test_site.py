@@ -163,6 +163,12 @@ class SiteTest(unittest.TestCase):
                 self.assertIn("annual only", text.lower())
                 self.assertNotIn("$9.99 per user/mo", text)
                 self.assertNotIn("$9.99/mo per user", text)
+        pricing_text = (ROOT / "pricing.html").read_text(encoding="utf-8")
+        monthly_table = pricing_text.split('class="limits-table plan-table plan-table-monthly"', 1)[1].split("</table>", 1)[0]
+        for plan in ("Personal", "Couple", "Family"):
+            self.assertIn(plan, monthly_table)
+        for excluded in ("Business", "Enterprise"):
+            self.assertNotIn(excluded, monthly_table)
         founders_text = (ROOT / "founders.html").read_text(encoding="utf-8")
         self.assertNotIn("Request Business", founders_text)
         self.assertNotIn('data-plan="business"', founders_text)

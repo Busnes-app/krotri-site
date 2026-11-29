@@ -977,6 +977,12 @@ html[data-theme="dark"] .rail-theme .theme-icon-sun { display: block; }
 #billing-annual:checked ~ .founders-table a.button.price-annual,
 #billing-monthly:checked ~ .founders-table a.button.price-monthly { display: inline-flex; }
 
+.plan-table-annual, .plan-table-monthly { display: none; }
+#billing-annual:checked ~ .plan-table-annual,
+#billing-monthly:checked ~ .plan-table-monthly { display: table; }
+.plan-table-monthly tbody th, .plan-table-monthly td { width: 25%; }
+.plan-table-monthly td[colspan] { width: auto; }
+
 /* Founders landing page components (flat Nord Parts Diagram system). */
 .founders-banner {
   padding-inline: clamp(1.25rem, 4vw, 4rem);
@@ -1411,6 +1417,10 @@ details p {
 
 @media (max-width: 47.99rem) {
   .limits-table, .limits-table tbody, .limits-table tr, .limits-table th, .limits-table td { display: block; width: auto; }
+  #billing-annual:checked ~ .plan-table-annual,
+  #billing-monthly:checked ~ .plan-table-monthly { display: block; }
+  #billing-annual:checked ~ .plan-table-monthly,
+  #billing-monthly:checked ~ .plan-table-annual { display: none; }
   .limits-table thead, .limits-table td:empty { display: none; }
   .limits-table tbody th, .limits-table td { width: auto; padding: 0; border: 0; }
   .limits-table tbody tr { display: grid; gap: 0.75rem; padding-block: 1.5rem; border-top: 1px solid var(--line); }
