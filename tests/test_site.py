@@ -1,0 +1,230 @@
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class SiteParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.elements = []
+
+    def handle_starttag(self, tag, attrs):
+        self.elements.append((tag, dict(attrs)))
+
+
+class SiteTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.pages = {}
+        for path in sorted(ROOT.glob("*.html")):
+            parser = SiteParser()
+            parser.feed(path.read_text(encoding="utf-8"))
+            parser.close()
+            cls.pages[path.name] = parser.elements
+        cls.elements = cls.pages["index.html"]
+        cls.links = [attrs["href"] for tag, attrs in cls.elements if tag == "a"]
+
+    def test_internal_links_match_unique_targets(self):
+        page_ids = {}
+        for page, elements in self.pages.items():
+            ids = [attrs["id"] for _, attrs in elements if "id" in attrs]
+            self.assertEqual(len(ids), len(set(ids)), page)
+            page_ids[page] = set(ids)
+        for page, elements in self.pages.items():
+            for link in [attrs["href"] for tag, attrs in elements if tag == "a"]:
+                target = urlsplit(link)
+                if target.scheme or target.netloc:
+                    continue
+                with self.subTest(page=page, link=link):
+                    if page == "404.html" and target.path:
+                        self.assertTrue(target.path.startswith("/"), "404.html links must be root-relative")
+                    rel_path = target.path.lstrip("/")
+                    if target.path == "/":
+                        rel_path = "index.html"
+                    if rel_path:
+                        self.assertTrue((ROOT / rel_path).is_file())
+                    if target.fragment:
+                        self.assertIn(target.fragment, page_ids[rel_path or page])
+        self.assertGreaterEqual(self.links.count("#signup"), 2)
+        self.assertIn("pricing.html", self.links)
+
+    def test_page_assets_exist(self):
+        assets = []
+        for page, elements in self.pages.items():
+            for tag, attrs in elements:
+                if tag in ("img", "script") and "src" in attrs:
+                    assets.append((page, attrs["src"]))
+                elif tag == "source" and "srcset" in attrs:
+                    assets.append((page, attrs["srcset"]))
+                elif tag == "link" and attrs.get("rel") != "canonical" and "href" in attrs:
+                    assets.append((page, attrs["href"]))
+        for page, asset in assets:
+            with self.subTest(page=page, asset=asset):
+                if page == "404.html":
+                    self.assertTrue(asset.startswith("/"), "404.html assets must be root-relative")
+                rel_asset = asset.lstrip("/")
+                self.assertGreater((ROOT / rel_asset).stat().st_size, 0)
+
+    def test_canonical_urls_use_zentri_me(self):
+        for page, elements in self.pages.items():
+            with self.subTest(page=page):
+                urls = [attrs["href"] for tag, attrs in elements if tag == "link" and attrs.get("rel") == "canonical"]
+                if page == "404.html":
+                    self.assertEqual(urls, [])
+                    robots = [
+                        attrs["content"]
+                        for tag, attrs in elements
+                        if tag == "meta" and attrs.get("name") == "robots"
+                    ]
+                    self.assertTrue(any("noindex" in value for value in robots))
+                    continue
+                path = "" if page == "index.html" else page
+                self.assertEqual(urls, [f"https://zentri.me/{path}"])
+
+    def test_hosting_choices_have_labels_and_a_default(self):
+        choices = [
+            attrs for tag, attrs in self.elements
+            if tag == "input" and attrs.get("type") == "radio" and attrs.get("name") == "hosting"
+        ]
+        self.assertEqual({attrs["id"] for attrs in choices}, {"hosting-zentri", "hosting-self"})
+        self.assertEqual([attrs["id"] for attrs in choices if "checked" in attrs], ["hosting-zentri"])
+        labels = {attrs.get("for") for tag, attrs in self.elements if tag == "label"}
+        self.assertTrue(all(attrs["id"] in labels for attrs in choices))
+
+    def test_legal_pages_are_linked_and_indexable(self):
+        for page in ("privacy.html", "refund.html", "eula.html"):
+            with self.subTest(page=page):
+                self.assertIn(page, self.links)
+                robots = [
+                    attrs["content"]
+                    for tag, attrs in self.pages[page]
+                    if tag == "meta" and attrs.get("name") == "robots"
+                ]
+                self.assertFalse(any("noindex" in value.split(", ") for value in robots))
+
+    def test_billing_choices_default_to_annual(self):
+        for page in ("pricing.html", "founders.html"):
+            with self.subTest(page=page):
+                elements = self.pages[page]
+                choices = [
+                    attrs for tag, attrs in elements
+                    if tag == "input" and attrs.get("type") == "radio" and attrs.get("name") == "billing"
+                ]
+                self.assertEqual({attrs["id"] for attrs in choices}, {"billing-annual", "billing-monthly"})
+                self.assertEqual([attrs["id"] for attrs in choices if "checked" in attrs], ["billing-annual"])
+                labels = {attrs.get("for") for tag, attrs in elements if tag == "label"}
+                self.assertTrue(all(attrs["id"] in labels for attrs in choices))
+
+    def test_founders_page_linked_and_hooks_wired(self):
+        for page in ("index.html", "pricing.html", "compare.html"):
+            hrefs = [attrs["href"] for tag, attrs in self.pages[page] if tag == "a"]
+            with self.subTest(page=page):
+                self.assertIn("founders.html", hrefs)
+
+        founders = self.pages["founders.html"]
+        self.assertIn(("body", {"class": "has-rail", "data-page": "founders"}), founders)
+        tracked = [attrs for _, attrs in founders if "data-track" in attrs]
+        self.assertTrue(any(attrs["data-track"] == "click_live_demo" for attrs in tracked))
+        checkout_plans = {
+            attrs.get("data-plan")
+            for attrs in tracked
+            if attrs["data-track"] == "begin_checkout" and attrs.get("data-billing") == "annual"
+        }
+        self.assertEqual(checkout_plans, {"personal", "couple", "family", "business"})
+
+        # Preserve privacy.html contract: no third-party scripts loaded anywhere on the site.
+        for page, elements in self.pages.items():
+            for tag, attrs in elements:
+                if tag == "script" and "src" in attrs:
+                    src = urlsplit(attrs["src"])
+                    with self.subTest(page=page, src=attrs["src"]):
+                        self.assertFalse(src.scheme or src.netloc)
+
+    def test_support_email_linked_and_no_ky_contact(self):
+        for page, elements in self.pages.items():
+            hrefs = [attrs["href"] for tag, attrs in elements if tag == "a"]
+            with self.subTest(page=page, check="support"):
+                self.assertIn("mailto:support@zentri.me", hrefs)
+            with self.subTest(page=page, check="abuse"):
+                self.assertIn("mailto:abuse@zentri.me", hrefs)
+            for href in hrefs:
+                with self.subTest(page=page, href=href):
+                    link = urlsplit(href)
+                    self.assertNotEqual((link.scheme, link.path), ("mailto", "hello@busnes.app"))
+                    self.assertNotEqual(link.netloc, "id.zentri.me")
+
+    def test_live_seo_security_and_github_pages_files(self):
+        self.assertEqual((ROOT / "CNAME").read_text(encoding="utf-8").strip(), "zentri.me")
+        self.assertTrue((ROOT / ".nojekyll").is_file())
+        self.assertGreater((ROOT / "favicon.ico").stat().st_size, 0)
+        self.assertGreater((ROOT / "assets/og-card.png").stat().st_size, 0)
+
+        robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+        self.assertIn("Sitemap: https://zentri.me/sitemap.xml", robots)
+
+        sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        for page in self.pages:
+            if page == "404.html":
+                self.assertNotIn("404.html", sitemap)
+                continue
+            expected_url = "https://zentri.me/" if page == "index.html" else f"https://zentri.me/{page}"
+            with self.subTest(sitemap_url=expected_url):
+                self.assertIn(f"<loc>{expected_url}</loc>", sitemap)
+
+        security_txt = (ROOT / ".well-known/security.txt").read_text(encoding="utf-8")
+        self.assertIn("mailto:abuse@zentri.me", security_txt)
+        self.assertIn("https://zentri.me/.well-known/security.txt", security_txt)
+
+        for page, elements in self.pages.items():
+            with self.subTest(page=page):
+                descriptions = [
+                    attrs.get("content", "")
+                    for tag, attrs in elements
+                    if tag == "meta" and attrs.get("name") == "description"
+                ]
+                self.assertTrue(descriptions and descriptions[0].strip())
+                csp = [
+                    attrs.get("content", "")
+                    for tag, attrs in elements
+                    if tag == "meta" and attrs.get("http-equiv") == "Content-Security-Policy"
+                ]
+                self.assertTrue(csp)
+                classes = {attrs.get("class", "") for _, attrs in elements}
+                self.assertNotIn("legal-draft", classes)
+                if page != "404.html":
+                    og_images = [
+                        attrs.get("content", "")
+                        for tag, attrs in elements
+                        if tag == "meta" and attrs.get("property") == "og:image"
+                    ]
+                    self.assertEqual(og_images, ["https://zentri.me/assets/og-card.png"])
+
+    def test_theme_switch_present_in_sidebar_and_script_loaded(self):
+        for page, elements in self.pages.items():
+            scripts = [attrs.get("src", "").lstrip("/") for tag, attrs in elements if tag == "script"]
+            with self.subTest(page=page, check="theme_script"):
+                self.assertIn("js/theme.js", scripts)
+        for page in ("index.html", "pricing.html", "compare.html", "founders.html"):
+            buttons = [
+                attrs
+                for tag, attrs in self.pages[page]
+                if tag == "button" and "rail-theme" in attrs.get("class", "").split()
+            ]
+            with self.subTest(page=page, check="rail_theme_button"):
+                self.assertEqual(len(buttons), 1)
+                self.assertEqual(buttons[0].get("type"), "button")
+                self.assertNotIn("aria-pressed", buttons[0])
+
+    def test_pages_workflow_and_repo_stay_clean(self):
+        workflow = (ROOT / ".github/workflows/deploy-pages.yml").read_text(encoding="utf-8")
+        self.assertIn("upload-pages-artifact", workflow)
+        self.assertIn("path: _site", workflow)
+        for forbidden in ("demo", "LAUNCH.md", "PRODUCT.md", "DESIGN.md", "AGENTS.md", ".impeccable", "marketing"):
+            with self.subTest(forbidden=forbidden):
+                self.assertNotIn(forbidden, workflow)
+                self.assertFalse((ROOT / forbidden).exists())
+        self.assertEqual(list(ROOT.glob("assets/**/*.json")), [])
