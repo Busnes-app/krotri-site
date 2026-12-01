@@ -1,6 +1,6 @@
 # Zentri.me
 
-Static marketing website for [Zentri](https://zentri.me/) — email, contacts, calendar, tasks, notes, drive, chat, and passwords behind one sign-in, operated by busnes.app LLC and built on Ky Technologies.
+Static marketing website for [Zentri.me](https://zentri.me/) — email, contacts, calendar, tasks, notes, drive, chat, and passwords behind one sign-in, operated by busnes.app LLC and built on Ky Technologies.
 
 ## Local verification
 

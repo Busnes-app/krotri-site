@@ -1,3 +1,6 @@
+import hashlib
+import json
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -257,3 +260,42 @@ class SiteTest(unittest.TestCase):
                 self.assertNotIn(forbidden, workflow)
                 self.assertFalse((ROOT / forbidden).exists())
         self.assertEqual(list(ROOT.glob("assets/**/*.json")), [])
+
+
+class BrandTest(unittest.TestCase):
+    """Names come from ky-ui's brand.json, vendored unedited in brand/ (see brand/VERSION)."""
+
+    OLD_SUITE = re.compile(r"(?<![\w@.-])Zentri(?![\w@-]|\.[a-zA-Z\d])")  # as ky-ui check-brand.mjs
+    URL = re.compile(r"\b(?:[a-z][\w+.-]*://|mailto:)[^\s\"'`<>]+", re.I)
+
+    @classmethod
+    def setUpClass(cls):
+        cls.raw = (ROOT / "brand/brand.json").read_bytes()
+        cls.brand = json.loads(cls.raw)
+
+    def test_vendored_brand_matches_version(self):
+        version = json.loads((ROOT / "brand/VERSION").read_text(encoding="utf-8"))
+        self.assertEqual(hashlib.sha256(self.raw).hexdigest(), version["files"]["brand.json"])
+        self.assertEqual(self.brand["suite"], "Zentri.me")
+
+    def test_old_suite_name_check(self):
+        for line, old in {"Zentri home": True, "Back to Zentri.": True, "Zentri’s servers": True,
+                          "Zentri.me home": False, "@zentrimail.com": False, "zentri:track": False}.items():
+            self.assertEqual(bool(self.OLD_SUITE.search(line)), old, line)
+
+    def test_no_old_suite_name(self):
+        for path in [*sorted(ROOT.glob("*.html")), *sorted(ROOT.glob("js/*.js"))]:
+            for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                with self.subTest(file=path.name, line=number):
+                    self.assertIsNone(self.OLD_SUITE.search(self.URL.sub(" ", line)), line.strip())
+
+    def test_titles_and_app_labels_use_brand_names(self):
+        for path in sorted(ROOT.glob("*.html")):
+            title = re.search(r"<title>(.*?)</title>", path.read_text(encoding="utf-8")).group(1)
+            with self.subTest(page=path.name):
+                self.assertIn(self.brand["suite"], title)
+        index = (ROOT / "index.html").read_text(encoding="utf-8")
+        for product in ("kymessage", "kyvault"):
+            with self.subTest(product=product):
+                label = f"<strong>{self.brand['products'][product]['short']}</strong>"
+                self.assertTrue(label in index, f"index.html lacks {label}")
