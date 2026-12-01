@@ -6,7 +6,8 @@
   "technology": "Ky Technologies",
   "site": "https://zentri.me",
   "strings": {
-    "operatorLine": "Operated by busnes.app LLC and built on Ky Technologies.",
+    "operatorLine": "Zentri.me is a trade name of busnes.app LLC. Built on Ky Technologies.",
+    "legalName": "busnes.app LLC, doing business as Zentri.me",
     "technologyLine": "Built on Ky Technologies.",
     "encryptedMailSubject": "[Encrypted] Email sent by Zentri.me Mail"
   },

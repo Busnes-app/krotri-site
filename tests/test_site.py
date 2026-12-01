@@ -299,3 +299,26 @@ class BrandTest(unittest.TestCase):
             with self.subTest(product=product):
                 label = f"<strong>{self.brand['products'][product]['short']}</strong>"
                 self.assertTrue(label in index, f"index.html lacks {label}")
+
+    def test_footer_is_the_operator_line(self):
+        line = self.brand["strings"]["operatorLine"]
+        for page in ("index.html", "pricing.html", "compare.html", "founders.html"):
+            text = (ROOT / page).read_text(encoding="utf-8")
+            footer = text[text.index('<footer class="site-footer">'):]
+            with self.subTest(page=page):
+                self.assertIn(f"<p>{line}</p>", footer)
+
+    def test_legal_pages_name_the_dba_first(self):
+        legal = self.brand["strings"]["legalName"]
+        for page in ("privacy.html", "eula.html", "refund.html"):
+            text = (ROOT / page).read_text(encoding="utf-8")
+            body = text[text.index("<body"):]
+            with self.subTest(page=page):
+                self.assertTrue(body[body.index("busnes.app LLC"):].startswith(legal), page)
+
+    def test_no_old_operator_line_or_marks(self):
+        for path in [*sorted(ROOT.glob("*.html")), ROOT / "README.md"]:
+            text = path.read_text(encoding="utf-8")
+            with self.subTest(file=path.name):
+                self.assertNotRegex(text, r"(?i)operated by busnes\.app LLC and built on")
+                self.assertNotRegex(text, "[™®]")

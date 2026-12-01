@@ -1,8 +1,8 @@
 {
-  "version": "0.14.0",
+  "version": "0.15.0",
   "source": "https://github.com/Busnes-app/ky-ui",
-  "commit": "0d89e965bec7c33d7c8b86ebecbccb521d2906d2",
+  "commit": "03a8cbe86e4c38a930d5b43c145468f864b8b9b8",
   "files": {
-    "brand.json": "1d231ac4fbebcc6ae560a9a4b7505ecbf6a50395b96790317bcd295887d7ab67"
+    "brand.json": "7199d6460a26d0e3c8c8f71a32451eb1aee7469174deb08386a8d975f7ae63d9"
   }
 }
