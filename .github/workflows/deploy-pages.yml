@@ -1,4 +1,4 @@
-name: Deploy Zentri.me to GitHub Pages
+name: Deploy Krotri to GitHub Pages
 
 on:
   push:

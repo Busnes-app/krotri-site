@@ -1,6 +1,6 @@
-# Zentri.me
+# Krotri
 
-Static marketing website for [Zentri](https://zentri.me/) — email, contacts, calendar, tasks, notes, drive, chat, and passwords behind one sign-in, operated by busnes.app LLC and built on Ky Technologies.
+Static marketing website for [Krotri](https://krotri.com/) — email, contacts, calendar, tasks, notes, drive, chat, and passwords behind one sign-in. Krotri is operated by busnes.app LLC. Built on Ky Technologies.
 
 ## Local verification
 
@@ -14,7 +14,7 @@ Pushes to `main` run the test suite and deploy the allowlisted static files to G
 
 ## Contact
 
-- Support: `support@zentri.me`
-- Abuse: `abuse@zentri.me`
-- Privacy: `privacy@zentri.me`
+- Support: `support@krotri.com`
+- Abuse: `abuse@krotri.com`
+- Privacy: `privacy@krotri.com`
 - Security policy: https://busnes.app/security.html

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zentri.me/sitemap.xml
+Sitemap: https://krotri.com/sitemap.xml
