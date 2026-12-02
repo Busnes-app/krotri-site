@@ -72,7 +72,7 @@ class SiteTest(unittest.TestCase):
                 rel_asset = asset.lstrip("/")
                 self.assertGreater((ROOT / rel_asset).stat().st_size, 0)
 
-    def test_canonical_urls_use_zentri_me(self):
+    def test_canonical_urls_use_krotri_com(self):
         for page, elements in self.pages.items():
             with self.subTest(page=page):
                 urls = [attrs["href"] for tag, attrs in elements if tag == "link" and attrs.get("rel") == "canonical"]
@@ -86,7 +86,7 @@ class SiteTest(unittest.TestCase):
                     self.assertTrue(any("noindex" in value for value in robots))
                     continue
                 path = "" if page == "index.html" else page
-                self.assertEqual(urls, [f"https://zentri.me/{path}"])
+                self.assertEqual(urls, [f"https://krotri.com/{path}"])
 
     def test_hosting_choices_have_labels_and_a_default(self):
         choices = [
@@ -180,36 +180,36 @@ class SiteTest(unittest.TestCase):
         for page, elements in self.pages.items():
             hrefs = [attrs["href"] for tag, attrs in elements if tag == "a"]
             with self.subTest(page=page, check="support"):
-                self.assertIn("mailto:support@zentri.me", hrefs)
+                self.assertIn("mailto:support@krotri.com", hrefs)
             with self.subTest(page=page, check="abuse"):
-                self.assertIn("mailto:abuse@zentri.me", hrefs)
+                self.assertIn("mailto:abuse@krotri.com", hrefs)
             for href in hrefs:
                 with self.subTest(page=page, href=href):
                     link = urlsplit(href)
                     self.assertNotEqual((link.scheme, link.path), ("mailto", "hello@busnes.app"))
-                    self.assertNotEqual(link.netloc, "id.zentri.me")
+                    self.assertNotEqual(link.netloc, "id.krotri.com")
 
     def test_live_seo_security_and_github_pages_files(self):
-        self.assertEqual((ROOT / "CNAME").read_text(encoding="utf-8").strip(), "zentri.me")
+        self.assertEqual((ROOT / "CNAME").read_text(encoding="utf-8").strip(), "krotri.com")
         self.assertTrue((ROOT / ".nojekyll").is_file())
         self.assertGreater((ROOT / "favicon.ico").stat().st_size, 0)
         self.assertGreater((ROOT / "assets/og-card.png").stat().st_size, 0)
 
         robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
-        self.assertIn("Sitemap: https://zentri.me/sitemap.xml", robots)
+        self.assertIn("Sitemap: https://krotri.com/sitemap.xml", robots)
 
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
         for page in self.pages:
             if page == "404.html":
                 self.assertNotIn("404.html", sitemap)
                 continue
-            expected_url = "https://zentri.me/" if page == "index.html" else f"https://zentri.me/{page}"
+            expected_url = "https://krotri.com/" if page == "index.html" else f"https://krotri.com/{page}"
             with self.subTest(sitemap_url=expected_url):
                 self.assertIn(f"<loc>{expected_url}</loc>", sitemap)
 
         security_txt = (ROOT / ".well-known/security.txt").read_text(encoding="utf-8")
-        self.assertIn("mailto:abuse@zentri.me", security_txt)
-        self.assertIn("https://zentri.me/.well-known/security.txt", security_txt)
+        self.assertIn("mailto:abuse@krotri.com", security_txt)
+        self.assertIn("https://krotri.com/.well-known/security.txt", security_txt)
 
         for page, elements in self.pages.items():
             with self.subTest(page=page):
@@ -233,7 +233,7 @@ class SiteTest(unittest.TestCase):
                         for tag, attrs in elements
                         if tag == "meta" and attrs.get("property") == "og:image"
                     ]
-                    self.assertEqual(og_images, ["https://zentri.me/assets/og-card.png"])
+                    self.assertEqual(og_images, ["https://krotri.com/assets/og-card.png"])
 
     def test_theme_switch_present_in_sidebar_and_script_loaded(self):
         for page, elements in self.pages.items():
@@ -265,7 +265,7 @@ class SiteTest(unittest.TestCase):
 class BrandTest(unittest.TestCase):
     """Names come from ky-ui's brand.json, vendored unedited in brand/ (see brand/VERSION)."""
 
-    OLD_SUITE = re.compile(r"(?<![\w@.-])Zentri(?![\w@-]|\.[a-zA-Z\d])")  # as ky-ui check-brand.mjs
+    OLD_SUITE = re.compile(r"(?<![\w@.-])Zentri(?![\w@-])")  # as ky-ui check-brand.mjs: Zentri.me too
     URL = re.compile(r"\b(?:[a-z][\w+.-]*://|mailto:)[^\s\"'`<>]+", re.I)
 
     @classmethod
@@ -276,11 +276,12 @@ class BrandTest(unittest.TestCase):
     def test_vendored_brand_matches_version(self):
         version = json.loads((ROOT / "brand/VERSION").read_text(encoding="utf-8"))
         self.assertEqual(hashlib.sha256(self.raw).hexdigest(), version["files"]["brand.json"])
-        self.assertEqual(self.brand["suite"], "Zentri.me")
+        self.assertEqual(self.brand["suite"], "Krotri")
 
     def test_old_suite_name_check(self):
         for line, old in {"Zentri home": True, "Back to Zentri.": True, "Zentri’s servers": True,
-                          "Zentri.me home": False, "@zentrimail.com": False, "zentri:track": False}.items():
+                          "Zentri.me home": True, "Krotri home": False, "@zentrimail.com": False,
+                          "zentri:track": False, "hosting-zentri": False}.items():
             self.assertEqual(bool(self.OLD_SUITE.search(line)), old, line)
 
     def test_no_old_suite_name(self):
@@ -299,3 +300,30 @@ class BrandTest(unittest.TestCase):
             with self.subTest(product=product):
                 label = f"<strong>{self.brand['products'][product]['short']}</strong>"
                 self.assertTrue(label in index, f"index.html lacks {label}")
+
+    def test_footer_is_the_operator_line(self):
+        line = self.brand["strings"]["operatorLine"]
+        for page in ("index.html", "pricing.html", "compare.html", "founders.html"):
+            text = (ROOT / page).read_text(encoding="utf-8")
+            footer = text[text.index('<footer class="site-footer">'):]
+            with self.subTest(page=page):
+                self.assertIn(f"<p>{line}</p>", footer)
+
+    def test_legal_pages_name_the_entity_without_a_trade_name(self):
+        # FOLLOW-UP (Krotri d/b/a): once registered, name "busnes.app LLC, doing business as Krotri".
+        for page in ("privacy.html", "eula.html", "refund.html"):
+            text = (ROOT / page).read_text(encoding="utf-8")
+            with self.subTest(page=page):
+                self.assertIn("busnes.app LLC", text)
+                self.assertNotRegex(text, r"(?i)doing business as|trade name|d/b/a")
+
+    def test_no_old_domain_line_or_marks(self):
+        published = [*sorted(ROOT.glob("*.html")), *sorted(ROOT.glob("js/*.js")), ROOT / "README.md", ROOT / "CNAME",
+                     ROOT / "robots.txt", ROOT / "sitemap.xml", ROOT / ".well-known/security.txt"]
+        for path in published:
+            text = path.read_text(encoding="utf-8")
+            with self.subTest(file=path.name):
+                self.assertNotIn("zentri.me", text.lower())  # the domain lapses (owner, 2 Dec 2026)
+                self.assertNotIn("zentrimail.com", text)
+                self.assertNotRegex(text, r"(?i)operated by busnes\.app LLC and built on")
+                self.assertNotRegex(text, "[™®]")
