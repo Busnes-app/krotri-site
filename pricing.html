@@ -15,8 +15,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'">
-  <meta name="theme-color" content="#eceff4" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#2e3440" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f3f4f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1e212b" media="(prefers-color-scheme: dark)">
   <title>Krotri plans and apps</title>
   <link rel="canonical" href="https://krotri.com/pricing.html">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
@@ -203,7 +203,13 @@
         <div class="app-list">
           <article>
             <div>
-              <h3>Mail &amp; Contacts</h3>
+              <div class="app-heading">
+                <span class="app-heading-icons">
+                  <picture class="app-icon"><source srcset="assets/icons/mail-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/mail.svg" width="36" height="36" alt=""></picture>
+                  <picture class="app-icon"><source srcset="assets/icons/contacts-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/contacts.svg" width="36" height="36" alt=""></picture>
+                </span>
+                <h3>Mail &amp; Contacts</h3>
+              </div>
               <p>Mail and contacts in your browser, with folders, search, and scheduled sending. Every account has its own OpenPGP key: incoming mail is encrypted to it on arrival, and mail between Krotri users is always end-to-end encrypted.</p>
             </div>
             <picture>
@@ -213,7 +219,13 @@
           </article>
           <article>
             <div>
-              <h3>Calendar &amp; Tasks</h3>
+              <div class="app-heading">
+                <span class="app-heading-icons">
+                  <picture class="app-icon"><source srcset="assets/icons/calendar-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/calendar.svg" width="36" height="36" alt=""></picture>
+                  <picture class="app-icon"><source srcset="assets/icons/tasks-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/tasks.svg" width="36" height="36" alt=""></picture>
+                </span>
+                <h3>Calendar &amp; Tasks</h3>
+              </div>
               <p>Calendars and tasks on the web, plus sync with CalDAV apps like iOS and macOS Calendar, DAVx5, and Thunderbird. Each device gets its own app password, and event and task details are encrypted at rest under your own keys.</p>
             </div>
             <picture>
@@ -223,7 +235,10 @@
           </article>
           <article>
             <div>
-              <h3>Chat</h3>
+              <div class="app-heading">
+                <picture class="app-icon"><source srcset="assets/icons/messages-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/messages.svg" width="36" height="36" alt=""></picture>
+                <h3>Chat</h3>
+              </div>
               <p>Channels, direct messages, and calls for a household or a whole team. Messages, files, and calls are end-to-end encrypted.</p>
             </div>
             <picture>
@@ -233,7 +248,10 @@
           </article>
           <article>
             <div>
-              <h3>Drive</h3>
+              <div class="app-heading">
+                <picture class="app-icon"><source srcset="assets/icons/drive-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/drive.svg" width="36" height="36" alt=""></picture>
+                <h3>Drive</h3>
+              </div>
               <p>A private space for your own files and shared spaces for groups, with version history included. Files are encrypted at rest under your organization’s key, and vaults are end-to-end encrypted.</p>
             </div>
             <picture>
@@ -243,7 +261,10 @@
           </article>
           <article>
             <div>
-              <h3>Notes</h3>
+              <div class="app-heading">
+                <picture class="app-icon"><source srcset="assets/icons/notes-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/notes.svg" width="36" height="36" alt=""></picture>
+                <h3>Notes</h3>
+              </div>
               <p>Private notebooks encrypted right in your browser. Your device handles the encryption and decryption, so the server only ever stores encrypted data.</p>
             </div>
             <picture>
@@ -253,7 +274,10 @@
           </article>
           <article>
             <div>
-              <h3>Vault</h3>
+              <div class="app-heading">
+                <picture class="app-icon"><source srcset="assets/icons/vault-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/vault.svg" width="36" height="36" alt=""></picture>
+                <h3>Vault</h3>
+              </div>
               <p>Logins, cards, and secure notes stored in a vault encrypted in your browser. Search and organize items in the web app, with your master password unlocking the vault separately from your account sign-in.</p>
             </div>
             <picture>
@@ -306,7 +330,7 @@
     <div class="wrap footer-inner">
       <div class="footer-brand">
         <a class="wordmark" href="index.html">
-          <img src="assets/mark.svg" width="30" height="30" alt="">
+          <img src="assets/mark-dark.svg" width="30" height="30" alt="">
           <span>Krotri</span>
         </a>
         <p>Security starts with Trust</p>

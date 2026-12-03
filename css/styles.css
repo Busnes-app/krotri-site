@@ -19,24 +19,25 @@
   font-display: swap;
 }
 
-/* KyUI 0.11.0 Nord Light (paper) and Nord Dark (nord), from src/themes.js. */
+/* Krotri Heather (heather-pair) palette: heather-light and heather-dark. */
 :root {
   color-scheme: light;
-  --bg: #eceff4;
+  --bg: #f3f4f7;
   --panel: #ffffff;
-  --ink: #4c566a;
-  --ink-strong: #2e3440;
-  --accent: #4a6a94;
-  --line: #c5cdd9;
+  --ink: #4c5061;
+  --ink-strong: #1b1e2b;
+  --accent: #5b4482;
+  --accent-soft: #ece8f5;
+  --line: #c8cbd6;
   --line-strong: color-mix(in srgb, var(--line) 60%, var(--ink-strong));
   --button-text: #ffffff;
-  --deep: #2e3440;
-  --ink-quiet: #4c566a;
+  --deep: #1e212b;
+  --ink-quiet: #4c5061;
   --switch-bg: var(--panel);
   --switch-thumb: var(--ink-strong);
   --switch-thumb-text: var(--panel);
   --switch-thumb-border: transparent;
-  --art-shadow: color-mix(in srgb, #2e3440 30%, transparent);
+  --art-shadow: color-mix(in srgb, #1b1e2b 30%, transparent);
   --rail-w: 0rem;
   --font: "Fira Sans", system-ui, sans-serif;
   --out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -44,53 +45,56 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #2e3440;
-  --panel: #3b4252;
-  --ink: #d8dee9;
-  --ink-strong: #eceff4;
-  --accent: #88c0d0;
-  --line: #4c566a;
-  --line-strong: #5e81ac;
-  --button-text: #0d0f14;
-  --deep: #242933;
-  --ink-quiet: #81a1c1;
+  --bg: #1e212b;
+  --panel: #282c38;
+  --ink: #bcc1d4;
+  --ink-strong: #eff1f7;
+  --accent: #baa6e3;
+  --accent-soft: #35314a;
+  --line: #43485c;
+  --line-strong: color-mix(in srgb, var(--line) 60%, var(--ink-strong));
+  --button-text: #1e212b;
+  --deep: #161820;
+  --ink-quiet: #989eb5;
   --switch-bg: var(--deep);
   --switch-thumb: var(--panel);
   --switch-thumb-text: var(--ink-strong);
   --switch-thumb-border: var(--line-strong);
-  --art-shadow: color-mix(in srgb, #0d0f14 62%, transparent);
+  --art-shadow: color-mix(in srgb, #0e1017 62%, transparent);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #2e3440;
-    --panel: #3b4252;
-    --ink: #d8dee9;
-    --ink-strong: #eceff4;
-    --accent: #88c0d0;
-    --line: #4c566a;
-    --line-strong: #5e81ac;
-    --button-text: #0d0f14;
-    --deep: #242933;
-    --ink-quiet: #81a1c1;
+    --bg: #1e212b;
+    --panel: #282c38;
+    --ink: #bcc1d4;
+    --ink-strong: #eff1f7;
+    --accent: #baa6e3;
+    --accent-soft: #35314a;
+    --line: #43485c;
+    --line-strong: color-mix(in srgb, var(--line) 60%, var(--ink-strong));
+    --button-text: #1e212b;
+    --deep: #161820;
+    --ink-quiet: #989eb5;
     --switch-bg: var(--deep);
     --switch-thumb: var(--panel);
     --switch-thumb-text: var(--ink-strong);
     --switch-thumb-border: var(--line-strong);
-    --art-shadow: color-mix(in srgb, #0d0f14 62%, transparent);
+    --art-shadow: color-mix(in srgb, #0e1017 62%, transparent);
   }
 }
 
 /* Regions that stay dark in both themes. */
 .rail, .signup, .site-footer {
-  --ink: #d8dee9;
-  --ink-strong: #eceff4;
-  --accent: #88c0d0;
-  --button-text: #0d0f14;
-  --line: #4c566a;
-  --line-strong: #5e81ac;
-  --rail-panel: #3b4252;
+  --ink: #bcc1d4;
+  --ink-strong: #eff1f7;
+  --accent: #baa6e3;
+  --accent-soft: #35314a;
+  --button-text: #1e212b;
+  --line: #43485c;
+  --line-strong: color-mix(in srgb, #43485c 60%, #eff1f7);
+  --rail-panel: #282c38;
   background: var(--deep);
   color: var(--ink-strong);
 }
@@ -761,7 +765,37 @@ html[data-theme="dark"] .rail-theme .theme-icon-sun { display: block; }
 
 .app-list h3 { margin-bottom: 0.625rem; font-size: 1.75rem; }
 .app-list p { max-width: 26rem; }
-.app-list img { width: 100%; border: 1px solid var(--line); }
+.app-list > article > picture img { width: 100%; border: 1px solid var(--line); }
+
+.app-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.app-heading h3 { margin-bottom: 0; }
+
+.app-heading-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex: none;
+}
+
+.app-icon {
+  display: block;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.app-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
 
 @media (min-width: 56rem) {
   .app-list article { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
@@ -783,23 +817,18 @@ html[data-theme="dark"] .rail-theme .theme-icon-sun { display: block; }
 
 .tour-list label {
   display: grid;
-  grid-template-columns: 0.75rem 1fr;
-  gap: 0.25rem 0.875rem;
-  padding-block: 1rem;
+  grid-template-columns: 2.25rem 1fr;
+  align-items: center;
+  gap: 0.125rem 0.875rem;
+  padding: 0.875rem 0.75rem 0.875rem 0.625rem;
+  border-inline-start: 3px solid var(--picked, transparent);
   border-bottom: 1px solid var(--line);
+  background: var(--picked-bg, transparent);
   cursor: pointer;
+  transition: background-color 200ms var(--out), border-color 200ms var(--out);
 }
 
-.tour-list label::before {
-  grid-row: span 2;
-  width: 0.75rem;
-  height: 0.75rem;
-  margin-top: 0.4rem;
-  border: 2px solid var(--accent);
-  border-radius: 50%;
-  content: "";
-  transition: background 300ms var(--out);
-}
+.tour-list .app-icon { grid-row: span 2; }
 
 .tour-list strong {
   color: var(--ink-strong);
@@ -820,9 +849,11 @@ html[data-theme="dark"] .rail-theme .theme-icon-sun { display: block; }
 #app-chat:checked ~ .tour-list [for="app-chat"],
 #app-drive:checked ~ .tour-list [for="app-drive"],
 #app-vault:checked ~ .tour-list [for="app-vault"],
-#app-notes:checked ~ .tour-list [for="app-notes"] { --picked: var(--accent); }
+#app-notes:checked ~ .tour-list [for="app-notes"] {
+  --picked: var(--accent);
+  --picked-bg: var(--accent-soft);
+}
 
-.tour-list label::before { background: var(--picked, transparent); }
 .tour-list label strong { color: var(--picked, var(--ink-strong)); }
 
 #app-mail:focus-visible ~ .tour-list [for="app-mail"],
@@ -983,7 +1014,7 @@ html[data-theme="dark"] .rail-theme .theme-icon-sun { display: block; }
 .plan-table-monthly tbody th, .plan-table-monthly td { width: 25%; }
 .plan-table-monthly td[colspan] { width: auto; }
 
-/* Founders landing page components (flat Nord Parts Diagram system). */
+/* Founders landing page components (flat Heather Parts Diagram system). */
 .founders-banner {
   padding-inline: clamp(1.25rem, 4vw, 4rem);
   padding-block: 0.875rem;
@@ -1376,6 +1407,7 @@ details p {
   text-decoration: none;
 }
 
+.wordmark picture { display: contents; }
 .wordmark img { flex: none; border-radius: 0.375rem; }
 
 .footer-inner {
