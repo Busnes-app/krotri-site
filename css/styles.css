@@ -723,7 +723,7 @@ html[data-theme="dark"] .rail-theme .theme-icon-sun { display: block; }
 
 .section-heading p { max-width: 36rem; font-size: 1.125rem; }
 
-.stack a, .source a, .apps-tour a, .mailboxes a, .setup a, .questions a, .apps a, .signup p a, .legal-content a {
+.stack a, .source a, .apps-tour a, .mailboxes a, .setup a, .questions a, .apps a, .signup p a {
   color: var(--accent);
   font-weight: 700;
 }
@@ -1426,26 +1426,42 @@ details p {
 .footer-contact:hover { color: var(--accent); }
 .footer-nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
 
-.legal-content { max-width: calc(46rem + clamp(2.5rem, 8vw, 8rem)); }
-.legal-content h1 { font-size: clamp(2.5rem, 6vw, 4.25rem); }
-.legal-content h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.02em; line-height: 1.15; }
-.legal-content section { margin-top: 2.25rem; }
-.legal-content p { margin-top: 0.75rem; }
-.legal-content li + li { margin-top: 0.5rem; }
-.legal-content ul { padding-inline-start: 1.5rem; color: var(--ink); }
-.legal-effective { font-weight: 700; }
-
-.legal-content .legal-summary {
-  margin-top: 1.75rem;
-  padding: 1.5rem clamp(1.25rem, 3vw, 1.75rem);
-  border-top: 2px solid var(--ink-strong);
-  background: var(--panel);
+/* Legal pages: title band, summary ledger, contents rail and numbered article. */
+.policy-hero, .policy-summary, .policy-body { padding-inline: clamp(1.25rem, 4vw, 4rem); }
+.policy-hero { padding-block: clamp(3.5rem, 7vw, 4.5rem) clamp(2.75rem, 6vw, 3.75rem); border-bottom: 1px solid var(--line); }
+.policy-hero h1 { max-width: 48rem; font-size: clamp(2.75rem, 6vw, 4.25rem); line-height: 1.06; }
+.policy-eyebrow { margin-bottom: 1rem; color: var(--accent); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.policy-effective { margin-top: 1.25rem; color: var(--ink); font-size: 0.9375rem; }
+.policy-scope { max-width: 46rem; margin-top: 1.5rem; padding: 1rem 1.25rem; border-left: 3px solid var(--accent); background: var(--accent-soft); color: var(--ink-strong); font-size: 0.9375rem; }
+.policy-summary { padding-block: clamp(3rem, 6vw, 4rem); border-bottom: 1px solid var(--line); background: var(--panel); }
+.policy-summary-head { display: grid; grid-template-columns: 1fr 1.1fr; gap: 1.25rem 2rem; align-items: end; }
+.policy-summary-head .policy-eyebrow { grid-column: 1 / -1; margin-bottom: 0; }
+.policy-summary-head h2 { font-size: clamp(1.875rem, 3.8vw, 2.875rem); line-height: 1.08; }
+.policy-summary-head > p:last-child { max-width: 26rem; color: var(--ink); font-size: 0.9375rem; }
+.policy-ledger { margin: 3rem 0 0; border-top: 1px solid var(--line); }
+.policy-ledger div { display: grid; grid-template-columns: 12rem 1fr; gap: 2rem; padding-block: 1.25rem; border-bottom: 1px solid var(--line); font-size: 0.9375rem; }
+.policy-ledger dt { font-weight: 700; }
+.policy-ledger dd { max-width: 44rem; margin: 0; color: var(--ink); }
+.policy-body { padding-block: clamp(3.5rem, 7vw, 4.5rem) clamp(4rem, 9vw, 6rem); }
+.policy-layout { display: grid; grid-template-columns: 14rem minmax(0, 46rem); gap: 5rem; align-items: start; }
+.policy-toc { position: sticky; top: 1.5rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; font-size: 0.875rem; }
+.policy-toc strong { margin-bottom: 0.4rem; color: var(--ink-strong); }
+.policy-toc a { color: var(--ink); text-decoration: none; }
+.policy-toc a:hover, .policy-toc a:focus-visible { color: var(--ink-strong); text-decoration: underline; }
+.policy-layout article h2 { margin: 3rem 0 1rem; font-size: 1.5rem; line-height: 1.15; letter-spacing: -0.02em; }
+.policy-layout article h2:first-child { margin-top: 0; }
+.policy-layout article p { margin-bottom: 1.125rem; color: var(--ink); line-height: 1.65; }
+.policy-layout article ul { margin: 0 0 1.375rem; padding-inline-start: 1.5rem; color: var(--ink); }
+.policy-layout article li + li { margin-top: 0.5rem; }
+.policy-layout article strong { color: var(--ink-strong); }
+.policy-hero a, .policy-ledger a, .policy-layout article a { color: var(--accent); font-weight: 700; }
+@media (max-width: 47.99rem) {
+  .policy-summary-head, .policy-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .policy-ledger { margin-top: 2rem; }
+  .policy-ledger div { grid-template-columns: 1fr; gap: 0.3rem; }
+  .policy-toc { position: static; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
+  .policy-layout article h2 { margin-top: 2.25rem; }
 }
-
-.legal-content .legal-summary h2 { font-size: 1.25rem; }
-.legal-content .legal-intro { margin-top: 2rem; }
-.legal-content .legal-summary ul { margin-top: 0.75rem; }
-.legal-content .legal-summary li + li { margin-top: 0.375rem; }
 
 @media (max-width: 47.99rem) {
   .limits-table, .limits-table tbody, .limits-table tr, .limits-table th, .limits-table td { display: block; width: auto; }
