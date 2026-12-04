@@ -309,6 +309,14 @@ class BrandTest(unittest.TestCase):
             with self.subTest(page=page):
                 self.assertIn(f"<p>{line}</p>", footer)
 
+    def test_every_footer_links_the_status_page(self):
+        link = '<a class="footer-contact" href="https://status.krotri.com/">Status</a>'
+        for path in sorted(ROOT.glob("*.html")):
+            text = path.read_text(encoding="utf-8")
+            footer = text[text.index('<footer class="site-footer">'):]
+            with self.subTest(page=path.name):
+                self.assertIn(link, footer)
+
     def test_legal_pages_name_the_entity_without_a_trade_name(self):
         # FOLLOW-UP (Krotri d/b/a): once registered, name "busnes.app LLC, doing business as Krotri".
         for page in ("privacy.html", "eula.html", "refund.html"):
