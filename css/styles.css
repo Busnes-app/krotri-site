@@ -107,6 +107,10 @@ html {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   background: var(--bg);
   color: var(--ink-strong);
@@ -1394,7 +1398,16 @@ details p {
 }
 
 .site-header { border-bottom: 1px solid var(--line); background: var(--panel); }
-.site-footer { border-top: 1px solid var(--line); }
+body > main { flex: 1; }
+.site-footer {
+  --bg: var(--deep);
+  --ky-space-2: 0.5rem;
+  --ky-space-3: 1rem;
+  --ky-type-meta: 0.875rem;
+  --ky-type-body: 1.0625rem;
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+}
 
 .wordmark {
   display: inline-flex;

@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": { "pretest:browser": "bash scripts/build-site.sh", "test:browser": "playwright test" },
+  "devDependencies": { "@playwright/test": "1.65.1" }
+}

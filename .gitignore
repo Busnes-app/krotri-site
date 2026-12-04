@@ -1,4 +1,7 @@
 _site/
+node_modules/
+test-results/
+playwright-report/
 __pycache__/
 tests/__pycache__/
 *.pyc
