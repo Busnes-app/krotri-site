@@ -8,6 +8,7 @@ async function verify(page, zoom) {
   const footer = page.locator('.ky-legal-footer');
   const line = footer.locator('.ky-legal-line');
   await expect(footer).toHaveCount(1);
+  await expect(footer).toHaveCSS('container-type', 'inline-size');
   expect(await line.textContent()).toBe(brand.strings.operatorLine);
   for (const [name, href] of [['EULA', brand.legal.eula], ['Privacy Policy', brand.legal.privacy]]) {
     const link = footer.getByRole('link', { name, exact: true });
