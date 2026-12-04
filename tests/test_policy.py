@@ -30,6 +30,17 @@ class PolicyTest(unittest.TestCase):
                 self.assertIn(clause, sending)
         self.assertNotRegex(sending, r"AWS|SES|SNS|Frankfurt|eu-central-1")
 
+    def test_outbound_scanning_scope_and_encrypted_exception(self):
+        sending = section("eula.html", "acceptable-use")
+        for clause in (
+            "Krotri scans outbound mail to recipients outside Krotri for spam and malware.",
+            "End-to-end encrypted messages to fewer than five recipients, with no unencrypted recipients, skip the content scan because Krotri cannot read them; other encrypted messages get automated checks of what Krotri can see.",
+            "Krotri handles hard bounces and spam complaints, automatically suppresses bounced or complaining addresses from further automated delivery, and may immediately throttle, suspend, or ban accounts that exceed bounce or complaint thresholds or generate verified abuse reports.",
+        ):
+            with self.subTest(clause=clause):
+                self.assertIn(clause, sending)
+        self.assertNotIn("Krotri runs automated outbound spam and malware scanning", sending)
+
     def test_trial_and_first_payment_sending(self):
         sending = section("eula.html", "acceptable-use")
         self.assertIn("no free tier; trials cannot send outside Krotri", sending)
