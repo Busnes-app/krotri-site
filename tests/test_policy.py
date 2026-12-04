@@ -41,6 +41,33 @@ class PolicyTest(unittest.TestCase):
                 self.assertIn(clause, sending)
         self.assertNotIn("Krotri runs automated outbound spam and malware scanning", sending)
 
+    def test_malware_is_spam(self):
+        sending = section("eula.html", "acceptable-use")
+        self.assertIn("Sending malware, whether as an attachment or a shared file link, counts as spam and is subject to the same ban rules.", sending)
+
+    def test_file_delivery_and_new_account_warmup(self):
+        sending = section("eula.html", "acceptable-use")
+        for clause in (
+            "Mail to recipients outside Krotri carries no attachments; files are sent as end-to-end encrypted Drive links.",
+            "New accounts cannot add files to any mail, whether as attachments or shared file links, until 7 days after their first payment.",
+        ):
+            with self.subTest(clause=clause):
+                self.assertIn(clause, sending)
+
+    def test_reported_shared_file_staff_review(self):
+        sending = section("eula.html", "acceptable-use")
+        for clause in (
+            "Anyone who opens a shared file can report it.",
+            "Reporting sends that file to Krotri staff for review.",
+            "Confirmed malware or abuse is subject to the ban rules.",
+            "without staff reading customer mailboxes",
+        ):
+            with self.subTest(clause=clause):
+                self.assertIn(clause, sending)
+        content = section("eula.html", "content")
+        self.assertIn("Our staff do not access your content without a court order, except to review a shared file submitted through the reporting process in section 5.", content)
+        self.assertNotIn("Our staff do not access your content without a court order.", content)
+
     def test_trial_and_first_payment_sending(self):
         sending = section("eula.html", "acceptable-use")
         self.assertIn("no free tier; trials cannot send outside Krotri", sending)
@@ -59,7 +86,7 @@ class PolicyTest(unittest.TestCase):
         ):
             with self.subTest(clause=clause):
                 self.assertIn(clause, sending)
-        self.assertEqual(re.findall(r"\b\d+\b", sending), ["5", "7", "100"])
+        self.assertEqual(re.findall(r"\b\d+\b", sending), ["5", "7", "7", "100"])
 
     def test_spam_bans_and_one_compromise_review(self):
         bans = section("eula.html", "suspension")
