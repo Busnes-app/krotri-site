@@ -285,6 +285,13 @@ class BrandTest(unittest.TestCase):
         # Krotri is a registered d/b/a (owner, 5 Dec 2026); the no-break space is ky-ui's.
         self.assertEqual(build['strings']['operatorLine'], 'Krotri, built on Ky\u00a0Technologies.')
 
+    def test_ci_checks_the_recorded_ky_ui_commit(self):
+        # CI's pinned ky-ui ref must be the commit brand/VERSION was generated from.
+        version = json.loads((ROOT / "brand/VERSION").read_text(encoding="utf-8"))
+        refs = re.findall(r"repository: Busnes-app/ky-ui\s+ref: ([0-9a-f]{40})",
+                          (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8"))
+        self.assertEqual(refs, [version["commit"]])
+
     def test_old_suite_name_check(self):
         for line, old in {"Zentri home": True, "Back to Zentri.": True, "Zentri’s servers": True,
                           "Zentri.me home": True, "Krotri home": False, "@zentrimail.com": False,
