@@ -1,6 +1,6 @@
 # Krotri
 
-Static marketing website for [Krotri](https://krotri.com/) — email, contacts, calendar, tasks, notes, drive, chat, and passwords behind one sign-in. Krotri is operated by busnes.app LLC. Built on Ky Technologies.
+Static marketing website for [Krotri](https://krotri.com/) — email, contacts, calendar, tasks, notes, drive, chat, and passwords behind one sign-in. Krotri, built on Ky Technologies.
 
 ## Local verification
 

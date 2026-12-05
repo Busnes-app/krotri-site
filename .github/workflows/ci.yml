@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Busnes-app/ky-ui
-          ref: 4dee89711788bf059effa9cc301da6824cc7f4ba
+          ref: 2fd0ca399f82ed7daf5aaec06aadb8b8721fd8a8
           path: _ky-ui-source
           persist-credentials: false
       - name: Verify generated brand, footer and CSS against pinned source
