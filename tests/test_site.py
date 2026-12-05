@@ -101,7 +101,7 @@ class SiteTest(unittest.TestCase):
     def test_legal_pages_are_linked_and_indexable(self):
         for page in ("privacy.html", "refund.html", "eula.html"):
             with self.subTest(page=page):
-                self.assertIn(page, self.links)
+                self.assertIn(page, [urlsplit(link).path.lstrip('/') for link in self.links])
                 robots = [
                     attrs["content"]
                     for tag, attrs in self.pages[page]
@@ -275,8 +275,15 @@ class BrandTest(unittest.TestCase):
 
     def test_vendored_brand_matches_version(self):
         version = json.loads((ROOT / "brand/VERSION").read_text(encoding="utf-8"))
-        self.assertEqual(hashlib.sha256(self.raw).hexdigest(), version["files"]["brand.json"])
+        for name, digest in version["files"].items():
+            with self.subTest(file=name):
+                self.assertEqual(hashlib.sha256((ROOT / 'brand' / name).read_bytes()).hexdigest(), digest)
         self.assertEqual(self.brand["suite"], "Krotri")
+        build = json.loads((ROOT / 'brand/brand-build.json').read_text(encoding='utf-8'))
+        self.assertEqual(build['strings'], self.brand['strings'])
+        self.assertEqual(build['legal'], self.brand['legal'])
+        self.assertIn('busnes.app LLC', build['strings']['operatorLine'])
+        self.assertIn('Ky Technologies', build['strings']['operatorLine'])
 
     def test_old_suite_name_check(self):
         for line, old in {"Zentri home": True, "Back to Zentri.": True, "Zentri’s servers": True,
@@ -303,11 +310,19 @@ class BrandTest(unittest.TestCase):
 
     def test_footer_is_the_operator_line(self):
         line = self.brand["strings"]["operatorLine"]
-        for page in ("index.html", "pricing.html", "compare.html", "founders.html"):
-            text = (ROOT / page).read_text(encoding="utf-8")
+        for page in sorted(ROOT.glob('*.html')):
+            text = page.read_text(encoding='utf-8')
             footer = text[text.index('<footer class="site-footer">'):]
-            with self.subTest(page=page):
-                self.assertIn(f"<p>{line}</p>", footer)
+            with self.subTest(page=page.name):
+                self.assertEqual(footer.count(f'<p class="ky-legal-line">{line}</p>'), 1)
+                self.assertLess(footer.index('ky-legal-links'), footer.index('ky-legal-line'))
+                parser = SiteParser()
+                parser.feed(footer)
+                for href in self.brand['legal'].values():
+                    links = [attrs for tag, attrs in parser.elements if tag == 'a' and attrs.get('href') == href]
+                    self.assertEqual(len(links), 1)
+                    self.assertEqual(links[0].get('target'), '_blank')
+                    self.assertEqual(links[0].get('rel'), 'noopener noreferrer')
 
     def test_every_footer_links_the_status_page(self):
         link = '<a class="footer-contact" href="https://status.krotri.com/">Status</a>'
