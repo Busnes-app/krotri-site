@@ -12,6 +12,6 @@ cp js/site.js js/theme.js _site/js/
 cp assets/fira-sans-*.woff2 assets/fira-sans-OFL.txt \
    assets/mark.svg assets/mark-light.svg assets/mark-dark.svg \
    assets/mark-32.png assets/apple-touch-icon.png \
-   assets/krotri-keystone.webp assets/og-card.png _site/assets/
+   assets/og-card.png _site/assets/
 cp assets/apps/*.webp _site/assets/apps/
 cp assets/icons/*.svg _site/assets/icons/
