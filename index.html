@@ -265,7 +265,7 @@
             </tr>
             <tr>
               <th scope="row">Delivery and recipient copies</th>
-              <td data-label="What it does">Krotri is a paid-only mailbox service (no free tier; every account is paid via Paddle), not a bulk or marketing relay. Outbound mail uses per-account rate limits (lower caps for new accounts), automated spam/malware scanning, SPF/DKIM/DMARC authentication, and automatic AWS SES bounce and complaint suppression via SNS.</td>
+              <td data-label="What it does">Krotri is a paid-only mailbox service (no free tier; every account is paid via Paddle), not a bulk or marketing relay. Outbound mail uses per-account rate limits (lower caps for new accounts), automated spam/malware scanning, SPF/DKIM/DMARC authentication, and automatic bounce and complaint suppression. Mail to recipients outside Krotri is sent from Krotri’s own mail servers. System email goes through Twilio Email; recovery texts and calls go through Twilio Verify.</td>
               <td data-label="Where it stops">A recipient’s mail provider can accept, delay, filter, or reject any message, and recipients control their copies. Report spam or abuse to <a href="mailto:abuse@krotri.com">abuse@krotri.com</a> (investigated using reporter-supplied headers/copies and delivery metadata, not by reading mailboxes).</td>
             </tr>
             <tr>

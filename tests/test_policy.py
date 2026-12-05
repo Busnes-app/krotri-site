@@ -22,15 +22,15 @@ class PolicyTest(unittest.TestCase):
     def test_sending_infrastructure_and_feedback(self):
         sending = section("eula.html", "acceptable-use")
         for clause in (
-            "Krotri sends mail from its own mail servers, authenticated with SPF, DKIM, and DMARC.",
-            "System notifications go through an EU email provider.",
+            "Mail to recipients outside Krotri is sent from Krotri’s own mail servers, authenticated with SPF, DKIM, and DMARC.",
+            "System email goes through Twilio Email; recovery texts and calls go through Twilio Verify.",
             "handles hard bounces and spam complaints",
             "automatically suppresses bounced or complaining addresses",
             "may immediately throttle, suspend, or ban accounts",
         ):
             with self.subTest(clause=clause):
                 self.assertIn(clause, sending)
-        self.assertNotRegex(sending, r"AWS|SES|SNS|Frankfurt|eu-central-1")
+        self.assertNotRegex(sending, r"AWS|Amazon|SES|SNS|Frankfurt|eu-central-1|EU email provider")
 
     def test_outbound_scanning_scope_and_encrypted_exception(self):
         sending = section("eula.html", "acceptable-use")
@@ -259,6 +259,6 @@ class PolicyTest(unittest.TestCase):
                         self.assertFalse(result.errors, result.errors)
 
     def test_policy_update_dates(self):
-        for page in ("eula.html", "refund.html"):
+        for page, updated in (("eula.html", 5), ("refund.html", 4)):
             with self.subTest(page=page):
-                self.assertIn('<p class="policy-effective">Effective 28 November 2026. Last updated 4 December 2026.</p>', (ROOT / page).read_text(encoding="utf-8"))
+                self.assertIn(f'<p class="policy-effective">Effective 28 November 2026. Last updated {updated} December 2026.</p>', (ROOT / page).read_text(encoding="utf-8"))
