@@ -32,7 +32,7 @@
   <header class="rail">
     <div class="rail-bar">
       <a class="rail-brand" href="index.html" aria-label="Krotri home">
-        <svg class="rail-mark" viewBox="0 0 64 64" width="36" height="36" fill="currentColor" aria-hidden="true" focusable="false"><g transform="translate(0,-4)"><g opacity=".5"><path d="M43,42.7 L54,42.7 A22,22 0 0 0 38.95,23.09 L36.1,33.71 A11,11 0 0 1 43,42.7 Z"/><path d="M27.9,33.71 L25.05,23.09 A22,22 0 0 0 10,42.7 L21,42.7 A11,11 0 0 1 27.9,33.71 Z"/><rect x="43" y="44" width="11" height="12"/><rect x="10" y="44" width="11" height="12"/></g><path d="M33.59,33.04 L37.47,18.55 L26.53,18.55 L30.41,33.04 Z"/></g></svg>
+        <svg class="rail-mark" viewBox="0 0 64 64" width="36" height="36" fill="currentColor" aria-hidden="true" focusable="false"><path opacity=".52" d="M15.36,64 C17.92,51.2 19.84,44.8 21.76,39.68 L8.32,29.44 L10.56,26.75 L24,35.46 L53.44,34.94 L53.12,38.66 L28.48,39.04 C26.56,40.45 25.28,43.2 24.45,47.36 L22.08,64 Z"/><path fill-rule="evenodd" d="M33.6,13.95 C36.35,13.63 38.91,14.59 40.19,16.06 C43.39,16.19 46.59,17.28 48.96,19.33 L40.58,20.61 C40.9,24.19 38.72,28.42 34.82,31.1 C32.64,32.64 30.08,33.41 27.39,33.79 L23.81,34.24 L14.85,41.6 L11.52,38.53 L21.63,28.29 C25.22,24.58 28.54,21.12 30.59,18.56 C31.68,16.51 32.13,14.21 33.6,13.95 Z M38.2,17.4 A1.2,1.2 0 1,0 35.8,17.4 A1.2,1.2 0 1,0 38.2,17.4 Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M29.7,32 L28.86,37.25 M33.92,30.98 L34.5,37.25"/></svg>
         <span>Krotri</span>
       </a>
       <nav class="rail-pages" aria-label="Pages">
@@ -99,15 +99,65 @@
         </div>
 
         <div class="diagram">
-          <img src="assets/krotri-keystone.webp" width="1152" height="960" alt="" fetchpriority="high">
-          <svg class="leaders" viewBox="0 0 100 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <path pathLength="1" d="M73 1 L53.7 20.6"/>
-            <path pathLength="1" d="M79 57 L65 55.1"/>
-            <path pathLength="1" d="M11 76.8 L24.9 67.2"/>
-            <circle cx="53.7" cy="20.6" r="0.9"/>
-            <circle cx="65" cy="55.1" r="0.9"/>
-            <circle cx="24.9" cy="67.2" r="0.9"/>
-          </svg>
+          <fieldset class="suite-plate">
+            <legend class="visually-hidden">Inspect the eight apps in one Krotri account</legend>
+            <input class="visually-hidden" type="radio" name="suite-app" id="suite-mail" checked>
+            <input class="visually-hidden" type="radio" name="suite-app" id="suite-contacts">
+            <input class="visually-hidden" type="radio" name="suite-app" id="suite-cal">
+            <input class="visually-hidden" type="radio" name="suite-app" id="suite-tasks">
+            <input class="visually-hidden" type="radio" name="suite-app" id="suite-notes">
+            <input class="visually-hidden" type="radio" name="suite-app" id="suite-drive">
+            <input class="visually-hidden" type="radio" name="suite-app" id="suite-chat">
+            <input class="visually-hidden" type="radio" name="suite-app" id="suite-vault">
+
+            <div class="suite-hub">
+              <div class="suite-hub-id">
+                <picture class="suite-hub-mark">
+                  <source srcset="assets/mark-dark.svg" media="(prefers-color-scheme: dark)">
+                  <img src="assets/mark-light.svg" width="60" height="60" alt="" fetchpriority="high">
+                </picture>
+                <div class="suite-hub-copy">
+                  <strong>One Krotri Account</strong>
+                  <span>Passkeys · Authenticator · Device approval</span>
+                </div>
+              </div>
+              <span class="suite-hub-pill">EU Cloud or Self-Host</span>
+            </div>
+
+            <svg class="suite-bus" viewBox="0 0 560 36" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path pathLength="1" d="M30,0 L30,18 L492,18"/>
+              <path pathLength="1" d="M68,18 L68,36 M209,18 L209,36 M351,18 L351,36 M492,18 L492,36"/>
+              <circle cx="30" cy="18" r="3.4"/>
+              <circle cx="68" cy="18" r="2.6"/>
+              <circle cx="209" cy="18" r="2.6"/>
+              <circle cx="351" cy="18" r="2.6"/>
+              <circle cx="492" cy="18" r="2.6"/>
+            </svg>
+
+            <div class="suite-apps">
+              <label for="suite-mail"><picture><source srcset="assets/icons/mail-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/mail.svg" width="32" height="32" alt=""></picture><span>Email</span></label>
+              <label for="suite-contacts"><picture><source srcset="assets/icons/contacts-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/contacts.svg" width="32" height="32" alt=""></picture><span>Contacts</span></label>
+              <label for="suite-cal"><picture><source srcset="assets/icons/calendar-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/calendar.svg" width="32" height="32" alt=""></picture><span>Calendar</span></label>
+              <label for="suite-tasks"><picture><source srcset="assets/icons/tasks-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/tasks.svg" width="32" height="32" alt=""></picture><span>Tasks</span></label>
+              <label for="suite-notes"><picture><source srcset="assets/icons/notes-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/notes.svg" width="32" height="32" alt=""></picture><span>Notes</span></label>
+              <label for="suite-drive"><picture><source srcset="assets/icons/drive-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/drive.svg" width="32" height="32" alt=""></picture><span>Drive</span></label>
+              <label for="suite-chat"><picture><source srcset="assets/icons/messages-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/messages.svg" width="32" height="32" alt=""></picture><span>Chat</span></label>
+              <label for="suite-vault"><picture><source srcset="assets/icons/vault-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/vault.svg" width="32" height="32" alt=""></picture><span>Vault</span></label>
+            </div>
+
+            <div class="suite-foot">
+              <p class="suite-note suite-note-mail"><strong>Email</strong> Encrypted mail with folders and search.</p>
+              <p class="suite-note suite-note-contacts"><strong>Contacts</strong> One address book right alongside your mail.</p>
+              <p class="suite-note suite-note-cal"><strong>Calendar</strong> On the web and in your phone’s calendar app.</p>
+              <p class="suite-note suite-note-tasks"><strong>Tasks</strong> To-dos with due dates, priorities, and tags.</p>
+              <p class="suite-note suite-note-notes"><strong>Notes</strong> Notebooks encrypted right in your browser.</p>
+              <p class="suite-note suite-note-drive"><strong>Drive</strong> Shared files, plus end-to-end encrypted vaults.</p>
+              <p class="suite-note suite-note-chat"><strong>Chat</strong> End-to-end encrypted chat and calls.</p>
+              <p class="suite-note suite-note-vault"><strong>Vault</strong> Logins, cards, and secure notes behind a separate master password.</p>
+              <span class="suite-meta">8 apps · 1 sign-in</span>
+            </div>
+          </fieldset>
+
           <ol class="callouts">
             <li><a href="#apps"><span class="key">1</span><strong>One sign-in</strong><span>One account opens every app.</span></a></li>
             <li><a href="#stack"><span class="key">2</span><strong>Public source</strong><span>Read the code, or run it yourself.</span></a></li>
