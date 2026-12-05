@@ -282,8 +282,8 @@ class BrandTest(unittest.TestCase):
         build = json.loads((ROOT / 'brand/brand-build.json').read_text(encoding='utf-8'))
         self.assertEqual(build['strings'], self.brand['strings'])
         self.assertEqual(build['legal'], self.brand['legal'])
-        self.assertIn('busnes.app LLC', build['strings']['operatorLine'])
-        self.assertIn('Ky Technologies', build['strings']['operatorLine'])
+        # Krotri is a registered d/b/a (owner, 5 Dec 2026); the no-break space is ky-ui's.
+        self.assertEqual(build['strings']['operatorLine'], 'Krotri, built on Ky\u00a0Technologies.')
 
     def test_old_suite_name_check(self):
         for line, old in {"Zentri home": True, "Back to Zentri.": True, "Zentri’s servers": True,
