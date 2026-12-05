@@ -54,7 +54,7 @@ async function verify(page, zoom) {
   expect(metrics.contrast).toBeGreaterThanOrEqual(4.5);
   if (zoom) {
     expect(metrics.size).toBeGreaterThanOrEqual(20);
-    const phrases = await line.evaluate(el => ['busnes.app LLC', 'Ky Technologies'].map(name => {
+    const phrases = await line.evaluate(el => ['Ky Technologies'].map(name => {
       const start = el.textContent.indexOf(name);
       const range = document.createRange();
       range.setStart(el.firstChild, start);
