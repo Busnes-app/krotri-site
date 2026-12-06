@@ -15,14 +15,14 @@ The browser suite serves the exact allowlisted `_site` artifact built by `script
 
 ## Shared legal footer
 
-`brand/brand.json` is the unedited Krotri profile from ky-ui; `brand/brand-build.json`, footer markup in every page and `brand/legal-footer.css` come from that same source. `brand/VERSION` records its commit and hashes. Refresh and verify from a trusted ky-ui checkout:
+`brand/brand.json` is the unedited Krotri profile from ky-ui; `brand/brand-build.json` and the legal links and technology line in every page's footer come from that same source. `brand/VERSION` records its commit and hashes. Refresh and verify from a trusted ky-ui checkout:
 
 ```sh
 node scripts/sync-brand.mjs /path/to/ky-ui
 node scripts/sync-brand.mjs /path/to/ky-ui --check
 ```
 
-The generator executes ky-ui's build helper, so use a reviewed checkout. It preserves policy-body text and all non-legal footer navigation. The source site's existing theme/type tokens adapt the shared footer CSS; legal text and destinations are never independently retyped. The Pages artifact includes only the generated footer stylesheet, not build metadata, test tooling or dependencies.
+The generator executes ky-ui's build helper, so use a reviewed checkout. It preserves policy-body text and all non-legal footer navigation. Legal text and destinations are never independently retyped. The Pages artifact includes only the published site files, not build metadata, test tooling or dependencies.
 
 ## Deployment
 

@@ -2,28 +2,43 @@ import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 
 const brand = JSON.parse(await readFile(new URL('../brand/brand-build.json', import.meta.url)));
+const techLine = brand.strings.technologyLine.replace('Ky Technologies', 'Ky\u00a0Technologies');
 const pages = ['index', 'pricing', 'compare', 'founders', 'eula', 'privacy', 'refund', '404'];
 
-async function verify(page, zoom) {
-  const footer = page.locator('.ky-legal-footer');
-  const line = footer.locator('.ky-legal-line');
+async function verify(page, surface, width, zoom) {
+  const footer = page.locator('.site-footer');
+  const nav = footer.locator('.footer-nav');
+  const line = footer.locator('.footer-tech');
   await expect(footer).toHaveCount(1);
-  await expect(footer).toHaveCSS('container-type', 'inline-size');
-  expect(await line.textContent()).toBe(brand.strings.operatorLine);
-  for (const [name, href] of [['EULA', brand.legal.eula], ['Privacy Policy', brand.legal.privacy]]) {
-    const link = footer.getByRole('link', { name, exact: true });
+  await expect(line).toHaveCount(1);
+  expect(await line.textContent()).toBe(techLine);
+  expect(await line.textContent()).not.toContain('Krotri');
+
+  const prefix = surface === '404' ? '/' : '';
+  for (const [name, href] of [
+    ['Refund Policy', `${prefix}refund.html`],
+    ['EULA', `${prefix}eula.html`],
+    ['Privacy Policy', `${prefix}privacy.html`],
+  ]) {
+    const link = nav.getByRole('link', { name, exact: true });
     await expect(link).toHaveAttribute('href', href);
-    await expect(link).toHaveAttribute('target', '_blank');
-    await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
     await page.keyboard.press('Tab');
     await link.focus();
     await expect(link).toHaveCSS('outline-style', 'solid');
   }
+
   await page.evaluate(() => document.fonts.ready);
   const metrics = await line.evaluate(el => {
     const range = document.createRange();
     range.selectNodeContents(el);
-    const footer = el.closest('.ky-legal-footer');
+    const footer = el.closest('.site-footer');
+    const nav = footer.querySelector('.footer-nav');
+    const links = [...nav.querySelectorAll('a')];
+    const refund = links.find(a => a.textContent.trim() === 'Refund Policy').getBoundingClientRect();
+    const eula = links.find(a => a.textContent.trim() === 'EULA').getBoundingClientRect();
+    const privacy = links.find(a => a.textContent.trim() === 'Privacy Policy').getBoundingClientRect();
+    const lineRect = el.getBoundingClientRect();
+    const textRect = range.getBoundingClientRect();
     const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
     const luminance = color => {
       ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = color; ctx.fillRect(0, 0, 1, 1);
@@ -36,25 +51,44 @@ async function verify(page, zoom) {
       lines: range.getClientRects().length,
       bottomGap: document.documentElement.scrollHeight - (footer.getBoundingClientRect().bottom + scrollY),
       bottom: footer.getBoundingClientRect().bottom + scrollY,
-      linksBottom: footer.querySelector('.ky-legal-links').getBoundingClientRect().bottom,
-      lineTop: el.getBoundingClientRect().top,
+      navBottom: nav.getBoundingClientRect().bottom,
+      lineTop: lineRect.top,
       clipped: el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight,
-      left: el.getBoundingClientRect().left, right: el.getBoundingClientRect().right,
+      left: textRect.left,
+      right: textRect.right,
+      lineRight: lineRect.right,
+      refund,
+      eula,
+      privacy,
+      textAlign: getComputedStyle(el).textAlign,
       size: parseFloat(getComputedStyle(el).fontSize),
       contrast: (Math.max(ink, bg) + .05) / (Math.min(ink, bg) + .05),
     };
   });
+
   if (!zoom) expect(metrics.lines).toBe(1);
   expect(metrics.clipped).toBe(false);
   expect(metrics.left).toBeGreaterThanOrEqual(0);
   expect(metrics.right).toBeLessThanOrEqual(page.viewportSize().width);
   expect(Math.abs(metrics.bottomGap)).toBeLessThanOrEqual(1);
   expect(metrics.bottom).toBeGreaterThanOrEqual(page.viewportSize().height - 1);
-  expect(metrics.linksBottom).toBeLessThanOrEqual(metrics.lineTop + 1);
+  expect(metrics.navBottom).toBeLessThanOrEqual(metrics.lineTop + 1);
+  expect(metrics.textAlign).toBe('right');
   expect(metrics.contrast).toBeGreaterThanOrEqual(4.5);
+
+  if (width >= 1280) {
+    // EULA and Privacy Policy sit directly to the right of Refund Policy on the same row.
+    expect(Math.abs(metrics.eula.top - metrics.refund.top)).toBeLessThanOrEqual(1);
+    expect(metrics.eula.left).toBeGreaterThan(metrics.refund.right);
+    expect(Math.abs(metrics.privacy.top - metrics.eula.top)).toBeLessThanOrEqual(1);
+    expect(metrics.privacy.left).toBeGreaterThan(metrics.eula.right);
+    // "Built on Ky Technologies." is right-justified under the links.
+    expect(Math.abs(metrics.right - metrics.privacy.right)).toBeLessThanOrEqual(2);
+  }
+
   if (zoom) {
     expect(metrics.size).toBeGreaterThanOrEqual(20);
-    const phrases = await line.evaluate(el => ['Ky Technologies'].map(name => {
+    const phrases = await line.evaluate(el => ['Ky\u00a0Technologies'].map(name => {
       const start = el.textContent.indexOf(name);
       const range = document.createRange();
       range.setStart(el.firstChild, start);
@@ -78,7 +112,7 @@ for (const surface of pages) {
         await page.goto(`/${surface}.html`);
         await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveAttribute('content', /script-src 'self'/);
         if (width === 320) await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
-        await verify(page, width === 320);
+        await verify(page, surface, width, width === 320);
         if (['index', 'pricing'].includes(surface) && width !== 320) {
           await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
           await page.screenshot({ path: testInfo.outputPath(`after-${surface}-${width}-${colorScheme}.png`) });

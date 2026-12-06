@@ -282,8 +282,7 @@ class BrandTest(unittest.TestCase):
         build = json.loads((ROOT / 'brand/brand-build.json').read_text(encoding='utf-8'))
         self.assertEqual(build['strings'], self.brand['strings'])
         self.assertEqual(build['legal'], self.brand['legal'])
-        # Krotri is a registered d/b/a (owner, 5 Dec 2026); the no-break space is ky-ui's.
-        self.assertEqual(build['strings']['operatorLine'], 'Krotri, built on Ky\u00a0Technologies.')
+        self.assertEqual(build['strings']['technologyLine'], 'Built on Ky Technologies.')
 
     def test_ci_checks_the_recorded_ky_ui_commit(self):
         # CI's pinned ky-ui ref must be the commit brand/VERSION was generated from.
@@ -315,21 +314,31 @@ class BrandTest(unittest.TestCase):
                 label = f"<strong>{self.brand['products'][product]['short']}</strong>"
                 self.assertTrue(label in index, f"index.html lacks {label}")
 
-    def test_footer_is_the_operator_line(self):
-        line = self.brand["strings"]["operatorLine"]
-        for page in sorted(ROOT.glob('*.html')):
-            text = page.read_text(encoding='utf-8')
+    def test_footer_links_and_technology_line(self):
+        line = self.brand["strings"]["technologyLine"].replace("Ky Technologies", "Ky\u00a0Technologies")
+        eula_path = urlsplit(self.brand["legal"]["eula"]).path
+        privacy_path = urlsplit(self.brand["legal"]["privacy"]).path
+        for page in sorted(ROOT.glob("*.html")):
+            text = page.read_text(encoding="utf-8")
             footer = text[text.index('<footer class="site-footer">'):]
             with self.subTest(page=page.name):
-                self.assertEqual(footer.count(f'<p class="ky-legal-line">{line}</p>'), 1)
-                self.assertLess(footer.index('ky-legal-links'), footer.index('ky-legal-line'))
+                self.assertEqual(footer.count(f'<p class="footer-tech">{line}</p>'), 1)
+                self.assertNotIn("Krotri, built on", footer)
+                self.assertLess(footer.index("</nav>"), footer.index('<p class="footer-tech">'))
+                nav = footer.split('<nav class="footer-nav" aria-label="Footer">', 1)[1].split("</nav>", 1)[0]
                 parser = SiteParser()
-                parser.feed(footer)
-                for href in self.brand['legal'].values():
-                    links = [attrs for tag, attrs in parser.elements if tag == 'a' and attrs.get('href') == href]
-                    self.assertEqual(len(links), 1)
-                    self.assertEqual(links[0].get('target'), '_blank')
-                    self.assertEqual(links[0].get('rel'), 'noopener noreferrer')
+                parser.feed(nav)
+                hrefs = [attrs["href"] for tag, attrs in parser.elements if tag == "a"]
+                prefix = "/" if page.name == "404.html" else ""
+                expected_tail = [
+                    f"{prefix}refund.html",
+                    eula_path if prefix else eula_path.lstrip("/"),
+                    privacy_path if prefix else privacy_path.lstrip("/"),
+                ]
+                self.assertEqual(hrefs[-3:], expected_tail)
+                if page.name in ("eula.html", "privacy.html", "refund.html"):
+                    current = [attrs["href"] for tag, attrs in parser.elements if tag == "a" and attrs.get("aria-current") == "page"]
+                    self.assertEqual(current, [page.name])
 
     def test_every_footer_links_the_status_page(self):
         link = '<a class="footer-contact" href="https://status.krotri.com/">Status</a>'
