@@ -9,8 +9,11 @@ async function verify(page, surface, width, zoom) {
   const footer = page.locator('.site-footer');
   const nav = footer.locator('.footer-nav');
   const line = footer.locator('.footer-tech');
+  const techLink = line.getByRole('link', { name: techLine, exact: true });
   await expect(footer).toHaveCount(1);
   await expect(line).toHaveCount(1);
+  await expect(techLink).toHaveCount(1);
+  await expect(techLink).toHaveAttribute('href', 'https://github.com/Busnes-app');
   expect(await line.textContent()).toBe(techLine);
   expect(await line.textContent()).not.toContain('Krotri');
 
@@ -26,11 +29,15 @@ async function verify(page, surface, width, zoom) {
     await link.focus();
     await expect(link).toHaveCSS('outline-style', 'solid');
   }
+  await page.keyboard.press('Tab');
+  await techLink.focus();
+  await expect(techLink).toHaveCSS('outline-style', 'solid');
 
   await page.evaluate(() => document.fonts.ready);
   const metrics = await line.evaluate(el => {
+    const linkEl = el.querySelector('a') ?? el;
     const range = document.createRange();
-    range.selectNodeContents(el);
+    range.selectNodeContents(linkEl.firstChild ?? linkEl);
     const footer = el.closest('.site-footer');
     const nav = footer.querySelector('.footer-nav');
     const links = [...nav.querySelectorAll('a')];
@@ -46,7 +53,7 @@ async function verify(page, surface, width, zoom) {
         .map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)
         .reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
     };
-    const [ink, bg] = [luminance(getComputedStyle(el).color), luminance(getComputedStyle(footer).backgroundColor)];
+    const [ink, bg] = [luminance(getComputedStyle(linkEl).color), luminance(getComputedStyle(footer).backgroundColor)];
     return {
       lines: range.getClientRects().length,
       bottomGap: document.documentElement.scrollHeight - (footer.getBoundingClientRect().bottom + scrollY),
@@ -89,10 +96,11 @@ async function verify(page, surface, width, zoom) {
   if (zoom) {
     expect(metrics.size).toBeGreaterThanOrEqual(20);
     const phrases = await line.evaluate(el => ['Ky\u00a0Technologies'].map(name => {
-      const start = el.textContent.indexOf(name);
+      const textNode = (el.querySelector('a') ?? el).firstChild;
+      const start = textNode.textContent.indexOf(name);
       const range = document.createRange();
-      range.setStart(el.firstChild, start);
-      range.setEnd(el.firstChild, start + name.length);
+      range.setStart(textNode, start);
+      range.setEnd(textNode, start + name.length);
       return [...range.getClientRects()].map(rect => ({ left: rect.left, right: rect.right }));
     }));
     for (const rects of phrases) {
