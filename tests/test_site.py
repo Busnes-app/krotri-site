@@ -322,7 +322,7 @@ class BrandTest(unittest.TestCase):
             text = page.read_text(encoding="utf-8")
             footer = text[text.index('<footer class="site-footer">'):]
             with self.subTest(page=page.name):
-                self.assertEqual(footer.count(f'<p class="footer-tech">{line}</p>'), 1)
+                self.assertEqual(footer.count(f'<p class="footer-tech"><a href="https://github.com/Busnes-app">{line}</a></p>'), 1)
                 self.assertNotIn("Krotri, built on", footer)
                 self.assertLess(footer.index("</nav>"), footer.index('<p class="footer-tech">'))
                 nav = footer.split('<nav class="footer-nav" aria-label="Footer">', 1)[1].split("</nav>", 1)[0]

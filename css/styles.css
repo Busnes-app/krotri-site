@@ -1589,6 +1589,9 @@ body > main { flex: 1; }
 .footer-contact:focus-visible { outline-offset: 2px; }
 .footer-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 1.25rem; }
 .footer-tech { text-align: right; }
+.footer-tech a { text-decoration: none; }
+.footer-tech a:hover { color: var(--accent); }
+.footer-tech a:focus-visible { outline-offset: 2px; }
 
 /* Legal pages: title band, summary ledger, contents rail and numbered article. */
 .policy-hero, .policy-summary, .policy-body { padding-inline: clamp(1.25rem, 4vw, 4rem); }
