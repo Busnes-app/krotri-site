@@ -45,10 +45,10 @@
       </nav>
     </div>
     <nav class="rail-tabs" aria-label="On this page">
-      <a href="#plans"><span>Plans</span></a>
-      <a href="#apps"><span>Apps</span></a>
-      <a href="#deployment"><span>Deployment</span></a>
-      <a href="#signup"><span>Signup</span></a>
+      <a href="#plans"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18M9 10v9m6-9v9"/></svg><span>Plans</span></a>
+      <a href="#apps"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>Apps</span></a>
+      <a href="#deployment"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 3h18v7H3zM3 14h18v7H3zM7 6.5h1m-1 11h1"/></svg><span>Deployment</span></a>
+      <a href="#signup"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M11 4H4v16h7m-1-8h11m-5-5 5 5-5 5"/></svg><span>Signup</span></a>
     </nav>
     <button class="rail-theme" type="button" aria-label="Switch color theme">
       <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
@@ -96,6 +96,14 @@
             </thead>
             <tbody>
               <tr>
+                <th scope="row">Price</th>
+                <td data-label="Personal"><span class="price-figure">$59.90<small>/yr</small></span><span class="price-equiv">($4.99/mo equiv.)</span></td>
+                <td data-label="Couple"><span class="price-figure">$99.90<small>/yr</small></span><span class="price-equiv">($8.33/mo equiv.)</span></td>
+                <td data-label="Family"><span class="price-figure">$159.90<small>/yr</small></span><span class="price-equiv">($13.33/mo equiv.)</span></td>
+                <td data-label="Business"><span class="price-figure">$99.90<small>/user/yr</small></span><span class="price-equiv">($8.33/user/mo equiv.), annual only, no org fee</span></td>
+                <td data-label="Enterprise">Custom quote</td>
+              </tr>
+              <tr>
                 <th scope="row">Who it’s for</th>
                 <td data-label="Personal">One person</td>
                 <td data-label="Couple">Two people</td>
@@ -132,14 +140,6 @@
                 <td data-label="Business">30 GB per user, pooled across the team</td>
                 <td data-label="Enterprise">Custom</td>
               </tr>
-              <tr>
-                <th scope="row">Price</th>
-                <td data-label="Personal">$59.90/yr ($4.99/mo equiv.)</td>
-                <td data-label="Couple">$99.90/yr ($8.33/mo equiv.)</td>
-                <td data-label="Family">$159.90/yr ($13.33/mo equiv.)</td>
-                <td data-label="Business">$99.90/user/yr ($8.33/user/mo equiv.), annual only, no org fee</td>
-                <td data-label="Enterprise">Custom quote</td>
-              </tr>
             </tbody>
           </table>
           <table class="limits-table plan-table plan-table-monthly">
@@ -152,6 +152,12 @@
               </tr>
             </thead>
             <tbody>
+              <tr>
+                <th scope="row">Price</th>
+                <td data-label="Personal"><span class="price-figure">$5.99<small>/mo</small></span></td>
+                <td data-label="Couple"><span class="price-figure">$9.99<small>/mo</small></span></td>
+                <td data-label="Family"><span class="price-figure">$15.99<small>/mo</small></span></td>
+              </tr>
               <tr>
                 <th scope="row">Who it’s for</th>
                 <td data-label="Personal">One person</td>
@@ -181,12 +187,6 @@
                 <td data-label="Personal">20 GB</td>
                 <td data-label="Couple">40 GB shared</td>
                 <td data-label="Family">100 GB shared</td>
-              </tr>
-              <tr>
-                <th scope="row">Price</th>
-                <td data-label="Personal">$5.99/mo</td>
-                <td data-label="Couple">$9.99/mo</td>
-                <td data-label="Family">$15.99/mo</td>
               </tr>
             </tbody>
           </table>

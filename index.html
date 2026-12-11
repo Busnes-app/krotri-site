@@ -45,13 +45,13 @@
       </nav>
     </div>
     <nav class="rail-tabs" aria-label="On this page">
-      <a href="#apps"><span>Apps</span></a>
-      <a href="#stack"><span>Source</span></a>
-      <a href="#limits"><span>Limits</span></a>
-      <a href="#mailboxes"><span>Address</span></a>
-      <a href="#setup"><span>Setup</span></a>
-      <a href="#questions"><span>Questions</span></a>
-      <a href="#signup"><span>Signup</span></a>
+      <a href="#apps"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>Apps</span></a>
+      <a href="#stack"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg><span>Source</span></a>
+      <a href="#limits"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2 3.5 5v6q0 7 8.5 11 8.5-4 8.5-11V5zM12 7v6m0 3v.2"/></svg><span>Limits</span></a>
+      <a href="#mailboxes"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M16 8v6a2.5 2.5 0 0 0 5 0v-2a9 9 0 1 0-4 7.5M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg><span>Address</span></a>
+      <a href="#setup"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h5m4 0h9M7 4h4v4H7zM13 10h4v4h-4zM8 16h4v4H8z"/></svg><span>Setup</span></a>
+      <a href="#questions"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0M9 9a3 3 0 1 1 4.5 2.6Q12 12.4 12 14m0 3v.1"/></svg><span>Questions</span></a>
+      <a href="#signup"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M11 4H4v16h7m-1-8h11m-5-5 5 5-5 5"/></svg><span>Signup</span></a>
     </nav>
     <button class="rail-theme" type="button" aria-label="Switch color theme">
       <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
@@ -75,8 +75,8 @@
               <input class="visually-hidden" type="radio" name="hosting" id="hosting-zentri" checked>
               <input class="visually-hidden" type="radio" name="hosting" id="hosting-self">
               <div class="who-track">
-                <label for="hosting-zentri">Krotri runs them</label>
-                <label for="hosting-self">You run them</label>
+                <label for="hosting-zentri"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 19a5 5 0 0 1-1-9.9 7 7 0 0 1 13.5 1.1A4.4 4.4 0 0 1 18 19Z"/></svg>Krotri runs them</label>
+                <label for="hosting-self"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 3h18v7H3zM3 14h18v7H3zM7 6.5h1m-1 11h1"/></svg>You run them</label>
                 <span class="who-thumb" aria-hidden="true"></span>
               </div>
               <div class="who-panel who-panel-zentri">
@@ -110,38 +110,36 @@
             <input class="visually-hidden" type="radio" name="suite-app" id="suite-vault">
 
             <div class="suite-hub">
-              <div class="suite-hub-id">
-                <picture class="suite-hub-mark">
-                  <source srcset="assets/mark-dark.svg" media="(prefers-color-scheme: dark)">
-                  <img src="assets/mark-light.svg" width="60" height="60" alt="" fetchpriority="high">
-                </picture>
-                <div class="suite-hub-copy">
-                  <strong>One Krotri Account</strong>
-                  <span>Passkeys · Authenticator · Device approval</span>
-                </div>
-              </div>
-              <span class="suite-hub-pill">EU Cloud or Self-Host</span>
+              <strong>One Krotri Account</strong>
+              <span>Passkeys · Authenticator · Device approval</span>
             </div>
 
-            <svg class="suite-bus" viewBox="0 0 560 36" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <path pathLength="1" d="M30,0 L30,18 L492,18"/>
-              <path pathLength="1" d="M68,18 L68,36 M209,18 L209,36 M351,18 L351,36 M492,18 L492,36"/>
-              <circle cx="30" cy="18" r="3.4"/>
-              <circle cx="68" cy="18" r="2.6"/>
-              <circle cx="209" cy="18" r="2.6"/>
-              <circle cx="351" cy="18" r="2.6"/>
-              <circle cx="492" cy="18" r="2.6"/>
-            </svg>
-
-            <div class="suite-apps">
-              <label for="suite-mail"><picture><source srcset="assets/icons/mail-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/mail.svg" width="32" height="32" alt=""></picture><span>Email</span></label>
-              <label for="suite-contacts"><picture><source srcset="assets/icons/contacts-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/contacts.svg" width="32" height="32" alt=""></picture><span>Contacts</span></label>
-              <label for="suite-cal"><picture><source srcset="assets/icons/calendar-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/calendar.svg" width="32" height="32" alt=""></picture><span>Calendar</span></label>
-              <label for="suite-tasks"><picture><source srcset="assets/icons/tasks-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/tasks.svg" width="32" height="32" alt=""></picture><span>Tasks</span></label>
-              <label for="suite-notes"><picture><source srcset="assets/icons/notes-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/notes.svg" width="32" height="32" alt=""></picture><span>Notes</span></label>
-              <label for="suite-drive"><picture><source srcset="assets/icons/drive-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/drive.svg" width="32" height="32" alt=""></picture><span>Drive</span></label>
-              <label for="suite-chat"><picture><source srcset="assets/icons/messages-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/messages.svg" width="32" height="32" alt=""></picture><span>Chat</span></label>
-              <label for="suite-vault"><picture><source srcset="assets/icons/vault-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/vault.svg" width="32" height="32" alt=""></picture><span>Vault</span></label>
+            <div class="suite-map">
+              <svg class="suite-bus" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M150 50 C219 50 201 158 300 200"/>
+                <path d="M150 150 C219 150 201 150 300 200"/>
+                <path d="M150 250 C219 250 201 250 300 200"/>
+                <path d="M150 350 C219 350 201 242 300 200"/>
+                <path d="M450 50 C381 50 399 158 300 200"/>
+                <path d="M450 150 C381 150 399 150 300 200"/>
+                <path d="M450 250 C381 250 399 250 300 200"/>
+                <path d="M450 350 C381 350 399 242 300 200"/>
+              </svg>
+              <picture class="suite-hub-mark">
+                <source srcset="assets/mark-dark.svg" media="(prefers-color-scheme: dark)">
+                <img src="assets/mark-light.svg" width="96" height="96" alt="" fetchpriority="high">
+              </picture>
+              <span class="suite-host">EU Cloud or Self-Host</span>
+              <div class="suite-apps">
+                <label for="suite-mail"><picture><source srcset="assets/icons/mail-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/mail.svg" width="32" height="32" alt=""></picture><span>Email</span></label>
+                <label for="suite-contacts"><picture><source srcset="assets/icons/contacts-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/contacts.svg" width="32" height="32" alt=""></picture><span>Contacts</span></label>
+                <label for="suite-cal"><picture><source srcset="assets/icons/calendar-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/calendar.svg" width="32" height="32" alt=""></picture><span>Calendar</span></label>
+                <label for="suite-tasks"><picture><source srcset="assets/icons/tasks-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/tasks.svg" width="32" height="32" alt=""></picture><span>Tasks</span></label>
+                <label for="suite-notes"><picture><source srcset="assets/icons/notes-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/notes.svg" width="32" height="32" alt=""></picture><span>Notes</span></label>
+                <label for="suite-drive"><picture><source srcset="assets/icons/drive-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/drive.svg" width="32" height="32" alt=""></picture><span>Drive</span></label>
+                <label for="suite-chat"><picture><source srcset="assets/icons/messages-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/messages.svg" width="32" height="32" alt=""></picture><span>Chat</span></label>
+                <label for="suite-vault"><picture><source srcset="assets/icons/vault-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/vault.svg" width="32" height="32" alt=""></picture><span>Vault</span></label>
+              </div>
             </div>
 
             <div class="suite-foot">
@@ -156,12 +154,6 @@
               <span class="suite-meta">8 apps · 1 sign-in</span>
             </div>
           </fieldset>
-
-          <ol class="callouts">
-            <li><a href="#apps"><span class="key">1</span><strong>One sign-in</strong><span>One account opens every app.</span></a></li>
-            <li><a href="#stack"><span class="key">2</span><strong>Public source</strong><span>Read the code, or run it yourself.</span></a></li>
-            <li><a href="#limits"><span class="key">3</span><strong>Clear limits</strong><span>Where each protection stops.</span></a></li>
-          </ol>
         </div>
       </div>
     </section>
@@ -183,48 +175,72 @@
           <input class="visually-hidden" type="radio" name="app" id="app-chat">
           <input class="visually-hidden" type="radio" name="app" id="app-vault">
           <div class="tour-list">
-            <label for="app-mail"><picture class="app-icon"><source srcset="assets/icons/mail-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/mail.svg" width="36" height="36" alt=""></picture><strong>Email</strong><span>Encrypted mail with folders and search.</span></label>
-            <label for="app-contacts"><picture class="app-icon"><source srcset="assets/icons/contacts-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/contacts.svg" width="36" height="36" alt=""></picture><strong>Contacts</strong><span>One address book right alongside your mail.</span></label>
-            <label for="app-cal"><picture class="app-icon"><source srcset="assets/icons/calendar-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/calendar.svg" width="36" height="36" alt=""></picture><strong>Calendar</strong><span>On the web and in your phone’s calendar app.</span></label>
-            <label for="app-tasks"><picture class="app-icon"><source srcset="assets/icons/tasks-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/tasks.svg" width="36" height="36" alt=""></picture><strong>Tasks</strong><span>To-dos with due dates, priorities, and tags.</span></label>
-            <label for="app-notes"><picture class="app-icon"><source srcset="assets/icons/notes-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/notes.svg" width="36" height="36" alt=""></picture><strong>Notes</strong><span>Notebooks encrypted right in your browser.</span></label>
-            <label for="app-drive"><picture class="app-icon"><source srcset="assets/icons/drive-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/drive.svg" width="36" height="36" alt=""></picture><strong>Drive</strong><span>Shared files, plus end-to-end encrypted vaults.</span></label>
-            <label for="app-chat"><picture class="app-icon"><source srcset="assets/icons/messages-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/messages.svg" width="36" height="36" alt=""></picture><strong>Chat</strong><span>End-to-end encrypted chat and calls.</span></label>
-            <label for="app-vault"><picture class="app-icon"><source srcset="assets/icons/vault-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/vault.svg" width="36" height="36" alt=""></picture><strong>Vault</strong><span>Logins, cards, and secure notes in an encrypted vault.</span></label>
+            <label for="app-mail"><picture class="app-icon"><source srcset="assets/icons/mail-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/mail.svg" width="36" height="36" alt=""></picture><strong>Email</strong></label>
+            <label for="app-contacts"><picture class="app-icon"><source srcset="assets/icons/contacts-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/contacts.svg" width="36" height="36" alt=""></picture><strong>Contacts</strong></label>
+            <label for="app-cal"><picture class="app-icon"><source srcset="assets/icons/calendar-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/calendar.svg" width="36" height="36" alt=""></picture><strong>Calendar</strong></label>
+            <label for="app-tasks"><picture class="app-icon"><source srcset="assets/icons/tasks-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/tasks.svg" width="36" height="36" alt=""></picture><strong>Tasks</strong></label>
+            <label for="app-notes"><picture class="app-icon"><source srcset="assets/icons/notes-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/notes.svg" width="36" height="36" alt=""></picture><strong>Notes</strong></label>
+            <label for="app-drive"><picture class="app-icon"><source srcset="assets/icons/drive-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/drive.svg" width="36" height="36" alt=""></picture><strong>Drive</strong></label>
+            <label for="app-chat"><picture class="app-icon"><source srcset="assets/icons/messages-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/messages.svg" width="36" height="36" alt=""></picture><strong>Chat</strong></label>
+            <label for="app-vault"><picture class="app-icon"><source srcset="assets/icons/vault-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/vault.svg" width="36" height="36" alt=""></picture><strong>Vault</strong></label>
           </div>
           <div class="tour-shots">
-            <picture class="shot-mail">
-              <source srcset="assets/apps/mail-nord.webp" media="(prefers-color-scheme: dark)">
-              <img src="assets/apps/mail-paper.webp" width="1440" height="900" loading="lazy" alt="Krotri inbox listing five messages, with mailboxes and settings in a sidebar.">
-            </picture>
-            <picture class="shot-contacts">
-              <source srcset="assets/apps/contacts-nord.webp" media="(prefers-color-scheme: dark)">
-              <img src="assets/apps/contacts-paper.webp" width="1440" height="900" loading="lazy" alt="Krotri address book listing five contacts with their email addresses.">
-            </picture>
-            <picture class="shot-cal">
-              <source srcset="assets/apps/cal-nord.webp" media="(prefers-color-scheme: dark)">
-              <img src="assets/apps/cal-paper.webp" width="1440" height="900" loading="lazy" alt="Calendar week view with stand-ups, a client call, an invoice run, and lunch.">
-            </picture>
-            <picture class="shot-tasks">
-              <source srcset="assets/apps/tasks-nord.webp" media="(prefers-color-scheme: dark)">
-              <img src="assets/apps/tasks-paper.webp" width="1440" height="900" loading="lazy" alt="Task list with five open to-dos, each with a due date and tags.">
-            </picture>
-            <picture class="shot-notes">
-              <source srcset="assets/apps/notes-nord.webp" media="(prefers-color-scheme: dark)">
-              <img src="assets/apps/notes-paper.webp" width="1440" height="900" loading="lazy" alt="Notebook with three notes and one open for editing.">
-            </picture>
-            <picture class="shot-drive">
-              <source srcset="assets/apps/drive-nord.webp" media="(prefers-color-scheme: dark)">
-              <img src="assets/apps/drive-paper.webp" width="1440" height="900" loading="lazy" alt="Drive folder listing two files with modified dates and sizes.">
-            </picture>
-            <picture class="shot-chat">
-              <source srcset="assets/apps/chat-nord.webp" media="(prefers-color-scheme: dark)">
-              <img src="assets/apps/chat-paper.webp" width="1440" height="900" loading="lazy" alt="Chat room with a conversation between three people.">
-            </picture>
-            <picture class="shot-vault">
-              <source srcset="assets/apps/vault-nord.webp" media="(prefers-color-scheme: dark)">
-              <img src="assets/apps/vault-paper.webp" width="1440" height="900" loading="lazy" alt="Password vault showing sample logins for Alex Morgan, with vault filters and a search field.">
-            </picture>
+            <figure class="shot-mail">
+              <figcaption>Encrypted mail with folders and search.</figcaption>
+              <picture>
+                <source srcset="assets/apps/mail-nord.webp" media="(prefers-color-scheme: dark)">
+                <img src="assets/apps/mail-paper.webp" width="1440" height="900" loading="lazy" alt="Krotri inbox listing five messages, with mailboxes and settings in a sidebar.">
+              </picture>
+            </figure>
+            <figure class="shot-contacts">
+              <figcaption>One address book right alongside your mail.</figcaption>
+              <picture>
+                <source srcset="assets/apps/contacts-nord.webp" media="(prefers-color-scheme: dark)">
+                <img src="assets/apps/contacts-paper.webp" width="1440" height="900" loading="lazy" alt="Krotri address book listing five contacts with their email addresses.">
+              </picture>
+            </figure>
+            <figure class="shot-cal">
+              <figcaption>On the web and in your phone’s calendar app.</figcaption>
+              <picture>
+                <source srcset="assets/apps/cal-nord.webp" media="(prefers-color-scheme: dark)">
+                <img src="assets/apps/cal-paper.webp" width="1440" height="900" loading="lazy" alt="Calendar week view with stand-ups, a client call, an invoice run, and lunch.">
+              </picture>
+            </figure>
+            <figure class="shot-tasks">
+              <figcaption>To-dos with due dates, priorities, and tags.</figcaption>
+              <picture>
+                <source srcset="assets/apps/tasks-nord.webp" media="(prefers-color-scheme: dark)">
+                <img src="assets/apps/tasks-paper.webp" width="1440" height="900" loading="lazy" alt="Task list with five open to-dos, each with a due date and tags.">
+              </picture>
+            </figure>
+            <figure class="shot-notes">
+              <figcaption>Notebooks encrypted right in your browser.</figcaption>
+              <picture>
+                <source srcset="assets/apps/notes-nord.webp" media="(prefers-color-scheme: dark)">
+                <img src="assets/apps/notes-paper.webp" width="1440" height="900" loading="lazy" alt="Notebook with three notes and one open for editing.">
+              </picture>
+            </figure>
+            <figure class="shot-drive">
+              <figcaption>Shared files, plus end-to-end encrypted vaults.</figcaption>
+              <picture>
+                <source srcset="assets/apps/drive-nord.webp" media="(prefers-color-scheme: dark)">
+                <img src="assets/apps/drive-paper.webp" width="1440" height="900" loading="lazy" alt="Drive folder listing two files with modified dates and sizes.">
+              </picture>
+            </figure>
+            <figure class="shot-chat">
+              <figcaption>End-to-end encrypted chat and calls.</figcaption>
+              <picture>
+                <source srcset="assets/apps/chat-nord.webp" media="(prefers-color-scheme: dark)">
+                <img src="assets/apps/chat-paper.webp" width="1440" height="900" loading="lazy" alt="Chat room with a conversation between three people.">
+              </picture>
+            </figure>
+            <figure class="shot-vault">
+              <figcaption>Logins, cards, and secure notes in an encrypted vault.</figcaption>
+              <picture>
+                <source srcset="assets/apps/vault-nord.webp" media="(prefers-color-scheme: dark)">
+                <img src="assets/apps/vault-paper.webp" width="1440" height="900" loading="lazy" alt="Password vault showing sample logins for Alex Morgan, with vault filters and a search field.">
+              </picture>
+            </figure>
             <p class="tour-note">Screenshots from a demo organization with sample data.</p>
           </div>
         </fieldset>
