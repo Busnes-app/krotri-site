@@ -25,3 +25,27 @@ test('privacy names Twilio and the international transfer scope', async ({ page 
   await expect(recipients).toContainText('Cloudflare, Inc., and Twilio are established in the United States');
   await expect(recipients).toContainText('the email addresses, phone numbers, and messages used for system email and recovery, may be processed outside the EEA, UK, or Switzerland');
 });
+
+test('privacy links UTPCPL and PA Attorney General complaint path', async ({ page }) => {
+  await page.goto('/privacy.html');
+  const rights = page.locator('#rights + p');
+  await expect(rights.locator('a', { hasText: 'Pennsylvania Unfair Trade Practices and Consumer Protection Law (UTPCPL)' })).toHaveAttribute(
+    'href',
+    'https://www.pa.gov/content/dam/copapwp-pagov/en/health/documents/topics/documents/laws-and-regulations/Unfair_Trade_Act.pdf'
+  );
+  await expect(rights).toContainText(
+    'If you do not have a local data protection supervisory authority, you may lodge a complaint, regardless of your location, under the UTPCPL by contacting the PA Attorney General’s Office.'
+  );
+  await expect(rights.locator('a', { hasText: 'PA Attorney General’s Office' })).toHaveAttribute(
+    'href',
+    'https://www.attorneygeneral.gov/submit-a-complaint/'
+  );
+});
+
+test('privacy commits to direct notification and consent before policy changes', async ({ page }) => {
+  await page.goto('/privacy.html');
+  const changes = page.locator('#changes + p');
+  await expect(changes).toContainText(
+    'The effective date identifies the applicable version. We will communicate changes to this policy by way of a direct notification before they take effect and obtain consent.'
+  );
+});
