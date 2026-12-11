@@ -1624,6 +1624,10 @@ body > main { flex: 1; }
 .policy-layout article li + li { margin-top: 0.5rem; }
 .policy-layout article strong { color: var(--ink-strong); }
 .policy-hero a, .policy-ledger a, .policy-layout article a { color: var(--accent); font-weight: 700; }
+.policy-reader-note { margin-top: 2.5rem; padding: 1.5rem 1.75rem; border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--accent-soft); color: var(--ink-strong); }
+.policy-reader-note .policy-eyebrow { margin-bottom: 0.5rem; }
+.policy-layout article .policy-reader-note h3 { margin: 0 0 0.75rem; color: var(--ink-strong); }
+.policy-layout article .policy-reader-note p:last-child { margin-bottom: 0; }
 @media (max-width: 47.99rem) {
   .policy-summary-head, .policy-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .policy-ledger { margin-top: 2rem; }
