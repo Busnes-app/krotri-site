@@ -7,7 +7,7 @@ cp index.html pricing.html compare.html founders.html privacy.html refund.html e
 cp CNAME .nojekyll robots.txt sitemap.xml favicon.ico _site/
 cp .well-known/security.txt _site/.well-known/
 cp css/styles.css _site/css/
-cp js/site.js js/theme.js _site/js/
+cp js/site.js js/theme.js js/privacy-reader.js _site/js/
 cp assets/fira-sans-*.woff2 assets/fira-sans-OFL.txt \
    assets/mark.svg assets/mark-light.svg assets/mark-dark.svg \
    assets/mark-32.png assets/apple-touch-icon.png \
