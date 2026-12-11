@@ -1614,9 +1614,11 @@ body > main { flex: 1; }
 .policy-toc { position: sticky; top: 1.5rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; font-size: 0.875rem; }
 .policy-toc strong { margin-bottom: 0.4rem; color: var(--ink-strong); }
 .policy-toc a { color: var(--ink); text-decoration: none; }
+.policy-toc a.policy-toc-sub { padding-inline-start: 0.75rem; font-size: 0.8125rem; }
 .policy-toc a:hover, .policy-toc a:focus-visible { color: var(--ink-strong); text-decoration: underline; }
 .policy-layout article h2 { margin: 3rem 0 1rem; font-size: 1.5rem; line-height: 1.15; letter-spacing: -0.02em; }
 .policy-layout article h2:first-child { margin-top: 0; }
+.policy-layout article h3 { margin: 2rem 0 0.625rem; font-size: 1.125rem; line-height: 1.25; letter-spacing: -0.015em; }
 .policy-layout article p { margin-bottom: 1.125rem; color: var(--ink); line-height: 1.65; }
 .policy-layout article ul { margin: 0 0 1.375rem; padding-inline-start: 1.5rem; color: var(--ink); }
 .policy-layout article li + li { margin-top: 0.5rem; }
