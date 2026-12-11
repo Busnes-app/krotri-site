@@ -41,3 +41,11 @@ test('privacy links UTPCPL and PA Attorney General complaint path', async ({ pag
     'https://www.attorneygeneral.gov/submit-a-complaint/'
   );
 });
+
+test('privacy commits to direct notification and consent before policy changes', async ({ page }) => {
+  await page.goto('/privacy.html');
+  const changes = page.locator('#changes + p');
+  await expect(changes).toContainText(
+    'The effective date identifies the applicable version. We will communicate changes to this policy by way of a direct notification before they take effect and obtain consent.'
+  );
+});
