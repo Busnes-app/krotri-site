@@ -52,8 +52,42 @@ class SiteTest(unittest.TestCase):
                         self.assertTrue((ROOT / rel_path).is_file())
                     if target.fragment:
                         self.assertIn(target.fragment, page_ids[rel_path or page])
-        self.assertGreaterEqual(self.links.count("#signup"), 2)
+        self.assertGreaterEqual(self.links.count("#signup"), 1)
         self.assertIn("pricing.html", self.links)
+
+    def test_hosted_signup_links_point_to_billing_trial(self):
+        signup_url = "https://billing.krotri.app/trial"
+        for page in ("index.html", "pricing.html", "compare.html", "founders.html"):
+            rail = [
+                attrs["href"]
+                for tag, attrs in self.pages[page]
+                if tag == "a" and "rail-signup" in attrs.get("class", "").split()
+            ]
+            with self.subTest(page=page, check="rail_signup"):
+                self.assertEqual(rail, [signup_url])
+
+        for page, min_links in (("index.html", 4), ("pricing.html", 2), ("founders.html", 7)):
+            hrefs = [attrs["href"] for tag, attrs in self.pages[page] if tag == "a"]
+            with self.subTest(page=page, check="signup_count"):
+                self.assertGreaterEqual(hrefs.count(signup_url), min_links)
+
+        founders_checkout = [
+            attrs["href"]
+            for tag, attrs in self.pages["founders.html"]
+            if tag == "a" and attrs.get("data-track") == "begin_checkout"
+        ]
+        self.assertEqual(len(founders_checkout), 6)
+        self.assertTrue(all(href == signup_url for href in founders_checkout), founders_checkout)
+
+        prelaunch = re.compile(r"opening shortly|opening soon|prepares to open|request early access", re.I)
+        for page, elements in self.pages.items():
+            text = (ROOT / page).read_text(encoding="utf-8")
+            with self.subTest(page=page, check="no_prelaunch_copy"):
+                self.assertIsNone(prelaunch.search(text))
+            for tag, attrs in elements:
+                if tag == "a" and attrs.get("href", "").startswith("mailto:"):
+                    with self.subTest(page=page, href=attrs["href"]):
+                        self.assertEqual(urlsplit(attrs["href"]).query, "")
 
     def test_page_assets_exist(self):
         assets = []
