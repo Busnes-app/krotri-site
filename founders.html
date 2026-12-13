@@ -202,7 +202,7 @@
           <article>
             <h3>Where Proton, Tuta, Fastmail &amp; mailbox.org beat us today</h3>
             <ul class="compare-list">
-              <li><strong>Calendar &amp; contact encryption:</strong> Tuta encrypts calendars and contacts end to end (including event times). Krotri encrypts them at rest, not end to end.</li>
+              <li><strong>Calendar privacy:</strong> Tuta encrypts event times. Krotri keeps them readable for scheduling.</li>
               <li><strong>Default Drive end-to-end encryption:</strong> Proton encrypts every Drive file end to end by default. Krotri encrypts Drive files end to end inside dedicated vaults, and encrypts non-vault files at rest under your organization’s key.</li>
               <li><strong>Track record &amp; third-party audits:</strong> Fastmail (1999), Tuta (2011), Proton (2014), and mailbox.org (mid-2010s) have years of history, and Proton has published third-party audits. Krotri is brand new, and our independent security audit is still ahead.</li>
               <li><strong>Pure speed for plain email:</strong> If you only want fast, polished email without suite tools or end-to-end encrypted vaults, Fastmail remains the gold standard.</li>
@@ -221,8 +221,8 @@
         <div class="parts security-grid">
           <article>
             <h3>End-to-end vs. at rest</h3>
-            <p><strong>End-to-end encrypted:</strong> mail between Krotri users (enforced OpenPGP), Notes, Chat (messages, files, and calls), Vault contents (unlocked by your separate master password), and Drive vaults (post-quantum ML-KEM-768 + X25519).</p>
-            <p><strong>Encrypted at rest:</strong> Contacts, Calendar &amp; Task details (times and attendees stay readable for sync), and Drive files outside a vault. Incoming mail from outside Krotri is encrypted to your browser-held OpenPGP key on arrival.</p>
+            <p><strong>End-to-end encrypted:</strong> mail between Krotri users (enforced OpenPGP), <a href="privacy.html#mail-contacts">web contacts after migration</a>, Notes, Chat (messages, files, and calls), Vault contents (unlocked by your separate master password), and Drive vaults (post-quantum ML-KEM-768 + X25519).</p>
+            <p><strong>Encrypted at rest:</strong> Calendar &amp; Task details (times and attendees stay readable for sync), and Drive files outside a vault. Incoming mail from outside Krotri is encrypted to your browser-held OpenPGP key on arrival.</p>
           </article>
           <article>
             <h3>Isolated orgs &amp; zero trackers</h3>

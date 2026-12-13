@@ -19,6 +19,17 @@ def section(page, anchor):
 
 
 class PolicyTest(unittest.TestCase):
+    def test_mail_contact_privacy(self):
+        policy = (ROOT / "privacy.html").read_text(encoding="utf-8")
+        mail = text(policy.split('<h3 id="app-mail">', 1)[1].split("<h3", 1)[0])
+        for phrase in ("account keyring", "full OpenPGP certificates", "HMAC-SHA-256",
+                       "within your account", "public primary key", "across accounts",
+                       "Until the encrypted copy is saved", "Earlier backups", "CardDAV", "CSV or vCard"):
+            self.assertIn(phrase, mail)
+        self.assertNotIn("Contacts, mail filters", policy)
+        self.assertNotIn("Contacts and contact groups", mail)
+        self.assertIn('id="mail-contacts"', policy)
+
     def test_sending_infrastructure_and_feedback(self):
         sending = section("eula.html", "acceptable-use")
         for clause in (
