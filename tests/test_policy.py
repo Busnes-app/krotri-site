@@ -24,8 +24,11 @@ class PolicyTest(unittest.TestCase):
         mail = text(policy.split('<h3 id="app-mail">', 1)[1].split("<h3", 1)[0])
         for phrase in ("account keyring", "full OpenPGP certificates", "HMAC-SHA-256",
                        "within your account", "public primary key", "across accounts",
-                       "Until the encrypted copy is saved", "Earlier backups", "CardDAV", "CSV or vCard"):
+                       "CardDAV", "CSV or vCard"):
             self.assertIn(phrase, mail)
+        self.assertNotIn("Existing contacts.", mail)
+        self.assertNotIn("Older contacts", policy)
+        self.assertNotIn("contacts awaiting migration", policy)
         self.assertNotIn("Contacts, mail filters", policy)
         self.assertNotIn("Contacts and contact groups", mail)
         self.assertIn('id="mail-contacts"', policy)
