@@ -31,7 +31,9 @@ class PolicyTest(unittest.TestCase):
         self.assertNotIn("contacts awaiting migration", policy)
         self.assertNotIn("Contacts, mail filters", policy)
         self.assertNotIn("Contacts and contact groups", mail)
-        self.assertIn('id="mail-contacts"', policy)
+        contacts = policy.split('id="mail-contacts"', 1)[1].split("</ul>", 1)[0]
+        self.assertRegex(contacts, r"</h4>\s*<ul>")
+        self.assertEqual(contacts.count("<li><strong>"), 3)
 
     def test_sending_infrastructure_and_feedback(self):
         sending = section("eula.html", "acceptable-use")
@@ -127,18 +129,22 @@ class PolicyTest(unittest.TestCase):
             with self.subTest(clause=clause):
                 self.assertIn(clause, bans)
 
-    def test_summary_and_refund_match_spam_policy(self):
-        eula = (ROOT / "eula.html").read_text(encoding="utf-8")
-        summary = text(eula.split('<section class="policy-summary"', 1)[1].split("</section>", 1)[0])
+    def test_legal_pages_go_directly_to_the_full_policy(self):
+        for page in ("refund.html", "privacy.html", "eula.html"):
+            with self.subTest(page=page):
+                markup = (ROOT / page).read_text(encoding="utf-8")
+                self.assertNotIn('class="policy-summary"', markup)
+                self.assertNotIn('id="summary"', markup)
+                self.assertIn('<section class="policy-body">', markup)
+
+    def test_refund_matches_spam_policy(self):
         refund = section("refund.html", "abuse")
         for clause in (
             "Banned accounts forfeit prepaid fees and credit, with no refund except where applicable law requires one.",
             "No appeals for spam, except one review within 14 days of the ban if you believe your account was compromised; send the request to legal@krotri.com.",
         ):
             with self.subTest(clause=clause):
-                self.assertIn(clause, summary)
                 self.assertIn(clause, refund)
-        self.assertIn("We may ban accounts for spam without notice.", summary)
 
     def test_conduct_closure_and_review_boundary(self):
         bans = section("eula.html", "suspension")
@@ -152,11 +158,8 @@ class PolicyTest(unittest.TestCase):
                 self.assertIn(clause, bans)
         self.assertNotIn("request review of a non-spam ban or restriction", bans)
 
-    def test_summary_and_refund_match_conduct_policy(self):
-        eula = (ROOT / "eula.html").read_text(encoding="utf-8")
-        summary = text(eula.split('<section class="policy-summary"', 1)[1].split("</section>", 1)[0])
+    def test_refund_matches_conduct_policy(self):
         clause = "We may close accounts without notice for harassing, demeaning, or unlawful conduct on or off Krotri; closures are final and fees are not refunded except where the law requires otherwise, with one compromised-account review available within 14 days of closure at legal@krotri.com."
-        self.assertIn(clause, summary)
         self.assertIn(clause, section("refund.html", "abuse"))
 
     def test_copyright_agent_and_navigation(self):
@@ -226,9 +229,9 @@ class PolicyTest(unittest.TestCase):
             ("eula.html", "you may request one review within 14 days of the closure", "you may request unlimited reviews", "test_conduct_closure_and_review_boundary"),
             ("eula.html", "except where the law requires otherwise.", "without exception.", "test_conduct_closure_and_review_boundary"),
             ("eula.html", "spam bans and conduct closures are subject only", "spam bans are subject only", "test_conduct_closure_and_review_boundary"),
-            ("eula.html", "except where the law requires otherwise, with one", "without exception, with one", "test_summary_and_refund_match_conduct_policy"),
-            ("refund.html", "except where the law requires otherwise, with one", "without exception, with one", "test_summary_and_refund_match_conduct_policy"),
-            ("refund.html", "within 14 days of closure", "within 30 days of closure", "test_summary_and_refund_match_conduct_policy"),
+            ("refund.html", "within 14 days of the ban", "within 30 days of the ban", "test_refund_matches_spam_policy"),
+            ("refund.html", "except where the law requires otherwise, with one", "without exception, with one", "test_refund_matches_conduct_policy"),
+            ("refund.html", "within 14 days of closure", "within 30 days of closure", "test_refund_matches_conduct_policy"),
             ("eula.html", "DMCA-1088501", "DMCA-0000000", "test_copyright_agent_and_navigation"),
             ("eula.html", "mailto:copyright@krotri.com", "mailto:legal@krotri.com", "test_copyright_agent_and_navigation"),
             ("eula.html", "physical or electronic signature as the copyright owner", "name as the copyright owner", "test_dmca_notice_elements_and_takedown"),

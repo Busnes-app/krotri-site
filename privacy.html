@@ -43,23 +43,6 @@
       <p class="policy-scope"><strong>Not using our hosted service?</strong> This policy does not apply to you. If you run the open-source Ky apps yourself, or use a server someone else runs, see the <a href="https://busnes.app/privacy.html">busnes.app Privacy Policy</a>.</p>
     </div></section>
 
-    <section class="policy-summary" aria-labelledby="summary"><div class="wrap">
-      <div class="policy-summary-head"><p class="policy-eyebrow">The short version</p><h2 id="summary">Hosted in the EU. Never sold, never used for ads.</h2><p>This summary is not the full policy. The text below governs.</p></div>
-      <dl class="policy-ledger">
-        <div><dt>This website</dt><dd>This website has no analytics, ad trackers, or cookies. If you click the optional light/dark mode switch, that UI preference is stored locally in your browser’s <code>localStorage</code>.</dd></div>
-        <div><dt>Where it runs</dt><dd>The marketing site and status page are hosted on GitHub Pages (GitHub, Inc., USA). Hosted Krotri application servers, databases, file storage, and encrypted backups run with Hetzner in the EU (Falkenstein and Nuremberg, Germany, with database and backup redundancy in Helsinki, Finland). Mail from outside Krotri arrives directly at our own receiving servers. Mail to recipients outside Krotri is sent from Krotri’s own mail servers (via our dedicated outbound mail gateway hosted with InterServer over WireGuard). System email goes through Twilio Email; recovery texts and calls go through Twilio Verify.</dd></div>
-        <div><dt>Before launch</dt><dd>Hosted service descriptions below reflect our launch architecture and govern hosted accounts once self-serve signup opens (today we only process early-access and support emails sent to <code>support@krotri.com</code>).</dd></div>
-        <div><dt>How we use it</dt><dd>We use your account, app content, and sign-in records to run and secure the service, and send only transactional service messages and paid-customer correspondence (never unsolicited marketing).</dd></div>
-        <div><dt>Payments</dt><dd>Paddle acts as our Merchant of Record and handles checkout, taxes, billing receipts, and payment processing. Krotri never sees full payment card numbers.</dd></div>
-        <div><dt>No ads or AI training</dt><dd>No ads. We never sell your content or use it to train AI models.</dd></div>
-        <div><dt>Encryption</dt><dd>Krotri Mail messages between Krotri users (and inbound external mail once received), Krotri Calendar event and task details, Krotri Drive files and filenames, Krotri Notes, Krotri Chat messages, files, and member-to-member calls, and Krotri Vault secrets are end-to-end encrypted. The <a href="#app-mail">Krotri Mail web app</a> encrypts your address book end to end. We can still read mail filters and operational metadata. In a web browser, the optional Krotri Verify extension checks that the app code is our signed release; without it, the app shows a “code not verified” notice.</dd></div>
-        <div><dt>Abuse and access</dt><dd>Isolated automated scanners check inbound and outbound unencrypted mail in memory for spam and malware and process bounces and complaints. We hold no key to your end-to-end encrypted data, so we cannot read it even under a court order; abuse reports are investigated using reporter-supplied headers and delivery metadata.</dd></div>
-        <div><dt>Backups</dt><dd>Client-encrypted disaster-recovery backups expire automatically within up to 50 days.</dd></div>
-        <div><dt>Work accounts</dt><dd>In a work account, your organization controls your workspace data. Shared Krotri plans have no master key. If a dedicated Enterprise deployment registers an organization-held Key Steward, Krotri never holds that key and every use is shown to the member affected.</dd></div>
-        <div><dt>Your rights</dt><dd>You can ask to see, correct, export, or delete your information (including GDPR rights for EEA, UK, and Swiss users).</dd></div>
-      </dl>
-    </div></section>
-
     <section class="policy-body"><div class="wrap policy-layout">
       <nav class="policy-toc" aria-label="Privacy Policy contents">
         <strong>Contents</strong>
@@ -117,9 +100,11 @@
         </ul>
 
         <h4 id="mail-contacts">Contacts in the web app</h4>
-        <p>Your browser uses your account keyring to encrypt names, email addresses, phone numbers, postal addresses, notes, groups, photos, full OpenPGP certificates and your key verification decisions before upload. Search, import and export run in your browser.</p>
-        <p><strong>What Krotri can see.</strong> To index email addresses, your browser sends a one-way tag for each address. It trims spaces, converts the address to lowercase and uses a key unique to your account (HMAC-SHA-256). The same address produces the same tag within your account. We can also see an associated OpenPGP public primary key when present, references to encrypted photos, data sizes and revision numbers. A public key can link entries across accounts. Mail routing still reveals email addresses, and looking up a key can disclose an address to a key directory.</p>
-        <p><strong>Copies outside Krotri.</strong> The encrypted address book does not sync through CardDAV or the mobile and desktop mail apps. Ending sync does not erase copies already on devices or other servers. Anyone with access to an exported CSV or vCard file can read it. Keep these files in a secure place.</p>
+        <ul>
+          <li><strong>Encrypted in your browser:</strong> Your browser uses your account keyring to encrypt names, email addresses, phone numbers, postal addresses, notes, groups, photos, full OpenPGP certificates and your key verification decisions before upload. Search, import and export run in your browser.</li>
+          <li><strong>What Krotri can see:</strong> To index email addresses, your browser sends a one-way tag for each address. It trims spaces, converts the address to lowercase and uses a key unique to your account (HMAC-SHA-256). The same address produces the same tag within your account. We can also see an associated OpenPGP public primary key when present, references to encrypted photos, data sizes and revision numbers. A public key can link entries across accounts. Mail routing still reveals email addresses, and looking up a key can disclose an address to a key directory.</li>
+          <li><strong>Copies outside Krotri:</strong> The encrypted address book does not sync through CardDAV or the mobile and desktop mail apps. Ending sync does not erase copies already on devices or other servers. Anyone with access to an exported CSV or vCard file can read it. Keep these files in a secure place.</li>
+        </ul>
 
         <h3 id="app-calendar">Krotri Calendar (Calendars, events, tasks &amp; booking pages)</h3>
         <ul>
