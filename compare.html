@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Krotri compared with Proton, Tuta, mailbox.org, and Fastmail: apps, encryption, source code, and prices, including where they do better.">
+  <meta name="description" content="Krotri compared with Proton, Tuta, mailbox.org, Fastmail, and Aster Mail: apps, encryption, source code, and prices, including where they do better.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Krotri">
   <meta property="og:title" content="How Krotri compares">
-  <meta property="og:description" content="Krotri next to Proton, Tuta, mailbox.org, and Fastmail, including where they do better.">
+  <meta property="og:description" content="Krotri next to Proton, Tuta, mailbox.org, Fastmail, and Aster Mail, including where they do better.">
   <meta property="og:url" content="https://krotri.com/compare.html">
   <meta property="og:image" content="https://krotri.com/assets/og-card.png">
   <meta property="og:image:width" content="1200">
@@ -59,11 +59,11 @@
     </button>
   </header>
 
-  <main id="main">
+  <main id="main" class="comparison">
     <section class="page-head" aria-labelledby="page-title">
       <div class="wrap">
         <h1 id="page-title">How Krotri <span>compares.</span></h1>
-        <p class="hero-description">A candid look at Krotri alongside Proton, Tuta, mailbox.org, and Fastmail — including where they do better. Krotri’s column reflects our planned launch build, and every detail about other providers comes from their own pages, checked on 23 November 2026.</p>
+        <p class="hero-description">Compare our planned launch build with Proton, Tuta, mailbox.org, Fastmail, and Aster Mail, including where they do better. See <a href="#sources">each provider’s sources and review dates</a>.</p>
         <p class="slot">Plans and prices change — check each provider’s site before you decide</p>
       </div>
     </section>
@@ -72,9 +72,9 @@
       <div class="wrap">
         <div class="section-heading">
           <h2 id="apps-title">Apps in every plan.</h2>
-          <p>What’s included out of the box. “No” means that provider doesn’t offer that app in its plans.</p>
+          <p>All eight apps come with every Krotri plan. A checkmark means the app is included. An X means the provider doesn’t list a built-in app.</p>
         </div>
-        <table class="limits-table plan-table">
+        <table class="limits-table compare-table">
           <thead>
             <tr>
               <th scope="col"><span class="visually-hidden">Feature</span></th>
@@ -83,72 +83,81 @@
               <th scope="col">Tuta</th>
               <th scope="col">mailbox.org</th>
               <th scope="col">Fastmail</th>
+              <th scope="col">Aster Mail</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <th scope="row">Email</th>
-              <td data-label="Krotri">Yes</td>
-              <td data-label="Proton">Yes</td>
-              <td data-label="Tuta">Yes</td>
-              <td data-label="mailbox.org">Yes</td>
-              <td data-label="Fastmail">Yes</td>
+              <td data-label="Krotri"><span class="answer" role="img" aria-label="Yes">✓</span></td>
+              <td data-label="Proton"><span class="answer" role="img" aria-label="Yes">✓</span></td>
+              <td data-label="Tuta"><span class="answer" role="img" aria-label="Yes">✓</span></td>
+              <td data-label="mailbox.org"><span class="answer" role="img" aria-label="Yes">✓</span></td>
+              <td data-label="Fastmail"><span class="answer" role="img" aria-label="Yes">✓</span></td>
+              <td data-label="Aster Mail"><span class="answer" role="img" aria-label="Yes">✓</span></td>
             </tr>
             <tr>
               <th scope="row">Contacts</th>
-              <td data-label="Krotri">Yes</td>
-              <td data-label="Proton">Yes</td>
-              <td data-label="Tuta">Yes</td>
-              <td data-label="mailbox.org">Yes</td>
-              <td data-label="Fastmail">Yes</td>
+              <td data-label="Krotri"><span class="answer" role="img" aria-label="Yes">✓</span> Web only</td>
+              <td data-label="Proton"><span class="answer" role="img" aria-label="Yes">✓</span></td>
+              <td data-label="Tuta"><span class="answer" role="img" aria-label="Yes">✓</span></td>
+              <td data-label="mailbox.org"><span class="answer" role="img" aria-label="Yes">✓</span></td>
+              <td data-label="Fastmail"><span class="answer" role="img" aria-label="Yes">✓</span></td>
+              <td data-label="Aster Mail"><span class="answer" role="img" aria-label="Yes">✓</span></td>
             </tr>
             <tr>
               <th scope="row">Calendar</th>
-              <td data-label="Krotri">Yes</td>
-              <td data-label="Proton">Yes</td>
-              <td data-label="Tuta">Yes</td>
-              <td data-label="mailbox.org">Yes</td>
-              <td data-label="Fastmail">Yes</td>
+              <td data-label="Krotri"><span class="answer" role="img" aria-label="Yes">✓</span></td>
+              <td data-label="Proton"><span class="answer" role="img" aria-label="Yes">✓</span></td>
+              <td data-label="Tuta"><span class="answer" role="img" aria-label="Yes">✓</span></td>
+              <td data-label="mailbox.org"><span class="answer" role="img" aria-label="Yes">✓</span></td>
+              <td data-label="Fastmail"><span class="answer" role="img" aria-label="Yes">✓</span></td>
+              <td data-label="Aster Mail">Beta</td>
             </tr>
             <tr>
               <th scope="row">Tasks</th>
-              <td data-label="Krotri">Yes</td>
-              <td data-label="Proton">No</td>
-              <td data-label="Tuta">No</td>
-              <td data-label="mailbox.org">Yes</td>
-              <td data-label="Fastmail">No</td>
+              <td data-label="Krotri"><span class="answer" role="img" aria-label="Yes">✓</span></td>
+              <td data-label="Proton"><span class="answer" role="img" aria-label="No">✕</span></td>
+              <td data-label="Tuta"><span class="answer" role="img" aria-label="No">✕</span></td>
+              <td data-label="mailbox.org"><span class="answer" role="img" aria-label="Yes">✓</span></td>
+              <td data-label="Fastmail"><span class="answer" role="img" aria-label="No">✕</span></td>
+              <td data-label="Aster Mail"><span class="answer" role="img" aria-label="No">✕</span></td>
             </tr>
             <tr>
               <th scope="row">Notes</th>
-              <td data-label="Krotri">Yes</td>
-              <td data-label="Proton">No</td>
-              <td data-label="Tuta">No</td>
+              <td data-label="Krotri"><span class="answer" role="img" aria-label="Yes">✓</span></td>
+              <td data-label="Proton"><span class="answer" role="img" aria-label="No">✕</span></td>
+              <td data-label="Tuta"><span class="answer" role="img" aria-label="No">✕</span></td>
               <td data-label="mailbox.org">Business plans only</td>
-              <td data-label="Fastmail">Yes</td>
+              <td data-label="Fastmail"><span class="answer" role="img" aria-label="Yes">✓</span></td>
+              <td data-label="Aster Mail"><span class="answer" role="img" aria-label="No">✕</span></td>
             </tr>
             <tr>
               <th scope="row">Drive</th>
-              <td data-label="Krotri">Yes</td>
-              <td data-label="Proton">Yes</td>
-              <td data-label="Tuta">Closed beta</td>
+              <td data-label="Krotri"><span class="answer" role="img" aria-label="Yes">✓</span></td>
+              <td data-label="Proton"><span class="answer" role="img" aria-label="Yes">✓</span></td>
+              <td data-label="Tuta"><span class="answer" role="img" aria-label="Yes">✓</span> Legend and Unlimited (open beta)</td>
               <td data-label="mailbox.org">Standard plan and up</td>
-              <td data-label="Fastmail">Yes, 10 GB on most plans</td>
+              <td data-label="Fastmail"><span class="answer" role="img" aria-label="Yes">✓</span> 10&nbsp;GB on most plans</td>
+              <td data-label="Aster Mail"><span class="answer" role="img" aria-label="No">✕</span></td>
             </tr>
             <tr>
               <th scope="row">Password manager</th>
-              <td data-label="Krotri">Yes</td>
+              <td data-label="Krotri"><span class="answer" role="img" aria-label="Yes">✓</span> Krotri Vault</td>
               <td data-label="Proton"><a href="https://proton.me/pass">Proton Pass</a>; features depend on plan</td>
-              <td data-label="Tuta">No</td>
-              <td data-label="mailbox.org">No</td>
+              <td data-label="Tuta"><span class="answer" role="img" aria-label="No">✕</span></td>
+              <td data-label="mailbox.org"><span class="answer" role="img" aria-label="No">✕</span></td>
               <td data-label="Fastmail">Integrates external password managers</td>
+              <td data-label="Aster Mail"><span class="answer" role="img" aria-label="No">✕</span></td>
             </tr>
             <tr>
               <th scope="row">Team chat</th>
-              <td data-label="Krotri">Yes</td>
-              <td data-label="Proton">No (video calls are a separate app)</td>
-              <td data-label="Tuta">No</td>
+              <td data-label="Krotri"><span class="answer" role="img" aria-label="Yes">✓</span> Chat and calls</td>
+              <td data-label="Proton"><span class="answer" role="img" aria-label="No">✕</span> Video calls are a separate app</td>
+              <td data-label="Tuta"><span class="answer" role="img" aria-label="No">✕</span></td>
               <td data-label="mailbox.org">Standard plan and up</td>
-              <td data-label="Fastmail">No</td>
+              <td data-label="Fastmail"><span class="answer" role="img" aria-label="No">✕</span></td>
+              <td data-label="Aster Mail"><span class="answer" role="img" aria-label="No">✕</span></td>
             </tr>
           </tbody>
         </table>
@@ -159,9 +168,9 @@
       <div class="wrap">
         <div class="section-heading">
           <h2 id="encryption-title">What’s encrypted.</h2>
-          <p>“End-to-end” means only you and the people you share with can read your content. “At rest” means it’s stored encrypted, though the service can decrypt it while you use it.</p>
+          <p>End-to-end encryption keeps content readable only on your devices and those of the people you share it with. Encryption at rest protects stored data, but the provider may hold the keys. An X means the app or feature is missing.</p>
         </div>
-        <table class="limits-table plan-table">
+        <table class="limits-table compare-table">
           <thead>
             <tr>
               <th scope="col"><span class="visually-hidden">Feature</span></th>
@@ -170,109 +179,124 @@
               <th scope="col">Tuta</th>
               <th scope="col">mailbox.org</th>
               <th scope="col">Fastmail</th>
+              <th scope="col">Aster Mail</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <th scope="row">Email</th>
-              <td data-label="Krotri">Enforced for every account. Incoming mail is encrypted to your key on arrival, and mail between Krotri users is end-to-end.</td>
+              <td data-label="Krotri">Between Krotri users, messages, subjects, and attachments are encrypted end to end. Routing headers stay visible.</td>
               <td data-label="Proton">Enforced, including mail from other providers. Subject lines are not end-to-end encrypted.</td>
-              <td data-label="Tuta">Enforced, including subject and names. Addresses and dates are not encrypted. Only works between Tuta accounts: encrypted mail to anyone else is a password-protected link opened on Tuta’s site.</td>
+              <td data-label="Tuta">Tuta encrypts mail between accounts, including subjects and names. Addresses and dates stay visible. Others read encrypted mail via a password-protected link on Tuta’s site.</td>
               <td data-label="mailbox.org">Opt-in. Done on mailbox.org’s servers.</td>
-              <td data-label="Fastmail">No. Disk encryption only, with keys Fastmail holds.</td>
+              <td data-label="Fastmail"><span class="answer" role="img" aria-label="No">✕</span> Disk encryption only, with keys Fastmail holds.</td>
+              <td data-label="Aster Mail">End-to-end between Aster accounts, including subjects. Incoming mail from other providers is encrypted on arrival.</td>
             </tr>
             <tr>
-              <th scope="row">Works with other encrypted mail (OpenPGP)</th>
-              <td data-label="Krotri">Yes</td>
-              <td data-label="Proton">Yes</td>
-              <td data-label="Tuta">No, Tuta’s own format only</td>
-              <td data-label="mailbox.org">Yes</td>
+              <th scope="row">OpenPGP support</th>
+              <td data-label="Krotri"><span class="answer" role="img" aria-label="Yes">✓</span> With a compatible recipient key</td>
+              <td data-label="Proton"><span class="answer" role="img" aria-label="Yes">✓</span></td>
+              <td data-label="Tuta"><span class="answer" role="img" aria-label="No">✕</span> Tuta’s own format only</td>
+              <td data-label="mailbox.org"><span class="answer" role="img" aria-label="Yes">✓</span></td>
               <td data-label="Fastmail">Only through another email app</td>
+              <td data-label="Aster Mail"><span class="answer" role="img" aria-label="Yes">✓</span></td>
             </tr>
             <tr>
               <th scope="row">Contacts</th>
-              <td data-label="Krotri">End-to-end in the web app. Address tags and public primary keys remain visible.</td>
+              <td data-label="Krotri">The web app encrypts contacts end to end. Address tags and public keys stay visible. CardDAV sync is unavailable.</td>
               <td data-label="Proton">Zero-access encrypted, except name and email address</td>
               <td data-label="Tuta">End-to-end, every field</td>
               <td data-label="mailbox.org">Not encrypted</td>
               <td data-label="Fastmail">Disk encryption only</td>
+              <td data-label="Aster Mail">Encrypted on your device. Aster can’t read your contacts.</td>
             </tr>
             <tr>
               <th scope="row">Calendar</th>
-              <td data-label="Krotri">Details encrypted under your keys. Not end-to-end; times and attendees are readable.</td>
+              <td data-label="Krotri">End-to-end for event titles, locations, notes, and attendee names. Dates, times, repeat rules, email addresses, and RSVPs stay visible.</td>
               <td data-label="Proton">End-to-end, except times and repeat rules</td>
               <td data-label="Tuta">End-to-end, every field including times</td>
               <td data-label="mailbox.org">Not encrypted</td>
               <td data-label="Fastmail">Disk encryption only</td>
+              <td data-label="Aster Mail">Events encrypted on your device before storage (beta)</td>
             </tr>
             <tr>
               <th scope="row">Tasks</th>
-              <td data-label="Krotri">Details encrypted under your keys. Not end-to-end; due dates and status are readable.</td>
-              <td data-label="Proton">No tasks app</td>
-              <td data-label="Tuta">No tasks app</td>
+              <td data-label="Krotri">End-to-end for titles, notes, reminders, and attachments. Due dates, priority, and completion status stay visible.</td>
+              <td data-label="Proton"><span class="answer" role="img" aria-label="No tasks app">✕</span></td>
+              <td data-label="Tuta"><span class="answer" role="img" aria-label="No tasks app">✕</span></td>
               <td data-label="mailbox.org">Not stated</td>
-              <td data-label="Fastmail">No tasks app</td>
+              <td data-label="Fastmail"><span class="answer" role="img" aria-label="No tasks app">✕</span></td>
+              <td data-label="Aster Mail"><span class="answer" role="img" aria-label="No tasks app">✕</span></td>
             </tr>
             <tr>
               <th scope="row">Notes</th>
-              <td data-label="Krotri">End-to-end</td>
-              <td data-label="Proton">No notes app</td>
-              <td data-label="Tuta">No notes app</td>
+              <td data-label="Krotri">End-to-end for notebooks, ink, comments, and attachments. Membership and reminder times stay visible.</td>
+              <td data-label="Proton"><span class="answer" role="img" aria-label="No notes app">✕</span></td>
+              <td data-label="Tuta"><span class="answer" role="img" aria-label="No notes app">✕</span></td>
               <td data-label="mailbox.org">Not stated</td>
               <td data-label="Fastmail">Disk encryption only</td>
+              <td data-label="Aster Mail"><span class="answer" role="img" aria-label="No notes app">✕</span></td>
             </tr>
             <tr>
               <th scope="row">Password vaults</th>
-              <td data-label="Krotri">Vault contents are end-to-end encrypted. Your master password unlocks the vault; account and session metadata remain visible.</td>
+              <td data-label="Krotri">End-to-end for items, folder names, and attachments. Unlock with the suite keyring or a master password. Item types and counts stay visible.</td>
               <td data-label="Proton"><a href="https://proton.me/pass/security">Proton Pass</a>: end-to-end, including passwords, usernames, website addresses, and secure notes.</td>
-              <td data-label="Tuta">No password manager</td>
-              <td data-label="mailbox.org">No password manager</td>
+              <td data-label="Tuta"><span class="answer" role="img" aria-label="No password manager">✕</span></td>
+              <td data-label="mailbox.org"><span class="answer" role="img" aria-label="No password manager">✕</span></td>
               <td data-label="Fastmail">Encryption depends on your external password manager; Fastmail has no built-in vault.</td>
+              <td data-label="Aster Mail"><span class="answer" role="img" aria-label="No password manager">✕</span></td>
             </tr>
             <tr>
               <th scope="row">Office documents, spreadsheets, and presentations</th>
-              <td data-label="Krotri">Drive + Euro-Office: not end-to-end, since the editor works on readable files. We’re still testing hosted Office before turning it on.</td>
+              <td data-label="Krotri">End-to-end editing in the browser with CryptPad for documents, spreadsheets, and slides. Still in testing.</td>
               <td data-label="Proton"><a href="https://proton.me/drive/docs">Docs</a> and <a href="https://proton.me/drive/sheets">Sheets</a> are end-to-end encrypted; a dedicated presentation editor is not listed.</td>
-              <td data-label="Tuta">No Office editor</td>
+              <td data-label="Tuta"><span class="answer" role="img" aria-label="No Office editor">✕</span></td>
               <td data-label="mailbox.org"><a href="https://mailbox.org/en/product/office/">Office</a>: encrypted in transit. End-to-end protection during editing is not stated.</td>
-              <td data-label="Fastmail">No Office editor</td>
+              <td data-label="Fastmail"><span class="answer" role="img" aria-label="No Office editor">✕</span></td>
+              <td data-label="Aster Mail"><span class="answer" role="img" aria-label="No Office editor">✕</span></td>
             </tr>
             <tr>
               <th scope="row">Drive</th>
-              <td data-label="Krotri">Encrypted at rest under your organization’s key, plus end-to-end vaults</td>
+              <td data-label="Krotri">End-to-end for all files, version history, and file and folder names. Folder structure, sizes, and permissions stay visible.</td>
               <td data-label="Proton">End-to-end, including file and folder names</td>
-              <td data-label="Tuta">End-to-end (closed beta)</td>
+              <td data-label="Tuta">End-to-end, including file names and types</td>
               <td data-label="mailbox.org">Opt-in OpenPGP for individual files; Guard must be enabled</td>
               <td data-label="Fastmail">Disk encryption only</td>
+              <td data-label="Aster Mail"><span class="answer" role="img" aria-label="No Drive app">✕</span></td>
             </tr>
             <tr>
               <th scope="row">Team chat</th>
-              <td data-label="Krotri">End-to-end. Room names, membership, reactions, and timestamps remain visible.</td>
-              <td data-label="Proton">No standalone team chat; Meet has meeting chat.</td>
-              <td data-label="Tuta">No team chat</td>
+              <td data-label="Krotri">End-to-end for messages, edits, files, and thumbnails. Room names, members, reactions, read receipts, and timestamps stay visible.</td>
+              <td data-label="Proton"><span class="answer" role="img" aria-label="No">✕</span> Meet only offers chat during meetings.</td>
+              <td data-label="Tuta"><span class="answer" role="img" aria-label="No team chat">✕</span></td>
               <td data-label="mailbox.org"><a href="https://mailbox.org/en/product/office/">TLS in transit</a>; end-to-end encryption is not stated.</td>
-              <td data-label="Fastmail">No team chat</td>
+              <td data-label="Fastmail"><span class="answer" role="img" aria-label="No team chat">✕</span></td>
+              <td data-label="Aster Mail"><span class="answer" role="img" aria-label="No team chat">✕</span></td>
             </tr>
             <tr>
               <th scope="row">Voice and video calls</th>
-              <td data-label="Krotri">Calls will be end-to-end encrypted at launch.</td>
+              <td data-label="Krotri">End-to-end between members. Calls with external guests use transport encryption only, with members’ consent.</td>
               <td data-label="Proton"><a href="https://proton.me/meet">Proton Meet</a>: audio, video, screen sharing, and meeting chat are end-to-end encrypted.</td>
-              <td data-label="Tuta">No calling app</td>
+              <td data-label="Tuta"><span class="answer" role="img" aria-label="No calling app">✕</span></td>
               <td data-label="mailbox.org"><a href="https://mailbox.org/en/product/meet/">Meet</a>: TLS in transit. End-to-end encryption is not stated.</td>
-              <td data-label="Fastmail">No calling app</td>
+              <td data-label="Fastmail"><span class="answer" role="img" aria-label="No calling app">✕</span></td>
+              <td data-label="Aster Mail"><span class="answer" role="img" aria-label="No calling app">✕</span></td>
             </tr>
             <tr>
               <th scope="row">Quantum-safe</th>
-              <td data-label="Krotri">Drive vaults</td>
+              <td data-label="Krotri">Mail with compatible keys, plus key protection for Drive, Calendar, Tasks, and Notes. Post-quantum keys for Chat rooms are still in testing.</td>
               <td data-label="Proton"><a href="https://proton.me/support/mail-post-quantum-protection">Proton Mail</a>: opt-in for new encrypted emails (rolling out gradually).</td>
-              <td data-label="Tuta">Yes, for mail between Tuta accounts</td>
-              <td data-label="mailbox.org">No</td>
-              <td data-label="Fastmail">No</td>
+              <td data-label="Tuta"><span class="answer" role="img" aria-label="Yes">✓</span> Mail between Tuta accounts and files in Tuta Drive</td>
+              <td data-label="mailbox.org"><span class="answer" role="img" aria-label="No">✕</span></td>
+              <td data-label="Fastmail"><span class="answer" role="img" aria-label="No">✕</span></td>
+              <td data-label="Aster Mail"><span class="answer" role="img" aria-label="Yes">✓</span> Mail between Aster accounts with post-quantum keys</td>
             </tr>
           </tbody>
         </table>
-        <p>Passwords, Office editing, and calls were checked against the linked provider pages on 24 November 2026; Proton’s post-quantum Mail support was checked on 25 November 2026. Krotri’s column reflects our planned launch build, and hosted Office editing is still being tested.</p>
-        <p class="table-note">An independent security audit is still ahead for the Krotri suite.</p>
+        <p class="table-note">How Krotri handles outside mail</p>
+        <p>Without OpenPGP, mail servers can read messages in transit. Krotri scans incoming mail for spam and malware, then encrypts it to your public key. If you haven’t set up a key yet, Krotri uses your organization’s server key until yours is ready. <a href="privacy.html#app-mail">Mail privacy details</a></p>
+        <p class="table-note">What’s still in development</p>
+        <p>Krotri’s column describes the planned launch. We’re still working on hosted Calendar and Tasks, encrypted Drive editing, and calls. See <a href="privacy.html#data">what each app encrypts</a> and <a href="privacy.html#app-calendar">what stays visible for scheduling</a>.</p>
       </div>
     </section>
 
@@ -280,9 +304,9 @@
       <div class="wrap">
         <div class="section-heading">
           <h2 id="trust-title">Trust and control.</h2>
-          <p>Can you inspect the code or host it yourself? Note that mailbox.org and Fastmail don’t market end-to-end encryption, so an end-to-end security audit doesn’t apply to them.</p>
+          <p>Can you inspect the code or host it yourself? The optional <a href="privacy.html#app-verify">Krotri Verify extension</a> checks supported web apps against signed releases. For mailbox.org and Fastmail, N/A refers to audits of end-to-end encryption.</p>
         </div>
-        <table class="limits-table plan-table">
+        <table class="limits-table compare-table">
           <thead>
             <tr>
               <th scope="col"><span class="visually-hidden">Feature</span></th>
@@ -291,32 +315,36 @@
               <th scope="col">Tuta</th>
               <th scope="col">mailbox.org</th>
               <th scope="col">Fastmail</th>
+              <th scope="col">Aster Mail</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <th scope="row">Public source code</th>
-              <td data-label="Krotri">Apps and servers (password manager web frontend is not public yet)</td>
+              <td data-label="Krotri">Public Ky app and server code, including the <a href="https://github.com/Busnes-app/KyVault-web">Vault web app</a> and <a href="https://github.com/Busnes-app/KyVault-backend">server</a></td>
               <td data-label="Proton">Apps only</td>
               <td data-label="Tuta">Apps only</td>
               <td data-label="mailbox.org">Built on open-source parts; its own code isn’t published</td>
               <td data-label="Fastmail">Its mail server (Cyrus) only; apps and service aren’t published</td>
+              <td data-label="Aster Mail">Web, desktop, Android, Calendar, and Bridge are public. Server code is private.</td>
             </tr>
             <tr>
               <th scope="row">Run it yourself</th>
-              <td data-label="Krotri">Yes</td>
-              <td data-label="Proton">No</td>
-              <td data-label="Tuta">No</td>
-              <td data-label="mailbox.org">No</td>
-              <td data-label="Fastmail">No</td>
+              <td data-label="Krotri"><span class="answer" role="img" aria-label="Yes">✓</span> Run Ky for free. Hosted features can differ.</td>
+              <td data-label="Proton"><span class="answer" role="img" aria-label="No">✕</span></td>
+              <td data-label="Tuta"><span class="answer" role="img" aria-label="No">✕</span></td>
+              <td data-label="mailbox.org"><span class="answer" role="img" aria-label="No">✕</span></td>
+              <td data-label="Fastmail"><span class="answer" role="img" aria-label="No">✕</span></td>
+              <td data-label="Aster Mail"><span class="answer" role="img" aria-label="No">✕</span></td>
             </tr>
             <tr>
               <th scope="row">Independent security audit</th>
-              <td data-label="Krotri">Pending</td>
+              <td data-label="Krotri">Krotri suite audit pending</td>
               <td data-label="Proton">Published (Securitum, 2021)</td>
-              <td data-label="Tuta">No report published</td>
+              <td data-label="Tuta"><span class="answer" role="img" aria-label="No">✕</span> Report not published</td>
               <td data-label="mailbox.org">N/A</td>
               <td data-label="Fastmail">N/A</td>
+              <td data-label="Aster Mail">Planned for 2027</td>
             </tr>
           </tbody>
         </table>
@@ -327,9 +355,9 @@
       <div class="wrap">
         <div class="section-heading">
           <h2 id="prices-title">Prices.</h2>
-          <p>Regular per-month prices on yearly billing, as each provider lists them (excluding temporary first-year promos). Tuta and mailbox.org bill in euros.</p>
+          <p>A free tier is a hosted mailbox you can keep without paying. Trials don’t count. Paid prices show the regular monthly cost with annual billing. Tuta and mailbox.org bill in euros.</p>
         </div>
-        <table class="limits-table plan-table">
+        <table class="limits-table compare-table">
           <thead>
             <tr>
               <th scope="col"><span class="visually-hidden">Feature</span></th>
@@ -338,51 +366,69 @@
               <th scope="col">Tuta</th>
               <th scope="col">mailbox.org</th>
               <th scope="col">Fastmail</th>
+              <th scope="col">Aster Mail</th>
             </tr>
           </thead>
           <tbody>
             <tr>
+              <th scope="row">Free tier</th>
+              <td data-label="Krotri"><span class="answer" role="img" aria-label="No">✕</span></td>
+              <td data-label="Proton"><span class="answer" role="img" aria-label="Yes">✓</span> 500&nbsp;MB, <a href="https://proton.me/support/get-started-mail">up&nbsp;to&nbsp;1&nbsp;GB</a></td>
+              <td data-label="Tuta"><span class="answer" role="img" aria-label="Yes">✓</span> 1&nbsp;GB</td>
+              <td data-label="mailbox.org"><span class="answer" role="img" aria-label="No">✕</span></td>
+              <td data-label="Fastmail"><span class="answer" role="img" aria-label="No">✕</span></td>
+              <td data-label="Aster Mail"><span class="answer" role="img" aria-label="Yes">✓</span> 10&nbsp;GB</td>
+            </tr>
+            <tr>
               <th scope="row">Personal</th>
-              <td data-label="Krotri">$4.99/mo ($59.90/yr)</td>
-              <td data-label="Proton">Mail Plus $3.99; Unlimited $9.99</td>
-              <td data-label="Tuta">Revolutionary €3; Legend €8</td>
-              <td data-label="mailbox.org">Standard €3; Premium €9</td>
+              <td data-label="Krotri">Personal <strong class="rate">$4.99/mo</strong><span class="detail rate">$59.90/yr</span><span class="detail">20&nbsp;GB</span></td>
+              <td data-label="Proton">Mail Plus $3.99<br>Unlimited $9.99</td>
+              <td data-label="Tuta">Revolutionary €3<br>Legend €8</td>
+              <td data-label="mailbox.org">Standard €3<br>Premium €9</td>
               <td data-label="Fastmail">$5</td>
+              <td data-label="Aster Mail">Star <strong class="rate">$2.42/mo</strong><span class="detail rate">$28.99/yr</span></td>
             </tr>
             <tr>
               <th scope="row">Two people</th>
-              <td data-label="Krotri">Couple $8.33/mo ($99.90/yr)</td>
+              <td data-label="Krotri">Couple <strong class="rate">$8.33/mo</strong><span class="detail rate">$99.90/yr</span><span class="detail">40&nbsp;GB shared</span></td>
               <td data-label="Proton">Duo $14.99</td>
-              <td data-label="Tuta">Extra member €3 or €8 each</td>
+              <td data-label="Tuta">€3 or €8 per extra&nbsp;member</td>
               <td data-label="mailbox.org">Each person pays for a plan</td>
               <td data-label="Fastmail">Duo $8</td>
+              <td data-label="Aster Mail">Duo <strong class="rate">$10/mo</strong><span class="detail rate">$119.99/yr</span></td>
             </tr>
             <tr>
               <th scope="row">Family of six</th>
-              <td data-label="Krotri">Family $13.33/mo ($159.90/yr)</td>
+              <td data-label="Krotri">Family <strong class="rate">$13.33/mo</strong><span class="detail rate">$159.90/yr</span><span class="detail">100&nbsp;GB shared</span></td>
               <td data-label="Proton">Family $23.99</td>
-              <td data-label="Tuta">Extra members €3 or €8 each</td>
+              <td data-label="Tuta">€3 or €8 per extra&nbsp;member</td>
               <td data-label="mailbox.org">Each person pays for a plan</td>
               <td data-label="Fastmail">Family $11</td>
+              <td data-label="Aster Mail">Family <strong class="rate">$22/mo</strong><span class="detail rate">$263.99/yr</span></td>
             </tr>
             <tr>
-              <th scope="row">Business, per user</th>
-              <td data-label="Krotri">$8.33/mo ($99.90/yr, annual only), no organization fee</td>
+              <th scope="row">Business, per&nbsp;user</th>
+              <td data-label="Krotri"><strong class="rate">$8.33/mo</strong><span class="detail rate">$99.90/yr</span><span class="detail">30&nbsp;GB per user, pooled</span></td>
               <td data-label="Proton">$14.99 or $24.99</td>
               <td data-label="Tuta">€6, €8, or €12</td>
-              <td data-label="mailbox.org">€1, €4, or €12, plus a service package from €25/mo</td>
+              <td data-label="mailbox.org">€1, €4, or €12<span class="detail">+ service package from&nbsp;<span class="rate">€25/mo</span></span></td>
               <td data-label="Fastmail">$3, $5, or $9</td>
+              <td data-label="Aster Mail">Per-user rate not listed</td>
             </tr>
             <tr>
               <th scope="row">Your own instance</th>
-              <td data-label="Krotri">Enterprise Cloud<br>On Prem (contract)<br>Self-host for free</td>
+              <td data-label="Krotri"><a href="pricing.html#deployment">Enterprise</a> by quote<span class="detail">Dedicated cloud or on&nbsp;premises</span></td>
               <td data-label="Proton">Custom Enterprise plan</td>
               <td data-label="Tuta">Contact sales</td>
               <td data-label="mailbox.org">Enterprise on request</td>
               <td data-label="Fastmail">Not offered</td>
+              <td data-label="Aster Mail">Not listed</td>
             </tr>
           </tbody>
         </table>
+        <p class="table-note">Each Krotri plan has one storage pool for all eight apps.</p>
+        <p>Krotri Business is annual only, with no organization fee. Self-hosting the Ky apps is free.</p>
+        <p>During a Personal, Couple, or Family trial, you can receive outside mail and send to other Krotri users. Your first payment enables outside sending. Seven days after that payment, you can send files to outside recipients as encrypted Drive links. <a href="eula.html#acceptable-use">Sending limits</a> · <a href="pricing.html#plans">Plans and storage</a></p>
       </div>
     </section>
 
@@ -394,9 +440,10 @@
         </div>
         <ul class="edge-list">
           <li><strong>Tuta</strong> encrypts calendar event times. Krotri keeps event times readable for scheduling.</li>
-          <li><strong>Proton</strong> encrypts every Drive file end to end. We do that only inside vaults.</li>
+          <li><strong><a href="https://proton.me/meet">Proton Meet</a></strong> keeps calls encrypted end to end when guests join. Krotri calls with external guests use transport encryption only.</li>
           <li><strong>Proton</strong> has published independent security audits. Ours is still ahead.</li>
-          <li><strong>All four</strong> have years of track record — Fastmail since 1999, Tuta since 2011, Proton since 2014, and mailbox.org since the mid-2010s. Krotri is brand new.</li>
+          <li><strong>Aster Mail</strong> includes 10&nbsp;GB and one custom domain <a href="https://astermail.org/pricing/">for free</a>. Its <a href="https://help.astermail.org/articles/account-billing/plans-and-pricing">Family plan</a> shares 3 TB among up to six people. Ours shares 100&nbsp;GB.</li>
+          <li><strong>Fastmail, Tuta, Proton, and mailbox.org</strong> each have more than a decade of experience running email services. Krotri is brand new.</li>
           <li><strong>Fastmail</strong> is the most polished option out there if you just want fast, plain email.</li>
         </ul>
       </div>
@@ -406,13 +453,16 @@
       <div class="wrap">
         <div class="section-heading">
           <h2 id="sources-title">Sources.</h2>
-          <p>Checked on 23 November 2026 (passwords, Office editing, and calls on 24 November 2026; Proton post-quantum Mail on 25 November 2026).</p>
+          <p>We checked all six providers’ free tiers on 13 December 2026, along with Krotri, Aster Mail, Tuta Drive, and Proton Meet. We reviewed the other entries on 23 November 2026, with follow-ups on passwords, Office editing, and calls on 24 November and Proton’s post-quantum mail on 25 November.</p>
         </div>
         <ul class="source-list">
+          <li>Krotri: <a href="pricing.html#plans">plans</a>, <a href="privacy.html#data">privacy by app</a>, <a href="https://github.com/Busnes-app/KyPost-Server/blob/main/docs/RUNNING.md">self-hosted mail</a>, <a href="https://github.com/Busnes-app/kyverify">Krotri Verify</a></li>
+          <li>Krotri encryption: <a href="https://github.com/Busnes-app/KyPost-Server/blob/main/docs/E2E_PGP.md">OpenPGP</a>, <a href="https://github.com/Busnes-app/KyCalendar/blob/main/docs/CLAIMS-REGISTER.md">Calendar and Tasks launch status</a>, <a href="https://github.com/Busnes-app/KyCalendar/blob/main/docs/CONTENT-ENCRYPTION-FORMAT.md">Calendar keys</a>, <a href="https://github.com/Busnes-app/kydrive-server/blob/master/docs/superpowers/specs/2026-11-28-whole-drive-e2e-decisions.md">Drive design</a>, <a href="https://github.com/Busnes-app/kydrive-server/blob/master/docs/superpowers/specs/2026-11-22-e2e-vault-design.md">Drive keys</a>, <a href="https://github.com/Busnes-app/kydrive-server/blob/master/docs/VAULT-INTEGRATION.md">CryptPad</a>, <a href="https://github.com/Busnes-app/KyNotes-server/blob/master/docs/PQC.md">Notes keys</a>, <a href="https://github.com/Busnes-app/KyMessages-Native/blob/main/docs/PRODUCT.md">Chat</a>, <a href="https://github.com/Busnes-app/KyVault-backend/blob/main/MULTI_TENANCY.md">Vault unlock</a></li>
           <li>Proton: <a href="https://proton.me/pass">Pass</a>, <a href="https://proton.me/pass/security">Pass security</a>, <a href="https://proton.me/drive/docs">Docs</a>, <a href="https://proton.me/drive/sheets">Sheets</a>, <a href="https://proton.me/meet">Meet</a>, <a href="https://proton.me/pricing">pricing</a>, <a href="https://proton.me/business/plans">business plans</a>, <a href="https://proton.me/support/proton-mail-encryption-explained">mail encryption</a>, <a href="https://proton.me/support/mail-post-quantum-protection">post-quantum mail</a>, <a href="https://proton.me/support/how-to-use-pgp">PGP</a>, <a href="https://proton.me/support/proton-contacts">contacts</a>, <a href="https://proton.me/blog/protoncalendar-security-model">calendar security</a>, <a href="https://proton.me/drive/security">Drive security</a>, <a href="https://proton.me/community/open-source">open source</a>, <a href="https://proton.me/blog/security-audit">security audit</a></li>
-          <li>Tuta: <a href="https://tuta.com/pricing">pricing</a>, <a href="https://tuta.com/encryption">encryption</a>, <a href="https://tuta.com/blog/tuta-drive-in-beta-launch">Drive beta</a>, <a href="https://github.com/tutao/tutanota">source code</a></li>
+          <li>Tuta: <a href="https://tuta.com/pricing">pricing</a>, <a href="https://tuta.com/encryption">encryption</a>, <a href="https://tuta.com/blog/tuta-drive-launches-open-beta">Drive availability and encryption</a>, <a href="https://github.com/tutao/tutanota">source code</a></li>
           <li>mailbox.org: <a href="https://mailbox.org/en/product/office/">Office and chat</a>, <a href="https://mailbox.org/en/product/meet/">Meet</a>, <a href="https://mailbox.org/en/prices">prices</a>, <a href="https://kb.mailbox.org/en/private/security-privacy-article/an-introduction-to-mailbox-guard/">Guard</a>, <a href="https://kb.mailbox.org/en/business/security-privacy-article/encryption-of-calendar-and-address-book/">calendar and contacts</a>, <a href="https://kb.mailbox.org/en/private/drive/encrypt-files-on-your-drive/">Drive encryption</a>, <a href="https://userforum-en.mailbox.org/topic/is-everything-at-mailbox-org-open-source">open source</a></li>
           <li>Fastmail: <a href="https://www.fastmail.com/features/masked-email/">password-manager integrations</a>, <a href="https://www.fastmail.com/pricing/">pricing</a>, <a href="https://www.fastmail.com/features/security/">security</a>, <a href="https://www.fastmail.com/policies/dpa/annex2/">data protection controls</a>, <a href="https://www.fastmail.com/company/open-source/">open source</a></li>
+          <li>Aster Mail: <a href="https://astermail.org/press/">apps and Calendar beta</a>, <a href="https://astermail.org/pricing/">pricing</a>, <a href="https://help.astermail.org/articles/account-billing/plans-and-pricing">Duo and Family plans</a>, <a href="https://astermail.org/privacy/">contacts and incoming mail</a>, <a href="https://astermail.org/crypto/">encryption and audit plans</a>, <a href="https://astermail.org/engineering-standards/">public and private code</a></li>
         </ul>
       </div>
     </section>

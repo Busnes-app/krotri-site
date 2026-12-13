@@ -51,3 +51,120 @@ for (const width of [390, 1280]) {
     });
   });
 }
+
+for (const width of [390, 960, 1280]) {
+  test(`comparison keeps each answer with its provider at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/compare.html');
+    const providers = ['Krotri', 'Proton', 'Tuta', 'mailbox.org', 'Fastmail', 'Aster Mail'];
+    const tables = page.locator('main table');
+    await expect(tables).toHaveCount(4);
+    for (const table of await tables.all()) {
+      await expect(table.locator('thead th')).toHaveText(['Feature', ...providers]);
+      const labels = await table.locator('tbody tr').evaluateAll(rows =>
+        rows.map(row => Array.from(row.querySelectorAll('td'), cell => cell.dataset.label))
+      );
+      for (const row of labels) expect(row).toEqual(providers);
+    }
+    const freeTier = page.locator('#prices tbody tr').first();
+    await expect(freeTier.locator('th')).toHaveText('Free tier');
+    await expect(freeTier.getByRole('img')).toHaveText(['✕', '✓', '✓', '✕', '✕', '✓']);
+    const aster = page.locator('#apps td[data-label="Aster Mail"]');
+    await expect(aster.getByRole('img', { name: 'Yes' })).toHaveText(['✓', '✓']);
+    await expect(aster.getByRole('img', { name: 'No' })).toHaveText(Array(5).fill('✕'));
+    await expect(aster.filter({ hasText: 'Beta' })).toBeVisible();
+    await expect(page.locator('td').filter({ hasText: /^(Yes|No)\b/ })).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  });
+}
+
+test('Krotri is highlighted consistently across comparison sections and themes', async ({ page }) => {
+  await page.goto('/compare.html');
+  for (const colorScheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', colorScheme);
+    for (const width of [1280, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      const tables = page.locator(':is(#apps, #trust, #prices) .compare-table');
+      const highlights = await tables.evaluateAll(tables => tables.map(table => {
+        const header = getComputedStyle(table.querySelector('thead th:nth-child(2)'));
+        const cells = [...table.querySelectorAll('td[data-label="Krotri"]')];
+        return {
+          header: header.backgroundColor,
+          fills: [...new Set(cells.map(cell => getComputedStyle(cell).backgroundColor))],
+          marked: cells.every(cell => {
+            const style = getComputedStyle(cell);
+            return style.backgroundColor !== getComputedStyle(cell.nextElementSibling).backgroundColor
+              && parseFloat(style.borderInlineStartWidth) > 0;
+          }),
+        };
+      }));
+      const [apps, trust, prices] = highlights;
+      expect(apps.marked).toBe(true);
+      expect(apps.fills).toHaveLength(1);
+      expect(apps.header).not.toBe('rgba(0, 0, 0, 0)');
+      expect(trust).toEqual(apps);
+      expect(prices).toEqual(apps);
+    }
+  }
+});
+
+test('headings and tables fit with enlarged text on phones and tablets', async ({ page }) => {
+  for (const name of ['index', 'pricing', 'founders', 'privacy', 'refund', 'eula', '404']) {
+    await page.goto('/' + name + '.html');
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 768, 1024]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+      const overflow = await page.locator('main :is(h1, h2, th, td, .billing-bar)').evaluateAll(elements =>
+        elements.filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.innerText)
+      );
+      expect(overflow, name + ' at ' + width).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), name).toBeLessThanOrEqual(width);
+      const wrapped = await page.locator('.price-figure:visible, .tour-list strong').evaluateAll(elements =>
+        elements.filter(el => el.offsetHeight > parseFloat(getComputedStyle(el).lineHeight) * 1.5)
+          .map(el => el.innerText)
+      );
+      expect(wrapped, name + ' at ' + width).toEqual([]);
+    }
+  }
+});
+
+test('comparison rates stay together at different text sizes', async ({ page }) => {
+  await page.goto('/compare.html');
+  await page.evaluate(() => document.fonts.ready);
+  for (const [width, size] of [[1440, 100], [768, 200], [390, 100], [320, 200]]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.evaluate(size => { document.documentElement.style.fontSize = size + '%'; }, size);
+    const overflow = await page.locator('.compare-table :is(th, td)').evaluateAll(cells =>
+      cells.filter(cell => cell.scrollWidth > cell.clientWidth + 1).map(cell => cell.innerText)
+    );
+    expect(overflow).toEqual([]);
+    const splitRates = await page.locator('#prices .rate').evaluateAll(rates => {
+      const range = document.createRange();
+      return rates.filter(rate => {
+        range.selectNodeContents(rate);
+        return range.getClientRects().length !== 1;
+      }).map(rate => rate.textContent);
+    });
+    expect(splitRates).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+});
+
+test('Krotri comparison distinguishes planned encryption from its limits', async ({ page }) => {
+  await page.goto('/compare.html');
+  const krotri = (feature) => page.locator('#encryption tbody tr')
+    .filter({ has: page.getByRole('rowheader', { name: feature, exact: true }) })
+    .locator('td[data-label="Krotri"]');
+
+  await expect(page.locator('.hero-description')).toContainText('planned launch');
+  await expect(krotri('Drive')).toContainText(/end-to-end for all files.*folder names/i);
+  await expect(krotri('Office documents, spreadsheets, and presentations')).toContainText(/CryptPad.*testing/);
+  await expect(krotri('Calendar')).toContainText(/times.*email addresses.*visible/);
+  await expect(krotri('Tasks')).toContainText(/due dates.*completion status.*visible/i);
+  await expect(krotri('Voice and video calls')).toContainText(/between members.*guests.*transport encryption only/);
+  await expect(krotri('Password vaults')).toContainText('suite keyring');
+  await expect(page.locator('#trust a[href="https://github.com/Busnes-app/KyVault-web"]')).toBeVisible();
+  await expect(page.locator('main')).not.toContainText(/Euro-Office|only inside vaults|web frontend is not public/);
+});
