@@ -100,9 +100,11 @@
         </ul>
 
         <h4 id="mail-contacts">Contacts in the web app</h4>
-        <p>Your browser uses your account keyring to encrypt names, email addresses, phone numbers, postal addresses, notes, groups, photos, full OpenPGP certificates and your key verification decisions before upload. Search, import and export run in your browser.</p>
-        <p><strong>What Krotri can see.</strong> To index email addresses, your browser sends a one-way tag for each address. It trims spaces, converts the address to lowercase and uses a key unique to your account (HMAC-SHA-256). The same address produces the same tag within your account. We can also see an associated OpenPGP public primary key when present, references to encrypted photos, data sizes and revision numbers. A public key can link entries across accounts. Mail routing still reveals email addresses, and looking up a key can disclose an address to a key directory.</p>
-        <p><strong>Copies outside Krotri.</strong> The encrypted address book does not sync through CardDAV or the mobile and desktop mail apps. Ending sync does not erase copies already on devices or other servers. Anyone with access to an exported CSV or vCard file can read it. Keep these files in a secure place.</p>
+        <ul>
+          <li><strong>Encrypted in your browser:</strong> Your browser uses your account keyring to encrypt names, email addresses, phone numbers, postal addresses, notes, groups, photos, full OpenPGP certificates and your key verification decisions before upload. Search, import and export run in your browser.</li>
+          <li><strong>What Krotri can see:</strong> To index email addresses, your browser sends a one-way tag for each address. It trims spaces, converts the address to lowercase and uses a key unique to your account (HMAC-SHA-256). The same address produces the same tag within your account. We can also see an associated OpenPGP public primary key when present, references to encrypted photos, data sizes and revision numbers. A public key can link entries across accounts. Mail routing still reveals email addresses, and looking up a key can disclose an address to a key directory.</li>
+          <li><strong>Copies outside Krotri:</strong> The encrypted address book does not sync through CardDAV or the mobile and desktop mail apps. Ending sync does not erase copies already on devices or other servers. Anyone with access to an exported CSV or vCard file can read it. Keep these files in a secure place.</li>
+        </ul>
 
         <h3 id="app-calendar">Krotri Calendar (Calendars, events, tasks &amp; booking pages)</h3>
         <ul>

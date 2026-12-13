@@ -31,7 +31,9 @@ class PolicyTest(unittest.TestCase):
         self.assertNotIn("contacts awaiting migration", policy)
         self.assertNotIn("Contacts, mail filters", policy)
         self.assertNotIn("Contacts and contact groups", mail)
-        self.assertIn('id="mail-contacts"', policy)
+        contacts = policy.split('id="mail-contacts"', 1)[1].split("</ul>", 1)[0]
+        self.assertRegex(contacts, r"</h4>\s*<ul>")
+        self.assertEqual(contacts.count("<li><strong>"), 3)
 
     def test_sending_infrastructure_and_feedback(self):
         sending = section("eula.html", "acceptable-use")
