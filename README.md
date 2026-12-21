@@ -15,7 +15,7 @@ The browser suite serves the exact allowlisted `_site` artifact built by `script
 
 ## Shared legal footer
 
-`brand/brand.json` is the unedited Krotri profile from ky-ui; `brand/brand-build.json` and the legal links and technology line in every page's footer come from that same source. `brand/VERSION` records its commit and hashes. Refresh and verify from a trusted ky-ui checkout:
+`brand/brand.json` is the unedited Krotri profile from ky-ui; `brand/brand-build.json` and the legal links and operator line ("Krotri, built on Ky Technologies.", `strings.operatorLine`) in every page's footer come from that same source. `brand/VERSION` records its commit and hashes. Refresh and verify from a trusted ky-ui checkout:
 
 ```sh
 node scripts/sync-brand.mjs /path/to/ky-ui

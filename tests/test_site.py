@@ -282,7 +282,7 @@ class BrandTest(unittest.TestCase):
         build = json.loads((ROOT / 'brand/brand-build.json').read_text(encoding='utf-8'))
         self.assertEqual(build['strings'], self.brand['strings'])
         self.assertEqual(build['legal'], self.brand['legal'])
-        self.assertEqual(build['strings']['technologyLine'], 'Built on Ky Technologies.')
+        self.assertEqual(build['strings']['operatorLine'], 'Krotri, built on Ky\u00a0Technologies.')
 
     def test_ci_checks_the_recorded_ky_ui_commit(self):
         # CI's pinned ky-ui ref must be the commit brand/VERSION was generated from.
@@ -314,8 +314,10 @@ class BrandTest(unittest.TestCase):
                 label = f"<strong>{self.brand['products'][product]['short']}</strong>"
                 self.assertTrue(label in index, f"index.html lacks {label}")
 
-    def test_footer_links_and_technology_line(self):
-        line = self.brand["strings"]["technologyLine"].replace("Ky Technologies", "Ky\u00a0Technologies")
+    def test_footer_links_and_operator_line(self):
+        # Owner, 21 Dec 2026: every Krotri surface ends with EULA, Privacy Policy, then the operator line.
+        line = self.brand["strings"]["operatorLine"].replace("Ky Technologies", "Ky\u00a0Technologies")
+        self.assertIn("Ky\u00a0Technologies", line)
         eula_path = urlsplit(self.brand["legal"]["eula"]).path
         privacy_path = urlsplit(self.brand["legal"]["privacy"]).path
         for page in sorted(ROOT.glob("*.html")):
@@ -323,7 +325,10 @@ class BrandTest(unittest.TestCase):
             footer = text[text.index('<footer class="site-footer">'):]
             with self.subTest(page=page.name):
                 self.assertEqual(footer.count(f'<p class="footer-tech"><a href="https://github.com/Busnes-app">{line}</a></p>'), 1)
-                self.assertNotIn("Krotri, built on", footer)
+                self.assertNotIn(self.brand["strings"]["technologyLine"], footer)
+                self.assertNotIn("Ky Technologies", footer)
+                self.assertNotIn("©", footer)
+                self.assertNotIn("&copy;", footer)
                 self.assertLess(footer.index("</nav>"), footer.index('<p class="footer-tech">'))
                 nav = footer.split('<nav class="footer-nav" aria-label="Footer">', 1)[1].split("</nav>", 1)[0]
                 parser = SiteParser()

@@ -2,7 +2,8 @@ import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 
 const brand = JSON.parse(await readFile(new URL('../brand/brand-build.json', import.meta.url)));
-const techLine = brand.strings.technologyLine.replace('Ky Technologies', 'Ky\u00a0Technologies');
+// Owner, 21 Dec 2026: the footer ends with EULA, Privacy Policy, then the suite's operator line.
+const techLine = brand.strings.operatorLine.replace('Ky Technologies', 'Ky\u00a0Technologies');
 const pages = ['index', 'pricing', 'compare', 'founders', 'eula', 'privacy', 'refund', '404'];
 
 async function verify(page, surface, width, zoom) {
@@ -15,7 +16,9 @@ async function verify(page, surface, width, zoom) {
   await expect(techLink).toHaveCount(1);
   await expect(techLink).toHaveAttribute('href', 'https://github.com/Busnes-app');
   expect(await line.textContent()).toBe(techLine);
-  expect(await line.textContent()).not.toContain('Krotri');
+  expect(techLine).toBe('Krotri, built on Ky\u00a0Technologies.');
+  expect(await footer.textContent()).not.toContain(brand.strings.technologyLine);
+  expect(await footer.textContent()).not.toContain('©');
 
   const prefix = surface === '404' ? '/' : '';
   for (const [name, href] of [
@@ -89,7 +92,7 @@ async function verify(page, surface, width, zoom) {
     expect(metrics.eula.left).toBeGreaterThan(metrics.refund.right);
     expect(Math.abs(metrics.privacy.top - metrics.eula.top)).toBeLessThanOrEqual(1);
     expect(metrics.privacy.left).toBeGreaterThan(metrics.eula.right);
-    // "Built on Ky Technologies." is right-justified under the links.
+    // "Krotri, built on Ky Technologies." is right-justified under the links.
     expect(Math.abs(metrics.right - metrics.privacy.right)).toBeLessThanOrEqual(2);
   }
 
