@@ -12,7 +12,8 @@ const raw = await readFile(join(source, 'src/brand-krotri.json'));
 const build = buildBrand(JSON.parse(raw));
 const brand = JSON.parse(build);
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-const techLine = brand.strings.technologyLine.replace('Ky Technologies', 'Ky\u00a0Technologies');
+// The suite's operator line (ky-ui `strings.operatorLine`), which already keeps "Ky\u00a0Technologies" together.
+const operatorLine = brand.strings.operatorLine.replace('Ky Technologies', 'Ky\u00a0Technologies');
 const techHref = 'https://github.com/Busnes-app';
 const eulaPath = new URL(brand.legal.eula).pathname;
 const privacyPath = new URL(brand.legal.privacy).pathname;
@@ -48,7 +49,7 @@ for (const name of (await readdir(root)).filter(name => name.endsWith('.html')))
     '        <nav class="footer-nav" aria-label="Footer">',
     ...formattedLinks,
     '        </nav>',
-    `        <p class="footer-tech"><a href="${escape(techHref)}">${escape(techLine)}</a></p>`,
+    `        <p class="footer-tech"><a href="${escape(techHref)}">${escape(operatorLine)}</a></p>`,
     '      </div>',
   ].join('\n');
   if (tail.includes('      <div class="footer-meta">')) {
