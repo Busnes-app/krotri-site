@@ -161,7 +161,7 @@ test('Krotri comparison distinguishes planned encryption from its limits', async
   await expect(page.locator('.hero-description')).toContainText('planned launch');
   await expect(krotri('Drive')).toContainText(/end-to-end for all files.*folder names/i);
   await expect(krotri('Office documents, spreadsheets, and presentations')).toContainText(/CryptPad.*testing/);
-  await expect(krotri('Calendar')).toContainText(/times.*email addresses.*visible/);
+  await expect(krotri('Calendar')).toContainText(/times.*visible.*Invitations.*aren’t available yet/);
   await expect(krotri('Tasks')).toContainText(/due dates.*completion status.*visible/i);
   await expect(krotri('Voice and video calls')).toContainText(/between members.*guests.*transport encryption only/);
   await expect(krotri('Password vaults')).toContainText('account’s encryption key or a master password');

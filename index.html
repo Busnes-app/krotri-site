@@ -256,7 +256,7 @@
         <div class="parts">
           <article id="public-source">
             <h3>Public source</h3>
-            <p>Krotri runs on open-source software you can inspect on <a href="https://github.com/Busnes-app">GitHub</a>. Most of the stack is public today, including the password manager’s backend, and we’re preparing its web frontend for release.</p>
+            <p>Krotri runs on open-source software you can inspect on <a href="https://github.com/Busnes-app">GitHub</a>. Most of the stack is public, including the password manager’s web app and server.</p>
           </article>
           <article id="self-hosting">
             <h3>Self-hosting</h3>
@@ -286,7 +286,7 @@
             <tr>
               <th scope="row">Mail encryption</th>
               <td data-label="What it does">Every account gets its own OpenPGP key, held in your browser. Incoming mail is encrypted to your key as it arrives. Turn on Encrypt when you write to another Krotri user and the message is end-to-end encrypted, including its subject and attachments.</td>
-              <td data-label="Where it stops">Mail you send without Encrypt, or to people without a key, travels as ordinary email, and mail from outside is readable to the servers that carry it before it reaches us. Routing details, and sometimes the subject line, stay visible.</td>
+              <td data-label="Where it stops">Mail you send without Encrypt, or to people without a key, travels as ordinary email. Mail to outside addresses carries no attachments; create a link in Drive and paste it in instead. You can’t send files at all until 7 days after your first payment. Mail from outside is readable to the servers that carry it before it reaches us. Routing details, and sometimes the subject line, stay visible.</td>
             </tr>
             <tr>
               <th scope="row">Notes encryption</th>
@@ -311,7 +311,7 @@
             <tr>
               <th scope="row">Calendar and tasks</th>
               <td data-label="What it does">Event and task titles, descriptions, locations, and notes are end-to-end encrypted in your browser, with keys protected by post-quantum ML-KEM-768 and X25519.</td>
-              <td data-label="Where it stops">Dates, times, repeat rules, attendee email addresses, and RSVPs stay readable for scheduling. We can also see outside calendars you subscribe to when we fetch them.</td>
+              <td data-label="Where it stops">Dates, times, and repeat rules stay readable for scheduling. Invitations, booking pages, and files on tasks aren’t available yet. We can also see outside calendars you subscribe to when we fetch them.</td>
             </tr>
             <tr>
               <th scope="row">Contacts</th>

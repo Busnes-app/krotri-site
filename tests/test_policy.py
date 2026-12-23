@@ -66,7 +66,7 @@ class PolicyTest(unittest.TestCase):
     def test_file_delivery_and_new_account_warmup(self):
         sending = section("eula.html", "acceptable-use")
         for clause in (
-            "Mail to recipients outside Krotri carries no attachments; files are sent as end-to-end encrypted Drive links.",
+            "Mail to recipients outside Krotri carries no attachments; to share a file, create an end-to-end encrypted link in Drive and paste it into your message.",
             "New accounts cannot add files to any mail, whether as attachments or shared file links, until 7 days after their first payment.",
         ):
             with self.subTest(clause=clause):
