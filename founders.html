@@ -128,7 +128,7 @@
                   <span class="price-annual">$59.90/yr or $5.99/mo</span>
                   <span class="price-monthly">Save 37% with Founder Annual ($44.93/yr)</span>
                 </td>
-                <td data-label="What’s Included">All 8 apps (Mail, Contacts, Calendar, Tasks, Notes, Drive + E2EE Vaults, Chat, Vault), <code>@krotrimail.com</code> address, 20&nbsp;GB pooled storage.</td>
+                <td data-label="What’s Included">All 8 apps (Mail, Contacts, Calendar, Tasks, Notes, Drive, Chat, Vault), <code>@krotrimail.com</code> address, 20&nbsp;GB pooled storage.</td>
                 <td class="plan-action" data-label="Action">
                   <a class="button button-invert price-annual" href="mailto:support@krotri.com?subject=Reserve%20Krotri%20Personal%20Founder%20(Annual)" data-track="begin_checkout" data-plan="personal" data-billing="annual" data-value="44.93" data-currency="USD">Reserve Personal Founder <span class="arrow" aria-hidden="true"></span></a>
                   <a class="button button-invert price-monthly" href="mailto:support@krotri.com?subject=Request%20Krotri%20Personal%20(Monthly)" data-track="begin_checkout" data-plan="personal" data-billing="monthly" data-value="5.99" data-currency="USD">Request Personal Monthly <span class="arrow" aria-hidden="true"></span></a>
@@ -193,9 +193,9 @@
           <article>
             <h3>Where Krotri wins</h3>
             <ul class="compare-list">
-              <li><strong>Public source &amp; self-hostable stack:</strong> Inspect the open-source Ky apps and servers on <a href="https://github.com/Busnes-app">GitHub</a> or run them on your own server instead of ours. (The password manager backend is public today; its web frontend is being prepared for release.)</li>
+              <li><strong>Public source &amp; self-hostable stack:</strong> Inspect the open-source Ky apps and servers on <a href="https://github.com/Busnes-app">GitHub</a> or run them on your own server instead of ours. (That includes the password manager’s web app and server.)</li>
               <li><strong>Eight integrated apps out of the box:</strong> Email, Contacts, Calendar, Tasks, Notes, Drive, Chat (messages &amp; calls), and Vault behind one sign-in—without paying Proton Unlimited prices.</li>
-              <li><strong>Plain-English threat model:</strong> Clear documentation detailing every end-to-end encrypted layer, every encrypted-at-rest layer, and where each protection stops.</li>
+              <li><strong>Plain-English threat model:</strong> Clear documentation detailing what’s end-to-end encrypted, what stays readable, and where each protection stops.</li>
               <li><strong>Price &amp; lifetime Founder lock-in:</strong> Splits the difference between Tuta and Proton, with a permanent 25% Founder discount on annual Personal, Couple, and Family plans.</li>
             </ul>
           </article>
@@ -203,9 +203,10 @@
             <h3>Where Proton, Tuta, Fastmail &amp; mailbox.org beat us today</h3>
             <ul class="compare-list">
               <li><strong>Calendar privacy:</strong> Tuta encrypts event times. Krotri keeps them readable for scheduling.</li>
-              <li><strong>Default Drive end-to-end encryption:</strong> Proton encrypts every Drive file end to end by default. Krotri encrypts Drive files end to end inside dedicated vaults, and encrypts non-vault files at rest under your organization’s key.</li>
+              <li><strong>Mail encryption by default:</strong> Proton and Tuta encrypt mail between their own users automatically. In Krotri Mail, you turn on Encrypt when you write.</li>
+              <li><strong>Phone calendar sync:</strong> Fastmail and mailbox.org sync with standard calendar apps. Krotri Calendar doesn’t, because its event details are end-to-end encrypted.</li>
               <li><strong>Track record &amp; third-party audits:</strong> Fastmail (1999), Tuta (2011), Proton (2014), and mailbox.org (mid-2010s) have years of history, and Proton has published third-party audits. Krotri is brand new, and our independent security audit is still ahead.</li>
-              <li><strong>Pure speed for plain email:</strong> If you only want fast, polished email without suite tools or end-to-end encrypted vaults, Fastmail remains the gold standard.</li>
+              <li><strong>Pure speed for plain email:</strong> If you only want fast, polished email without suite tools or end-to-end encryption, Fastmail remains the gold standard.</li>
             </ul>
           </article>
         </div>
@@ -216,13 +217,13 @@
       <div class="wrap">
         <div class="section-heading">
           <h2 id="security-title">Exact architecture &amp; threat model.</h2>
-          <p>No marketing fluff. Here is what our planned launch build encrypts end to end, what it encrypts at rest, and how you keep control of your exit. Read the full per-app breakdown in our <a href="index.html#limits">security limits table</a> and <a href="privacy.html">privacy policy</a>.</p>
+          <p>No marketing fluff. Here is what our planned launch build encrypts end to end, what stays readable, and how you keep control of your exit. Read the full per-app breakdown in our <a href="index.html#limits">security limits table</a> and <a href="privacy.html">privacy policy</a>.</p>
         </div>
         <div class="parts security-grid">
           <article>
-            <h3>End-to-end vs. at rest</h3>
-            <p><strong>End-to-end encrypted:</strong> mail between Krotri users (enforced OpenPGP), <a href="privacy.html#mail-contacts">web contacts</a>, Notes, Chat (messages, files, and calls), Vault contents (unlocked by your separate master password), and Drive vaults (post-quantum ML-KEM-768 + X25519).</p>
-            <p><strong>Encrypted at rest:</strong> Calendar &amp; Task details (times and attendees stay readable for sync), and Drive files outside a vault. Incoming mail from outside Krotri is encrypted to your browser-held OpenPGP key on arrival.</p>
+            <h3>What’s end-to-end encrypted</h3>
+            <p><strong>End-to-end encrypted:</strong> mail you send to Krotri users with Encrypt turned on (OpenPGP), <a href="privacy.html#mail-contacts">contacts</a>, Calendar and Task details, Notes, Chat messages and files, every Drive file, and Vault contents. Calls between members are designed to be end-to-end encrypted. Post-quantum keys (ML-KEM-768 + X25519) help protect Mail, Calendar, Tasks, Notes, Drive, and Chat. Vault doesn’t use them yet.</p>
+            <p><strong>Not end-to-end encrypted:</strong> mail sent without Encrypt, calls with outside guests, and details the apps need to work, such as event times, attendee addresses, room names, and file sizes. Incoming mail from outside Krotri is encrypted to your browser-held OpenPGP key on arrival.</p>
           </article>
           <article>
             <h3>Isolated orgs &amp; zero trackers</h3>

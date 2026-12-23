@@ -185,7 +185,7 @@
           <tbody>
             <tr>
               <th scope="row">Email</th>
-              <td data-label="Krotri">Between Krotri users, messages, subjects, and attachments are encrypted end to end. Routing headers stay visible.</td>
+              <td data-label="Krotri">End-to-end between Krotri users when you turn on Encrypt, including subjects and attachments. Routing headers stay visible.</td>
               <td data-label="Proton">Enforced, including mail from other providers. Subject lines are not end-to-end encrypted.</td>
               <td data-label="Tuta">Tuta encrypts mail between accounts, including subjects and names. Addresses and dates stay visible. Others read encrypted mail via a password-protected link on Tuta’s site.</td>
               <td data-label="mailbox.org">Opt-in. Done on mailbox.org’s servers.</td>
@@ -239,7 +239,7 @@
             </tr>
             <tr>
               <th scope="row">Password vaults</th>
-              <td data-label="Krotri">End-to-end for items, folder names, and attachments. Unlock with the suite keyring or a master password. Item types and counts stay visible.</td>
+              <td data-label="Krotri">End-to-end for items, folder names, and attachments. Unlock with your Krotri account’s encryption key or a master password. Item types and counts stay visible.</td>
               <td data-label="Proton"><a href="https://proton.me/pass/security">Proton Pass</a>: end-to-end, including passwords, usernames, website addresses, and secure notes.</td>
               <td data-label="Tuta"><span class="answer" role="img" aria-label="No password manager">✕</span></td>
               <td data-label="mailbox.org"><span class="answer" role="img" aria-label="No password manager">✕</span></td>
@@ -248,7 +248,7 @@
             </tr>
             <tr>
               <th scope="row">Office documents, spreadsheets, and presentations</th>
-              <td data-label="Krotri">End-to-end editing in the browser with CryptPad for documents, spreadsheets, and slides. Still in testing.</td>
+              <td data-label="Krotri">Not included at launch. End-to-end encrypted editing with CryptPad is in testing.</td>
               <td data-label="Proton"><a href="https://proton.me/drive/docs">Docs</a> and <a href="https://proton.me/drive/sheets">Sheets</a> are end-to-end encrypted; a dedicated presentation editor is not listed.</td>
               <td data-label="Tuta"><span class="answer" role="img" aria-label="No Office editor">✕</span></td>
               <td data-label="mailbox.org"><a href="https://mailbox.org/en/product/office/">Office</a>: encrypted in transit. End-to-end protection during editing is not stated.</td>
@@ -275,7 +275,7 @@
             </tr>
             <tr>
               <th scope="row">Voice and video calls</th>
-              <td data-label="Krotri">End-to-end between members. Calls with external guests use transport encryption only, with members’ consent.</td>
+              <td data-label="Krotri">Designed to be end-to-end between members. Calls with external guests use transport encryption only, with members’ consent.</td>
               <td data-label="Proton"><a href="https://proton.me/meet">Proton Meet</a>: audio, video, screen sharing, and meeting chat are end-to-end encrypted.</td>
               <td data-label="Tuta"><span class="answer" role="img" aria-label="No calling app">✕</span></td>
               <td data-label="mailbox.org"><a href="https://mailbox.org/en/product/meet/">Meet</a>: TLS in transit. End-to-end encryption is not stated.</td>
@@ -284,7 +284,7 @@
             </tr>
             <tr>
               <th scope="row">Quantum-safe</th>
-              <td data-label="Krotri">Mail with compatible keys, plus key protection for Drive, Calendar, Tasks, and Notes. Post-quantum keys for Chat rooms are still in testing.</td>
+              <td data-label="Krotri">Mail with compatible keys, plus key protection for Drive, Calendar, Tasks, Notes, and Chat. Vault doesn’t use post-quantum keys yet.</td>
               <td data-label="Proton"><a href="https://proton.me/support/mail-post-quantum-protection">Proton Mail</a>: opt-in for new encrypted emails (rolling out gradually).</td>
               <td data-label="Tuta"><span class="answer" role="img" aria-label="Yes">✓</span> Mail between Tuta accounts and files in Tuta Drive</td>
               <td data-label="mailbox.org"><span class="answer" role="img" aria-label="No">✕</span></td>
@@ -296,7 +296,7 @@
         <p class="table-note">How Krotri handles outside mail</p>
         <p>Without OpenPGP, mail servers can read messages in transit. Krotri scans incoming mail for spam and malware, then encrypts it to your public key. If you haven’t set up a key yet, Krotri uses your organization’s server key until yours is ready. <a href="privacy.html#app-mail">Mail privacy details</a></p>
         <p class="table-note">What’s still in development</p>
-        <p>Krotri’s column describes the planned launch. We’re still working on hosted Calendar and Tasks, encrypted Drive editing, and calls. See <a href="privacy.html#data">what each app encrypts</a> and <a href="privacy.html#app-calendar">what stays visible for scheduling</a>.</p>
+        <p>Krotri’s column describes the planned launch. We’re still working on hosted Calendar and Tasks, and calls. Encrypted Office editing in Drive will come after launch. See <a href="privacy.html#data">what each app encrypts</a> and <a href="privacy.html#app-calendar">what stays visible for scheduling</a>.</p>
       </div>
     </section>
 
@@ -440,6 +440,7 @@
         </div>
         <ul class="edge-list">
           <li><strong>Tuta</strong> encrypts calendar event times. Krotri keeps event times readable for scheduling.</li>
+            <li><strong>Proton and Tuta</strong> encrypt mail between their own users automatically. In Krotri Mail, you turn on Encrypt when you write.</li>
           <li><strong><a href="https://proton.me/meet">Proton Meet</a></strong> keeps calls encrypted end to end when guests join. Krotri calls with external guests use transport encryption only.</li>
           <li><strong>Proton</strong> has published independent security audits. Ours is still ahead.</li>
           <li><strong>Aster Mail</strong> includes 10&nbsp;GB and one custom domain <a href="https://astermail.org/pricing/">for free</a>. Its <a href="https://help.astermail.org/articles/account-billing/plans-and-pricing">Family plan</a> shares 3 TB among up to six people. Ours shares 100&nbsp;GB.</li>

@@ -164,7 +164,7 @@ test('Krotri comparison distinguishes planned encryption from its limits', async
   await expect(krotri('Calendar')).toContainText(/times.*email addresses.*visible/);
   await expect(krotri('Tasks')).toContainText(/due dates.*completion status.*visible/i);
   await expect(krotri('Voice and video calls')).toContainText(/between members.*guests.*transport encryption only/);
-  await expect(krotri('Password vaults')).toContainText('suite keyring');
+  await expect(krotri('Password vaults')).toContainText('account’s encryption key or a master password');
   await expect(page.locator('#trust a[href="https://github.com/Busnes-app/KyVault-web"]')).toBeVisible();
   await expect(page.locator('main')).not.toContainText(/Euro-Office|only inside vaults|web frontend is not public/);
 });

@@ -39,7 +39,7 @@
     <section class="policy-hero"><div class="wrap">
       <p class="policy-eyebrow">Krotri / Privacy</p>
       <h1>Privacy Policy</h1>
-      <p class="policy-effective">Effective 29 November 2026. Last updated 13 December 2026.</p>
+      <p class="policy-effective">Effective 29 November 2026. Last updated 23 December 2026.</p>
       <p class="policy-scope"><strong>Not using our hosted service?</strong> This policy does not apply to you. If you run the open-source Ky apps yourself, or use a server someone else runs, see the <a href="https://busnes.app/privacy.html">busnes.app Privacy Policy</a>.</p>
     </div></section>
 
@@ -93,9 +93,9 @@
 
         <h3 id="app-mail">Krotri Mail (Email on web, Android, macOS/iOS &amp; Linux · Contacts on web)</h3>
         <ul>
-          <li><strong>End-to-end encrypted:</strong> Messages, subjects, and attachments between Krotri users (OpenPGP, including post-quantum keys), drafts (body, subject, Cc, and Bcc), and your OpenPGP private key backups (wrapped on your device before upload). Inbound mail from outside Krotri arrives directly at our receiving servers, is held unencrypted briefly in memory while spam/malware checks and filters run, and is then encrypted to your public key and stored.</li>
+          <li><strong>End-to-end encrypted:</strong> Messages, subjects, and attachments you send to Krotri users with Encrypt turned on (OpenPGP, including post-quantum keys), drafts (body, subject, Cc, and Bcc), and your OpenPGP private key backups (wrapped on your device before upload). Inbound mail from outside Krotri arrives directly at our receiving servers, is held unencrypted briefly in memory while spam/malware checks and filters run, and is then encrypted to your public key and stored.</li>
           <li><strong>Encrypted at rest (your organization’s server key — not E2EE):</strong> Mail filters and rules, notes on masked email addresses, outbound delivery queue and scheduled sends awaiting delivery, and inbound external mail received before an account has created its OpenPGP key (re-encrypted to your key once created).</li>
-          <li><strong>Readable to operate the service:</strong> Routing headers (<code>From</code>, <code>To</code>, <code>Cc</code>, <code>Bcc</code>, <code>Date</code>, <code>Message-ID</code>), folder and label names, message sizes, read/starred status, active masked-address routing mappings (retired addresses are stored only as one-way hashes after tombstoning), outbound delivery logs, bounce and complaint suppression lists, spam-scan strike records, push notification tokens (push alerts for encrypted mail never include message text or subjects), and unencrypted mail sent to external recipients who do not use OpenPGP.</li>
+          <li><strong>Readable to operate the service:</strong> Routing headers (<code>From</code>, <code>To</code>, <code>Cc</code>, <code>Bcc</code>, <code>Date</code>, <code>Message-ID</code>), folder and label names, message sizes, read/starred status, active masked-address routing mappings (retired addresses are stored only as one-way hashes after tombstoning), outbound delivery logs, bounce and complaint suppression lists, spam-scan strike records, push notification tokens (push alerts for encrypted mail never include message text or subjects), and mail sent without Encrypt.</li>
           <li><strong>On your device:</strong> Decrypted encrypted-mail bodies are never written to local disk. Unencrypted mail is cached in encrypted local databases on Android and Linux (SQLCipher) and OS-protected storage on macOS and iOS.</li>
         </ul>
 
@@ -115,7 +115,7 @@
 
         <h3 id="app-drive">Krotri Drive (Files, shared workspaces &amp; collaborative documents)</h3>
         <ul>
-          <li><strong>End-to-end encrypted:</strong> File contents, version history, and file and folder names (encrypted on your device before upload and double-sealed at rest in storage), collaborative documents edited in your browser (relay servers store only encrypted room history), your Drive recovery key backup, and public share links (both the file and filename are encrypted to a key carried only in the URL fragment, which browsers never send to our servers).</li>
+          <li><strong>End-to-end encrypted:</strong> File contents, version history, and file and folder names (encrypted on your device before upload and double-sealed at rest in storage), your Drive recovery key backup, and public share links (both the file and filename are encrypted to a key carried only in the URL fragment, which browsers never send to our servers).</li>
           <li><strong>Readable to operate the service:</strong> Workspace names, folder/file IDs and structure (without names), encrypted file sizes, version counts, timestamps, storage usage, sharing permissions, linked device names and platforms, public link download counts and monthly bandwidth, copyright/DMCA strike records, and session/audit logs (no IP address or browser details, apart from a short-lived IP hash on failed or refused attempts). Krotri Drive cannot search or generate server-side previews or thumbnails of your files.</li>
         </ul>
 
@@ -128,7 +128,7 @@
 
         <h3 id="app-chat">Krotri Chat (Messages, channels, files &amp; calls — Web &amp; Android)</h3>
         <ul>
-          <li><strong>End-to-end encrypted:</strong> Message text and edits, shared files, thumbnails, real filenames and MIME types, synced key backups and verification pins, and <strong>voice and video calls between Krotri members</strong> (calls are never recorded by Krotri).</li>
+          <li><strong>End-to-end encrypted:</strong> Message text and edits, shared files, thumbnails, real filenames and MIME types, synced key backups and verification pins, and, by design, <strong>voice and video calls between Krotri members</strong> (calls are never recorded by Krotri).</li>
           <li><strong>Transport-encrypted only (not end-to-end encrypted):</strong> <strong>Calls joined by external guests.</strong> Because external browser guests do not hold Krotri chat keys, guest-meeting audio and video use transport encryption (DTLS-SRTP) rather than end-to-end media encryption; members are prompted for explicit consent before guest media connects.</li>
           <li><strong>Readable to operate the service:</strong> Room and channel names and topics, room membership and roles, direct-message pairs, emoji reactions, read receipts, sender display names, message timestamps, reply links, encrypted attachment sizes, meeting titles and schedules, guest display names, call participation times, coarse presence/busy windows, Web Push subscriptions (push alerts carry room and sender names only, never message text), and session/audit logs.</li>
           <li><strong>On your device:</strong> Offline chat caches, on-device search indexes, and keys are stored encrypted locally; the Android app does not use Google FCM.</li>
@@ -136,7 +136,7 @@
 
         <h3 id="app-vault">Krotri Vault (Password vault &amp; Krotri Vault extension)</h3>
         <ul>
-          <li><strong>End-to-end encrypted:</strong> All vault item contents (titles, usernames, passwords, TOTP codes, passkeys, website URLs, payment cards, identities, SSH keys, secure notes, custom fields, and password history), folder names, attachment filenames and files, and Personal Recovery Kit key wraps. Your separate master password never leaves your device.</li>
+          <li><strong>End-to-end encrypted:</strong> All vault item contents (titles, usernames, passwords, TOTP codes, passkeys, website URLs, payment cards, identities, SSH keys, secure notes, custom fields, and password history), folder names, attachment filenames and files, and Personal Recovery Kit key wraps. If you add a master password, it never leaves your device.</li>
           <li><strong>Readable to operate the service:</strong> Account email, display name, key-derivation settings, optional password hint, item types (such as login or card), item/folder counts, encrypted attachment sizes, creation/update timestamps, URI match modes, and vault audit events (including IP address). Managing a plan does not give an administrator the key to a member’s personal vault.</li>
         </ul>
 
