@@ -371,3 +371,22 @@ class BrandTest(unittest.TestCase):
                 self.assertNotIn("zentrimail.com", text)
                 self.assertNotRegex(text, r"(?i)operated by busnes\.app LLC and built on")
                 self.assertNotRegex(text, "[™®]")
+
+
+class EncryptionClaimTests(unittest.TestCase):
+    """Every page describes the same hosted build."""
+
+    def test_pages_agree_on_what_is_encrypted(self):
+        retired = (
+            "enforced for every account", "always end-to-end encrypted", "enforced OpenPGP",
+            "outside a vault", "non-vault files", "E2EE Vaults", "Not end-to-end: the server decrypts",
+            "Each device gets its own app password", "separate master password",
+            "Messages, files, and calls are end-to-end encrypted",
+        )
+        for name in ("index.html", "pricing.html", "founders.html", "compare.html", "privacy.html"):
+            text = (ROOT / name).read_text(encoding="utf-8")
+            for claim in retired:
+                with self.subTest(page=name, claim=claim):
+                    self.assertNotIn(claim, text)
+            with self.subTest(page=name, claim="mail"):
+                self.assertRegex(text, r"Encrypt turned on|[Tt]urn on Encrypt")

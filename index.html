@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Email, contacts, calendar, tasks, notes, drive, chat, and passwords behind one sign-in, with mail encryption enforced for every account. Hosted by Krotri, or self-hosted on your own server.">
+  <meta name="description" content="Email, contacts, calendar, tasks, notes, drive, chat, and passwords behind one sign-in, with end-to-end encryption built in. Hosted by Krotri, or self-hosted on your own server.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Krotri">
   <meta property="og:title" content="Krotri: Security starts with Trust">
@@ -145,12 +145,12 @@
             <div class="suite-foot">
               <p class="suite-note suite-note-mail"><strong>Email</strong> Encrypted mail with folders and search.</p>
               <p class="suite-note suite-note-contacts"><strong>Contacts</strong> One address book right alongside your mail.</p>
-              <p class="suite-note suite-note-cal"><strong>Calendar</strong> On the web and in your phone’s calendar app.</p>
+              <p class="suite-note suite-note-cal"><strong>Calendar</strong> Event details encrypted right in your browser.</p>
               <p class="suite-note suite-note-tasks"><strong>Tasks</strong> To-dos with due dates, priorities, and tags.</p>
               <p class="suite-note suite-note-notes"><strong>Notes</strong> Notebooks encrypted right in your browser.</p>
-              <p class="suite-note suite-note-drive"><strong>Drive</strong> Shared files, plus end-to-end encrypted vaults.</p>
-              <p class="suite-note suite-note-chat"><strong>Chat</strong> End-to-end encrypted chat and calls.</p>
-              <p class="suite-note suite-note-vault"><strong>Vault</strong> Logins, cards, and secure notes behind a separate master password.</p>
+              <p class="suite-note suite-note-drive"><strong>Drive</strong> Every file end-to-end encrypted.</p>
+              <p class="suite-note suite-note-chat"><strong>Chat</strong> End-to-end encrypted chat, plus calls.</p>
+              <p class="suite-note suite-note-vault"><strong>Vault</strong> Logins, cards, and secure notes in an encrypted vault.</p>
               <span class="suite-meta">8 apps · 1 sign-in</span>
             </div>
           </fieldset>
@@ -162,7 +162,7 @@
       <div class="wrap">
         <div class="section-heading">
           <h2 id="apps-title"><span class="key" aria-hidden="true">1</span>Eight apps. One sign-in.</h2>
-          <p>One account opens every app, with passkeys, authenticator codes, or device sign-in approval. Every plan includes all eight apps — and your password vault stays locked behind its own master password.</p>
+          <p>One account opens every app, with passkeys, authenticator codes, or device sign-in approval. Every plan includes all eight apps. Your password vault opens with your Krotri account’s encryption key, and you can add a master password.</p>
         </div>
         <fieldset class="tour">
           <legend class="visually-hidden">Show an app</legend>
@@ -200,7 +200,7 @@
               </picture>
             </figure>
             <figure class="shot-cal">
-              <figcaption>On the web and in your phone’s calendar app.</figcaption>
+              <figcaption>Event details encrypted right in your browser.</figcaption>
               <picture>
                 <source srcset="assets/apps/cal-heather-dark.webp" media="(prefers-color-scheme: dark)">
                 <img src="assets/apps/cal-heather-light.webp" width="1440" height="900" loading="lazy" alt="Calendar week view with stand-ups, a client call, a logo review, a photo shoot, and lunch.">
@@ -221,14 +221,14 @@
               </picture>
             </figure>
             <figure class="shot-drive">
-              <figcaption>Shared files, plus end-to-end encrypted vaults.</figcaption>
+              <figcaption>Every file end-to-end encrypted.</figcaption>
               <picture>
                 <source srcset="assets/apps/drive-heather-dark.webp" media="(prefers-color-scheme: dark)">
                 <img src="assets/apps/drive-heather-light.webp" width="1440" height="900" loading="lazy" alt="Encrypted drive listing a folder and three files.">
               </picture>
             </figure>
             <figure class="shot-chat">
-              <figcaption>End-to-end encrypted chat and calls.</figcaption>
+              <figcaption>End-to-end encrypted chat, plus calls.</figcaption>
               <picture>
                 <source srcset="assets/apps/chat-heather-dark.webp" media="(prefers-color-scheme: dark)">
                 <img src="assets/apps/chat-heather-light.webp" width="1440" height="900" loading="lazy" alt="Studio channel with a conversation between three people.">
@@ -285,8 +285,8 @@
             </tr>
             <tr>
               <th scope="row">Mail encryption</th>
-              <td data-label="What it does">Every account gets its own OpenPGP key, held in your browser. Incoming mail is encrypted to your key as it arrives, and mail between Krotri users is always end-to-end encrypted — enforced for every account, not an optional setting.</td>
-              <td data-label="Where it stops">Mail to people outside Krotri without a key travels as ordinary email, and mail from outside is readable to the servers that carry it before it reaches us. Routing details, and sometimes the subject line, stay visible.</td>
+              <td data-label="What it does">Every account gets its own OpenPGP key, held in your browser. Incoming mail is encrypted to your key as it arrives. Turn on Encrypt when you write to another Krotri user and the message is end-to-end encrypted, including its subject and attachments.</td>
+              <td data-label="Where it stops">Mail you send without Encrypt, or to people without a key, travels as ordinary email, and mail from outside is readable to the servers that carry it before it reaches us. Routing details, and sometimes the subject line, stay visible.</td>
             </tr>
             <tr>
               <th scope="row">Notes encryption</th>
@@ -295,23 +295,23 @@
             </tr>
             <tr>
               <th scope="row">Chat encryption</th>
-              <td data-label="What it does">Messages, files, and calls are end-to-end encrypted in every room.</td>
-              <td data-label="Where it stops">The server still sees who is in each room, room names, reactions, and when messages are sent.</td>
+              <td data-label="What it does">Messages and files are end-to-end encrypted in every room. Calls between members are designed to be end-to-end encrypted.</td>
+              <td data-label="Where it stops">The server still sees who is in each room, room names, reactions, and when messages are sent. Calls that outside guests join are encrypted in transit only.</td>
             </tr>
             <tr>
               <th scope="row">Vault</th>
               <td data-label="What it does">Logins, cards, and secure notes are encrypted in your browser before they’re stored.</td>
-              <td data-label="Where it stops">Your master password unlocks the vault separately from account sign-in. Account and session metadata stay visible to the service.</td>
+              <td data-label="Where it stops">Item types and counts, and account and session metadata, stay visible to the service. Vault doesn’t use post-quantum keys yet.</td>
             </tr>
             <tr>
               <th scope="row">Drive encryption</th>
-              <td data-label="What it does">Files are encrypted at rest under your organization’s own key. Vaults you create are end-to-end encrypted with post-quantum ML-KEM-768 and X25519.</td>
-              <td data-label="Where it stops">The service holds the keys for files outside a vault. Vaults are available on desktop and Android first.</td>
+              <td data-label="What it does">Every file, its version history, and file and folder names are encrypted on your device before upload, with keys protected by post-quantum ML-KEM-768 and X25519.</td>
+              <td data-label="Where it stops">Workspace names, folder structure, file sizes, and sharing permissions stay visible to the service. Drive can’t search inside your files or preview them on the server.</td>
             </tr>
             <tr>
               <th scope="row">Calendar and tasks</th>
-              <td data-label="What it does">Event and task titles, descriptions, locations, and notes are encrypted under keys unlocked by your sign-in — an app password, passkey, or passphrase.</td>
-              <td data-label="Where it stops">Not end-to-end: the server decrypts these details while you or your devices are signed in. Times and attendees stay readable so invitations and sync work.</td>
+              <td data-label="What it does">Event and task titles, descriptions, locations, and notes are end-to-end encrypted in your browser, with keys protected by post-quantum ML-KEM-768 and X25519.</td>
+              <td data-label="Where it stops">Dates, times, repeat rules, attendee email addresses, and RSVPs stay readable for scheduling. We can also see outside calendars you subscribe to when we fetch them.</td>
             </tr>
             <tr>
               <th scope="row">Contacts</th>
@@ -393,11 +393,11 @@
         <div class="question-list">
           <details>
             <summary>Is everything end-to-end encrypted?</summary>
-            <p>Not everything — here’s the exact breakdown. End-to-end encrypted: mail between Krotri users, web contacts, notebooks, chats, files and calls in Chat, Drive vaults, and password vault contents. Encrypted at rest, but readable to the service while you use them: calendar and task details, and Drive files outside a vault. Mail to or from people outside Krotri travels as ordinary email, and incoming mail is encrypted to your key as soon as it arrives.</p>
+            <p>Not everything — here’s the exact breakdown. End-to-end encrypted: mail you send to Krotri users with Encrypt turned on, contacts, calendar and task details, notebooks, Drive files, chat messages and files, and password vault contents. Calls between members are designed to be end-to-end encrypted, but calls with outside guests are encrypted in transit only. Details such as event times, room names, and file sizes stay readable so the apps can work. Mail sent without Encrypt, and mail from outside Krotri, travels as ordinary email, and incoming mail is encrypted to your key as soon as it arrives.</p>
           </details>
           <details>
             <summary>Can I use my phone’s calendar app?</summary>
-            <p>Yes. Calendar works with CalDAV clients such as iOS and macOS Calendar, DAVx5, and Thunderbird. Each device gets its own app password.</p>
+            <p>No. Krotri Calendar is end-to-end encrypted, so standard calendar apps that sync over CalDAV, such as iOS and macOS Calendar, DAVx5, and Thunderbird, can’t connect to it. Use Calendar in your phone’s browser instead.</p>
           </details>
           <details>
             <summary>Can I use a domain I already own?</summary>
