@@ -276,6 +276,6 @@ class PolicyTest(unittest.TestCase):
                         self.assertFalse(result.errors, result.errors)
 
     def test_policy_update_dates(self):
-        for page, updated in (("eula.html", 5), ("refund.html", 4)):
+        for page, updated in (("eula.html", 24), ("refund.html", 24)):
             with self.subTest(page=page):
                 self.assertIn(f'<p class="policy-effective">Effective 28 November 2026. Last updated {updated} December 2026.</p>', (ROOT / page).read_text(encoding="utf-8"))
