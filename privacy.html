@@ -80,23 +80,23 @@
         <h3 id="app-account">Krotri Account (Sign-in, security &amp; keyring)</h3>
         <ul>
           <li><strong>End-to-end encrypted:</strong> Your password (verified via the OPAQUE protocol so your password is never sent to or stored on our servers) and your Suite Keyring root key, per-app encryption subkeys, and cross-device key transfers.</li>
-          <li><strong>Encrypted at rest (server key):</strong> Recovery email address, US recovery phone number, queued verification codes, and authenticator TOTP shared secrets.</li>
+          <li><strong>Encrypted at rest (server key):</strong> Recovery email address, recovery phone number, queued verification codes, and authenticator TOTP shared secrets.</li>
           <li><strong>Readable to operate the service:</strong> Account profile (username, display name, email, <code>@krotrimail.com</code> address, role, organization and plan membership), passkey public keys and labels, approved device names and platforms, push notification tokens, active sessions, sign-in and security audit logs, and rate-limiting records. Sessions and successful sign-ins record no IP address or browser details; failed or refused attempts record only a short-lived IP hash (see section 6).</li>
         </ul>
 
-        <h3 id="app-auth">Krotri Auth (Authenticator app — Android, iOS &amp; Linux)</h3>
+        <h3 id="app-auth">Krotri Auth (Authenticator app — Android &amp; iOS)</h3>
         <ul>
           <li><strong>End-to-end encrypted in transit:</strong> Push sign-in approval challenges sent to paired devices (encrypted with RFC 8291 Web Push; legacy unkeyed fallback carries challenge IDs only, never your username or verification digits).</li>
-          <li><strong>Stored encrypted on your device:</strong> Your TOTP accounts and secrets, device signing key (hardware-backed on Android and iOS; passphrase-encrypted on Linux), and push decryption keys. Cloud backups are disabled on mobile.</li>
+          <li><strong>Stored encrypted on your device:</strong> Your TOTP accounts and secrets, device signing key (hardware-backed on Android and iOS), and push decryption keys. Cloud backups are disabled on mobile.</li>
           <li><strong>Readable to operate the service:</strong> Server URL, device identifier, push token or endpoint, and local UI theme preference.</li>
         </ul>
 
-        <h3 id="app-mail">Krotri Mail (Email on web, Android, macOS/iOS &amp; Linux · Contacts on web)</h3>
+        <h3 id="app-mail">Krotri Mail (Email on web, Android &amp; macOS/iOS · Contacts on web)</h3>
         <ul>
           <li><strong>End-to-end encrypted:</strong> Messages, subjects, and attachments you send to Krotri users with Encrypt turned on (OpenPGP, including post-quantum keys), drafts (body, subject, Cc, and Bcc), and your OpenPGP private key backups (wrapped on your device before upload). Inbound mail from outside Krotri arrives directly at our receiving servers, is held unencrypted briefly in memory while spam/malware checks and filters run, and is then encrypted to your public key and stored.</li>
           <li><strong>Encrypted at rest (your organization’s server key — not E2EE):</strong> Mail filters and rules, notes on masked email addresses, outbound delivery queue and scheduled sends awaiting delivery, and inbound external mail received before an account has created its OpenPGP key (re-encrypted to your key once created).</li>
           <li><strong>Readable to operate the service:</strong> Routing headers (<code>From</code>, <code>To</code>, <code>Cc</code>, <code>Bcc</code>, <code>Date</code>, <code>Message-ID</code>), folder and label names, message sizes, read/starred status, active masked-address routing mappings (retired addresses are stored only as one-way hashes after tombstoning), outbound delivery logs, bounce and complaint suppression lists, spam-scan strike records, push notification tokens (push alerts for encrypted mail never include message text or subjects), and mail sent without Encrypt.</li>
-          <li><strong>On your device:</strong> Decrypted encrypted-mail bodies are never written to local disk. Unencrypted mail is cached in encrypted local databases on Android and Linux (SQLCipher) and OS-protected storage on macOS and iOS.</li>
+          <li><strong>On your device:</strong> Decrypted encrypted-mail bodies are never written to local disk. Unencrypted mail is cached in an encrypted local database on Android (SQLCipher) and OS-protected storage on macOS and iOS.</li>
         </ul>
 
         <h4 id="mail-contacts">Contacts in the web app</h4>
@@ -132,13 +132,13 @@
           <li><strong>End-to-end encrypted:</strong> Message text and edits, shared files, thumbnails, real filenames and MIME types, synced key backups and verification pins, and, by design, <strong>voice and video calls between Krotri members</strong> (calls are never recorded by Krotri).</li>
           <li><strong>Transport-encrypted only (not end-to-end encrypted):</strong> <strong>Calls joined by external guests.</strong> Because external browser guests do not hold Krotri chat keys, guest-meeting audio and video use transport encryption (DTLS-SRTP) rather than end-to-end media encryption; members are prompted for explicit consent before guest media connects.</li>
           <li><strong>Readable to operate the service:</strong> Room and channel names and topics, room membership and roles, direct-message pairs, emoji reactions, read receipts, sender display names, message timestamps, reply links, encrypted attachment sizes, meeting titles and schedules, guest display names, call participation times, coarse presence/busy windows, Web Push subscriptions (push alerts carry room and sender names only, never message text), and session/audit logs.</li>
-          <li><strong>On your device:</strong> Offline chat caches, on-device search indexes, and keys are stored encrypted locally; the Android app does not use Google FCM.</li>
+          <li><strong>On your device:</strong> Offline chat caches, on-device search indexes, and keys are stored encrypted locally. The Android app from Google Play uses Google FCM to wake your phone; that signal carries no message, sender, or room name.</li>
         </ul>
 
         <h3 id="app-vault">Krotri Vault (Password vault &amp; Krotri Vault extension)</h3>
         <ul>
           <li><strong>End-to-end encrypted:</strong> All vault item contents (titles, usernames, passwords, TOTP codes, passkeys, website URLs, payment cards, identities, SSH keys, secure notes, custom fields, and password history), folder names, attachment filenames and files, and Personal Recovery Kit key wraps. If you add a master password, it never leaves your device.</li>
-          <li><strong>Readable to operate the service:</strong> Account email, display name, key-derivation settings, optional password hint, item types (such as login or card), item/folder counts, encrypted attachment sizes, creation/update timestamps, URI match modes, and vault audit events (including IP address). Managing a plan does not give an administrator the key to a member’s personal vault.</li>
+          <li><strong>Readable to operate the service:</strong> Account email, display name, key-derivation settings, optional password hint, item types (such as login or card), item/folder counts, encrypted attachment sizes, creation/update timestamps, and URI match modes. Managing a plan does not give an administrator the key to a member’s personal vault.</li>
         </ul>
 
         <h3 id="app-verify">Krotri Verify (Optional browser code-verification extension)</h3>
