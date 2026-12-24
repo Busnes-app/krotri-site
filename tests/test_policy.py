@@ -75,8 +75,8 @@ class PolicyTest(unittest.TestCase):
     def test_reported_shared_file_staff_review(self):
         sending = section("eula.html", "acceptable-use")
         for clause in (
-            "Anyone who opens a shared file can report it.",
-            "Reporting sends that file to Krotri staff for review.",
+            "Anyone who receives a shared file link can report it by email to abuse@krotri.com.",
+            "Include the full link from the original message, because our staff can’t open the file without it.",
             "Confirmed malware or abuse is subject to the ban rules.",
             "without staff reading customer mailboxes",
         ):
