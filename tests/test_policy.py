@@ -66,7 +66,8 @@ class PolicyTest(unittest.TestCase):
     def test_file_delivery_and_new_account_warmup(self):
         sending = section("eula.html", "acceptable-use")
         for clause in (
-            "Mail to recipients outside Krotri carries no attachments; files are sent as end-to-end encrypted Drive links.",
+            "Mail to recipients outside Krotri carries no attachments; to share a file, create a link in Drive and paste it into your message.",
+            "The stored file is end-to-end encrypted, but a link pasted into ordinary email isn’t. Anyone who can read the message can open the file, because the link contains its key.",
             "New accounts cannot add files to any mail, whether as attachments or shared file links, until 7 days after their first payment.",
         ):
             with self.subTest(clause=clause):
@@ -75,8 +76,8 @@ class PolicyTest(unittest.TestCase):
     def test_reported_shared_file_staff_review(self):
         sending = section("eula.html", "acceptable-use")
         for clause in (
-            "Anyone who opens a shared file can report it.",
-            "Reporting sends that file to Krotri staff for review.",
+            "Anyone who receives a shared file link can report it by email to abuse@krotri.com.",
+            "Include the full link from the original message, because our staff can’t open the file without it.",
             "Confirmed malware or abuse is subject to the ban rules.",
             "without staff reading customer mailboxes",
         ):
@@ -276,6 +277,6 @@ class PolicyTest(unittest.TestCase):
                         self.assertFalse(result.errors, result.errors)
 
     def test_policy_update_dates(self):
-        for page, updated in (("eula.html", 5), ("refund.html", 4)):
+        for page, updated in (("eula.html", 24), ("refund.html", 24)):
             with self.subTest(page=page):
                 self.assertIn(f'<p class="policy-effective">Effective 28 November 2026. Last updated {updated} December 2026.</p>', (ROOT / page).read_text(encoding="utf-8"))

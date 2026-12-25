@@ -373,6 +373,15 @@ class BrandTest(unittest.TestCase):
                 self.assertNotRegex(text, "[™®]")
 
 
+class DriveLinkWarningTests(unittest.TestCase):
+    """Wherever a page says to paste a Drive link into mail, it says who can open the file."""
+
+    def test_pasted_links_carry_the_warning(self):
+        for name in ("index.html", "pricing.html", "compare.html", "eula.html"):
+            with self.subTest(page=name):
+                self.assertRegex((ROOT / name).read_text(encoding="utf-8"), r"(?s)link in Drive and paste it.{0,220}Anyone who can read the message can open the file, because the link contains its key\.")
+
+
 class EncryptionClaimTests(unittest.TestCase):
     """Every page describes the same hosted build."""
 
