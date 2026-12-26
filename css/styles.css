@@ -1300,7 +1300,7 @@ main :is(p, li, summary, h3, h4) { text-wrap: pretty; }
 /* What every plan shares, said once below the table instead of once per column. */
 .plan-shared { padding-top: 1.5rem; border-top: 2px solid currentColor; }
 .plan-shared h3 { font-size: 1.5rem; line-height: 1.2; }
-.plan-shared dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(17rem, 40%)), 1fr)); gap: 1.25rem 2.5rem; margin: 1.25rem 0 0; }
+.plan-shared dl { display: grid; gap: 1.25rem 2.5rem; margin: 1.25rem 0 0; }
 .plan-shared dt { font-size: 1.1875rem; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; }
 .plan-shared dd { margin: 0.25rem 0 0; text-wrap: pretty; }
 
@@ -1850,6 +1850,10 @@ body > main { flex: 1; }
 
 /* Use the space left after the navigation rail and text scaling. */
 #limits .wrap, #plans .billing-picker { container: plans / inline-size; }
+
+@container plans (width >= 44rem) {
+  .plan-shared dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 
 @container plans (width < 44rem) {
   .limits-table, .limits-table tbody, .limits-table tr, .limits-table th, .limits-table td { display: block; width: auto; }
