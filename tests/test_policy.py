@@ -168,7 +168,7 @@ class PolicyTest(unittest.TestCase):
         self.assertIn('<a href="#copyright">13. Copyright and takedown notices</a>', markup)
         self.assertIn('<a href="mailto:copyright@krotri.com">copyright@krotri.com</a>', markup)
         copyright = section("eula.html", "copyright")
-        self.assertIn("Send copyright notices and counter-notices to copyright@krotri.com or to busnes.app LLC, 107 E Lancaster Ave Ste 910, Downingtown PA 19335, USA.", copyright)
+        self.assertIn("Send copyright notices and counter-notices to copyright@krotri.com or to busnes.app llc, 107 E Lancaster Ave Ste 910, Downingtown PA 19335, USA.", copyright)
         self.assertIn("Our designated agent is registered with the US Copyright Office under registration number DMCA-1088501.", copyright)
 
     def test_dmca_notice_elements_and_takedown(self):
@@ -277,6 +277,6 @@ class PolicyTest(unittest.TestCase):
                         self.assertFalse(result.errors, result.errors)
 
     def test_policy_update_dates(self):
-        for page, updated in (("eula.html", 24), ("refund.html", 24)):
+        for page, updated in (("eula.html", 26), ("refund.html", 26)):
             with self.subTest(page=page):
                 self.assertIn(f'<p class="policy-effective">Effective 28 November 2026. Last updated {updated} December 2026.</p>', (ROOT / page).read_text(encoding="utf-8"))
