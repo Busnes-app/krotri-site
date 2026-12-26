@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 const brand = JSON.parse(await readFile(new URL('../brand/brand-build.json', import.meta.url)));
 // Owner, 21 Dec 2026: the footer ends with EULA, Privacy Policy, then the suite's operator line.
 const techLine = brand.strings.operatorLine.replace('Ky Technologies', 'Ky\u00a0Technologies');
-const pages = ['index', 'pricing', 'compare', 'founders', 'eula', 'privacy', 'refund', '404'];
+const pages = ['index', 'pricing', 'compare', 'founders', 'eula', 'privacy', 'refund', 'KROTRI14', '404'];
 
 async function verify(page, surface, width, zoom) {
   const footer = page.locator('.site-footer');
