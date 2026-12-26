@@ -70,9 +70,10 @@ for (const width of [390, 960, 1280]) {
     await expect(freeTier.locator('th')).toHaveText('Free tier');
     await expect(freeTier.getByRole('img')).toHaveText(['✕', '✓', '✓', '✕', '✕', '✓']);
     const aster = page.locator('#apps td[data-label="Aster Mail"]');
-    await expect(aster.getByRole('img', { name: 'Yes' })).toHaveText(['✓', '✓']);
-    await expect(aster.getByRole('img', { name: 'No' })).toHaveText(Array(5).fill('✕'));
-    await expect(aster.filter({ hasText: 'Beta' })).toBeVisible();
+    await expect(aster.getByRole('img', { name: 'Yes' })).toHaveText(Array(4).fill('✓'));
+    await expect(aster.getByRole('img', { name: 'No' })).toHaveText(Array(4).fill('✕'));
+    await expect(aster.filter({ hasText: 'Public beta' })).toBeVisible();
+    await expect(aster.filter({ hasText: 'In the Calendar beta' })).toBeVisible();
     await expect(page.locator('td').filter({ hasText: /^(Yes|No)\b/ })).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   });
