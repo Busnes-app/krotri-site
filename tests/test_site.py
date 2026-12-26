@@ -8,6 +8,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
+UNLISTED = {"404.html", "krotri14.html"}  # kept out of search engines and the sitemap
 
 
 class SiteParser(HTMLParser):
@@ -76,7 +77,7 @@ class SiteTest(unittest.TestCase):
         for page, elements in self.pages.items():
             with self.subTest(page=page):
                 urls = [attrs["href"] for tag, attrs in elements if tag == "link" and attrs.get("rel") == "canonical"]
-                if page == "404.html":
+                if page in UNLISTED:
                     self.assertEqual(urls, [])
                     robots = [
                         attrs["content"]
@@ -200,8 +201,8 @@ class SiteTest(unittest.TestCase):
 
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
         for page in self.pages:
-            if page == "404.html":
-                self.assertNotIn("404.html", sitemap)
+            if page in UNLISTED:
+                self.assertNotIn(page.removesuffix(".html"), sitemap.lower())
                 continue
             expected_url = "https://krotri.com/" if page == "index.html" else f"https://krotri.com/{page}"
             with self.subTest(sitemap_url=expected_url):
@@ -260,6 +261,22 @@ class SiteTest(unittest.TestCase):
                 self.assertNotIn(forbidden, workflow)
                 self.assertFalse((ROOT / forbidden).exists())
         self.assertEqual(list(ROOT.glob("assets/**/*.json")), [])
+
+
+    def test_promo_card_page(self):
+        # Printed cards: "14 months for the price of 12", code KROTRI14, "Redeem at krotri.com" (owner, 26 Dec 2026).
+        trial = "https://billing.krotri.app/trial"
+        hrefs = {page: [attrs["href"] for tag, attrs in elements if tag == "a"] for page, elements in self.pages.items()}
+        self.assertIn(f"{trial}?promo=KROTRI14", hrefs["krotri14.html"])
+        for page in ("index.html", "pricing.html"):
+            with self.subTest(page=page):
+                self.assertIn(f"{trial}#promo", hrefs[page])
+        for page in set(self.pages) - {"krotri14.html"}:
+            with self.subTest(page=page):
+                self.assertNotIn("krotri14", (ROOT / page).read_text(encoding="utf-8").lower())
+        build = (ROOT / "scripts/build-site.sh").read_text(encoding="utf-8")
+        for name in ("KROTRI14", "krotri14"):
+            self.assertIn(f"_site/{name}.html", build)
 
 
 class BrandTest(unittest.TestCase):
