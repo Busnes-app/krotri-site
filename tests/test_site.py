@@ -176,6 +176,17 @@ class SiteTest(unittest.TestCase):
         self.assertNotIn("Request Business", founders_text)
         self.assertNotIn('data-plan="business"', founders_text)
 
+    def test_enterprise_is_custom_work_outside_krotri(self):
+        pricing = (ROOT / "pricing.html").read_text(encoding="utf-8")
+        box = pricing.split('id="enterprise"', 1)[1].split("</aside>", 1)[0]
+        self.assertIn("busnes.app llc", box)
+        self.assertIn("isn’t a Krotri plan", box)
+        for table in pricing.split("<table")[1:]:
+            self.assertNotIn("Enterprise", table.split("</table>", 1)[0])
+        for page in ("index.html", "eula.html", "privacy.html", "refund.html", "founders.html"):
+            with self.subTest(page=page):
+                self.assertNotIn("Enterprise", (ROOT / page).read_text(encoding="utf-8"))
+
     def test_support_email_linked_and_no_ky_contact(self):
         for page, elements in self.pages.items():
             hrefs = [attrs["href"] for tag, attrs in elements if tag == "a"]
@@ -354,11 +365,12 @@ class BrandTest(unittest.TestCase):
                 self.assertIn(link, footer)
 
     def test_legal_pages_name_the_entity_without_a_trade_name(self):
-        # FOLLOW-UP (Krotri d/b/a): once registered, name "busnes.app LLC, doing business as Krotri".
+        # FOLLOW-UP (Krotri d/b/a): once registered, name "busnes.app llc, doing business as Krotri".
         for page in ("privacy.html", "eula.html", "refund.html"):
             text = (ROOT / page).read_text(encoding="utf-8")
             with self.subTest(page=page):
-                self.assertIn("busnes.app LLC", text)
+                self.assertIn("busnes.app llc", text)
+                self.assertNotIn("busnes.app LLC", text)
                 self.assertNotRegex(text, r"(?i)doing business as|trade name|d/b/a")
 
     def test_no_old_domain_line_or_marks(self):

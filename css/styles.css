@@ -1180,7 +1180,7 @@ main :is(p, li, summary, h3, h4) { text-wrap: pretty; }
 .limits-table tbody tr:first-child > * { border-top: 2px solid currentColor; }
 
 .plan-table th, .plan-table td { padding-inline-end: clamp(1rem, 2cqi, 1.75rem); text-wrap: balance; }
-.plan-table tbody th, .plan-table td { width: 16.66%; }
+.plan-table tbody th, .plan-table td { width: 20%; }
 .plan-table td[colspan] { width: auto; text-wrap: pretty; }
 .plan-table th:last-child, .plan-table td:last-child { padding-inline-end: 0; }
 .table-note { margin-top: 1.5rem; font-weight: 700; }
@@ -1268,6 +1268,34 @@ main :is(p, li, summary, h3, h4) { text-wrap: pretty; }
 
 @container comparison (width < 20rem) {
   .compare-table tbody tr { grid-template-columns: 1fr; overflow-wrap: anywhere; }
+}
+
+/* Enterprise is custom work outside the Krotri plans, so it sits beside the table in its own box. */
+#plans .wrap { container: plans-wrap / inline-size; }
+.plans-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem 2rem; align-items: start; }
+
+.enterprise-box {
+  padding: 1.75rem 1.5rem;
+  border-radius: 1rem;
+  /* The accent region sets --ink for its own background, so set it back for this panel. */
+  --ink: var(--ink-strong);
+  background: var(--panel);
+  color: var(--ink-strong);
+  scroll-margin-top: 1.5rem;
+}
+
+.enterprise-box > * + * { margin-top: 1rem; }
+.enterprise-box h3 { margin-top: 0.25rem; color: var(--ink-strong); font-size: 1.75rem; line-height: 1.15; text-wrap: balance; }
+.enterprise-box ul { padding-inline-start: 1.125rem; }
+.enterprise-box li + li { margin-top: 0.5rem; }
+.enterprise-box a:not(.button) { color: var(--ink-strong); }
+.enterprise-box .button { min-height: 2.75rem; padding: 0.625rem 1.125rem; font-size: 0.9375rem; }
+.enterprise-box :focus-visible { outline-color: var(--accent); }
+.enterprise-label { color: var(--accent); font-weight: 700; }
+.enterprise-note { font-size: 0.875rem; line-height: 1.5; }
+
+@container plans-wrap (width >= 64rem) {
+  .plans-layout { grid-template-columns: minmax(0, 1fr) 17.5rem; }
 }
 
 /* Billing cycle toggle inside the plans table section (annual default). */
@@ -1818,11 +1846,11 @@ body > main { flex: 1; }
 /* Use the space left after the navigation rail and text scaling. */
 #limits .wrap, #plans .billing-picker { container: plans / inline-size; }
 
-@container plans (width >= 54rem) {
+@container plans (width >= 44rem) {
   .plan-table td.span-center { text-align: center; }
 }
 
-@container plans (width < 54rem) {
+@container plans (width < 44rem) {
   .limits-table, .limits-table tbody, .limits-table tr, .limits-table th, .limits-table td { display: block; width: auto; }
   #billing-annual:checked ~ .plan-table-annual,
   #billing-monthly:checked ~ .plan-table-monthly { display: block; }
@@ -1842,7 +1870,7 @@ body > main { flex: 1; }
   .plan-table tbody tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@container plans (30rem <= width < 54rem) {
+@container plans (30rem <= width < 44rem) {
   .plan-table tbody tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
