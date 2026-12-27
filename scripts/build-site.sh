@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 rm -rf _site
 mkdir -p _site/css _site/js _site/assets/apps _site/assets/icons _site/.well-known
-cp index.html pricing.html compare.html founders.html privacy.html refund.html eula.html 404.html _site/
+cp index.html pricing.html compare.html architecture.html founders.html privacy.html refund.html eula.html 404.html _site/
 cp CNAME .nojekyll robots.txt sitemap.xml favicon.ico _site/
 cp .well-known/security.txt _site/.well-known/
 cp css/styles.css _site/css/
