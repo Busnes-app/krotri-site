@@ -49,7 +49,7 @@
 
     const offer = document.createElement("p");
     offer.textContent =
-      "Most people scroll straight past this page. As a thank you for reading Krotri\u2019s privacy policy from start to finish, you\u2019ve earned one free month of service on a new Krotri subscription\u2014stacking on top of all other discounts.";
+      "Most people scroll straight past this page. As a thank you for reading Krotri\u2019s privacy policy from start to finish, you\u2019ve earned one free month of service on a new yearly Krotri subscription\u2014stacking on top of all other discounts.";
 
     const claim = document.createElement("p");
     claim.append("To claim it, email ");
@@ -59,7 +59,7 @@
     link.textContent = "support@krotri.com";
     claim.append(
       link,
-      " when you start a new subscription and mention that you read the privacy policy in full."
+      " when you start a new yearly subscription and mention that you read the privacy policy in full."
     );
 
     box.append(eyebrow, heading, offer, claim);
