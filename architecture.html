@@ -118,20 +118,21 @@
         <div class="arch-split">
           <div class="arch-prose">
             <h3>Opening an app</h3>
-            <p>You sign in once, and each app gets only its own key. The key for Notes can’t open Drive, and no app ever receives your root key.</p>
-            <p>The key moves between two pages inside your browser. It travels in the part of a web address after the <code>#</code>, which browsers don’t send to servers, and it’s sealed so that only the app you’re opening can use it.</p>
+            <p>Every app opens the same way. You sign in once, and each app gets only its own key. The key for Notes can’t open Drive, and no app ever receives your root key.</p>
+            <p>The app’s key is never sent unprotected. Your account page encrypts it first, so that only the app page you’re opening, in this browser, can unlock it. Someone who copied the encrypted key couldn’t use it.</p>
+            <p>Your browser then carries the encrypted key to the app in the part of the web address after the <code>#</code>. Browsers don’t send that part to servers, so it doesn’t reach ours either.</p>
             <h3>Your password does a different job</h3>
             <p>Your password signs you in. It doesn’t unlock your data, because your root key is random and has nothing to do with it. Someone who guesses your password still can’t read your files.</p>
             <p>We never receive the password itself. Your browser proves that you know it using a protocol called OPAQUE, at sign-up and every time you sign in. You can add a passkey, an authenticator code, or approval on your phone.</p>
           </div>
           <figure class="flow">
-            <figcaption>What happens when you open Notes</figcaption>
+            <figcaption>Example: opening Notes</figcaption>
             <ol>
-              <li class="at-you"><strong>Your browser</strong> <span>Notes creates a one-time key pair and asks your account page for its key.</span></li>
+              <li class="at-you"><strong>Your browser</strong> <span>Notes creates a one-time lock and keeps the only key to it. It sends the open lock to your account page.</span></li>
               <li class="at-you"><strong>Your browser</strong> <span>Your account page unlocks your root key, then opens the key for Notes.</span></li>
-              <li class="at-you"><strong>Your browser</strong> <span>It seals the Notes key so that only the waiting Notes page can open it.</span></li>
-              <li class="at-krotri"><strong>Krotri’s servers</strong> <span>Send your encrypted notebooks. They never see the key.</span></li>
-              <li class="at-you"><strong>Your browser</strong> <span>Notes opens the key and unlocks your notebooks.</span></li>
+              <li class="at-you"><strong>Your browser</strong> <span>It encrypts the Notes key with that lock, then passes the encrypted key to Notes.</span></li>
+              <li class="at-krotri"><strong>Krotri’s servers</strong> <span>Send your encrypted notebooks. They never see the unlocked key.</span></li>
+              <li class="at-you"><strong>Your browser</strong> <span>Notes decrypts its key, then unlocks your notebooks.</span></li>
             </ol>
           </figure>
         </div>
@@ -207,7 +208,7 @@
             <h3><picture class="app-icon"><source srcset="assets/icons/drive-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/drive.svg" width="36" height="36" alt=""></picture>Drive</h3>
             <div>
               <p>Each version of a file is encrypted on your device with a key of its own. That key is sealed to your Drive vault’s key, which only you can open. File and folder names are encrypted too.</p>
-              <p>A public link carries its key after the <code>#</code> in the address, so our servers don’t receive it when someone opens the link. Anyone who has the full link can open the file.</p>
+              <p>A public link is different from signing in: the part after the <code>#</code> is the actual key, which opens an encrypted copy of the file. Our servers don’t receive it when someone opens the link, but anyone who has the full link can open the file.</p>
           <figure class="flow flow-row">
             <figcaption>A file you upload</figcaption>
             <ol>
