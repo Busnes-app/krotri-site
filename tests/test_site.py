@@ -252,7 +252,7 @@ class SiteTest(unittest.TestCase):
             scripts = [attrs.get("src", "").lstrip("/") for tag, attrs in elements if tag == "script"]
             with self.subTest(page=page, check="theme_script"):
                 self.assertIn("js/theme.js", scripts)
-        for page in ("index.html", "pricing.html", "compare.html", "founders.html"):
+        for page in ("index.html", "pricing.html", "compare.html", "architecture.html", "founders.html"):
             buttons = [
                 attrs
                 for tag, attrs in self.pages[page]
@@ -421,7 +421,7 @@ class EncryptionClaimTests(unittest.TestCase):
             "Each device gets its own app password", "separate master password",
             "Messages, files, and calls are end-to-end encrypted",
         )
-        for name in ("index.html", "pricing.html", "founders.html", "compare.html", "privacy.html"):
+        for name in ("index.html", "pricing.html", "founders.html", "compare.html", "architecture.html", "privacy.html"):
             text = (ROOT / name).read_text(encoding="utf-8")
             for claim in retired:
                 with self.subTest(page=name, claim=claim):

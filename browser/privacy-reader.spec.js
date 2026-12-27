@@ -48,7 +48,8 @@ test('privacy reader thank-you note stays hidden until every section is read for
   await page.clock.runFor(26000);
   await expect(note).toBeVisible();
   await expect(note).toContainText('Thank you for reading');
-  await expect(note).toContainText('one free month of service on a new Krotri subscription');
+  await expect(note).toContainText('one free month of service on a new yearly Krotri subscription');
+  await expect(note).toContainText('when you start a new yearly subscription');
   await expect(note).toContainText('stacking on top of all other discounts');
   const link = note.locator('a[href^="mailto:support@krotri.com"]');
   await expect(link).toBeVisible();
