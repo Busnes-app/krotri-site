@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Krotri’s encryption works: the keys you hold, how each app uses them, what we can still see, and the algorithms underneath.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Krotri">
+  <meta property="og:title" content="How Krotri protects your data">
+  <meta property="og:description" content="The keys you hold, how each Krotri app uses them, and what we can still see.">
+  <meta property="og:url" content="https://krotri.com/architecture.html">
+  <meta property="og:image" content="https://krotri.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'">
+  <meta name="theme-color" content="#f3f4f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1e212b" media="(prefers-color-scheme: dark)">
+  <title>How Krotri protects your data</title>
+  <link rel="canonical" href="https://krotri.com/architecture.html">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/mark-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/theme.js"></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body class="has-rail">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="rail">
+    <div class="rail-bar">
+      <a class="rail-brand" href="index.html" aria-label="Krotri home">
+        <svg class="rail-mark" viewBox="0 0 64 64" width="36" height="36" fill="currentColor" aria-hidden="true" focusable="false"><path opacity=".52" d="M15.36,64 C17.92,51.2 19.84,44.8 21.76,39.68 L8.32,29.44 L10.56,26.75 L24,35.46 L53.44,34.94 L53.12,38.66 L28.48,39.04 C26.56,40.45 25.28,43.2 24.45,47.36 L22.08,64 Z"/><path fill-rule="evenodd" d="M33.6,13.95 C36.35,13.63 38.91,14.59 40.19,16.06 C43.39,16.19 46.59,17.28 48.96,19.33 L40.58,20.61 C40.9,24.19 38.72,28.42 34.82,31.1 C32.64,32.64 30.08,33.41 27.39,33.79 L23.81,34.24 L14.85,41.6 L11.52,38.53 L21.63,28.29 C25.22,24.58 28.54,21.12 30.59,18.56 C31.68,16.51 32.13,14.21 33.6,13.95 Z M38.2,17.4 A1.2,1.2 0 1,0 35.8,17.4 A1.2,1.2 0 1,0 38.2,17.4 Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M29.7,32 L28.86,37.25 M33.92,30.98 L34.5,37.25"/></svg>
+        <span>Krotri</span>
+      </a>
+      <nav class="rail-pages" aria-label="Pages">
+        <a href="index.html">Home</a>
+        <a href="pricing.html">Plans</a>
+        <a href="compare.html">Compare</a>
+        <a href="founders.html">Founders</a>
+      </nav>
+      <nav class="rail-account" aria-label="Account">
+        <a class="rail-signup" href="pricing.html#signup">Sign up</a>
+      </nav>
+    </div>
+    <nav class="rail-tabs" aria-label="On this page">
+      <a href="#keys"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 15a6 6 0 1 0-5.7-4.1L3 17.2V21h3.8v-2.5h2.5V16l1.8-1.8A6 6 0 0 0 15 15zM16.5 7.5h.01"/></svg><span>Keys</span></a>
+      <a href="#devices"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 4h13v10H3zM1.5 18H12M15 9h6.5v12H15zM18 18h.5"/></svg><span>Devices</span></a>
+      <a href="#apps"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>Apps</span></a>
+      <a href="#sharing"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 3.5a4 4 0 0 1 0 7M19 14.5a5 5 0 0 1 3 4.5v2"/></svg><span>Sharing</span></a>
+      <a href="#recovery"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 21a9 9 0 1 0-8.5-6M3 20v-5h5M12 8v5l3 2"/></svg><span>Recovery</span></a>
+      <a href="#limits"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg><span>Limits</span></a>
+      <a href="#details"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Details</span></a>
+    </nav>
+    <button class="rail-theme" type="button" aria-label="Switch color theme">
+      <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+      <span class="rail-theme-label">Dark</span>
+    </button>
+  </header>
+
+  <main id="main" class="architecture">
+    <section class="page-head" aria-labelledby="page-title">
+      <div class="wrap">
+        <h1 id="page-title">How Krotri <span>protects your data.</span></h1>
+        <p class="hero-description">Your browser locks your data before it reaches our servers, and you hold the keys. This page explains how that works, what we can still see, and which algorithms we use.</p>
+        <p class="slot">Describes our planned launch build</p>
+      </div>
+    </section>
+
+    <section class="section" id="keys" aria-labelledby="keys-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="keys-title">One root key, held by you.</h2>
+          <p>When you set up your account, your browser creates a random root key. It protects a separate key for each app. We store only locked copies, and we don’t have anything that opens them.</p>
+        </div>
+        <figure class="keychain">
+          <figcaption class="visually-hidden">Any one of your unlock methods opens the root key, and the root key opens each app’s key. Krotri’s servers store only locked copies.</figcaption>
+          <div class="keychain-you">
+            <p class="zone">Only you can open</p>
+            <div class="keychain-steps">
+              <div>
+                <h3>Unlock with any one</h3>
+                <ul class="keychain-list">
+                  <li>A browser you trust</li>
+                  <li>A passkey, if you add one</li>
+                  <li>Your Emergency Kit</li>
+                </ul>
+              </div>
+              <div class="keychain-root">
+                <svg class="icon" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M15 15a6 6 0 1 0-5.7-4.1L3 17.2V21h3.8v-2.5h2.5V16l1.8-1.8A6 6 0 0 0 15 15zM16.5 7.5h.01"/></svg>
+                <h3>Root key</h3>
+              </div>
+              <div>
+                <h3>A key for each app</h3>
+                <ul class="keychain-list keychain-apps">
+                  <li>Mail and Contacts</li>
+                  <li>Calendar and Tasks</li>
+                  <li>Notes</li>
+                  <li>Drive</li>
+                  <li>Chat</li>
+                  <li>Vault</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="keychain-krotri">
+            <p class="zone">What Krotri stores</p>
+            <ul>
+              <li>Locked copies of your root key</li>
+              <li>Locked copies of your app keys</li>
+              <li>Your encrypted content</li>
+            </ul>
+          </div>
+        </figure>
+
+        <div class="arch-split">
+          <div class="arch-prose">
+            <h3>Opening an app</h3>
+            <p>You sign in once, and each app gets only its own key. The key for Notes can’t open Drive, and no app ever receives your root key.</p>
+            <p>The key moves between two pages inside your browser. It travels in the part of a web address after the <code>#</code>, which browsers don’t send to servers, and it’s sealed so that only the app you’re opening can use it.</p>
+            <h3>Your password does a different job</h3>
+            <p>Your password signs you in. It doesn’t unlock your data, because your root key is random and has nothing to do with it. Someone who guesses your password still can’t read your files.</p>
+            <p>We never receive the password itself. Your browser proves that you know it using a protocol called OPAQUE, at sign-up and every time you sign in. You can add a passkey, an authenticator code, or approval on your phone.</p>
+          </div>
+          <figure class="flow">
+            <figcaption>What happens when you open Notes</figcaption>
+            <ol>
+              <li class="at-you"><strong>Your browser</strong> <span>Notes creates a one-time key pair and asks your account page for its key.</span></li>
+              <li class="at-you"><strong>Your browser</strong> <span>Your account page unlocks your root key, then opens the key for Notes.</span></li>
+              <li class="at-you"><strong>Your browser</strong> <span>It seals the Notes key so that only the waiting Notes page can open it.</span></li>
+              <li class="at-krotri"><strong>Krotri’s servers</strong> <span>Send your encrypted notebooks. They never see the key.</span></li>
+              <li class="at-you"><strong>Your browser</strong> <span>Notes opens the key and unlocks your notebooks.</span></li>
+            </ol>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="devices" aria-labelledby="devices-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="devices-title">Adding a new browser.</h2>
+          <p>A new browser has no key yet. One you already trust can pass it over, after you check that both show the same six digits.</p>
+        </div>
+        <figure class="pairing">
+          <figcaption class="visually-hidden">The new browser and the trusted browser show the same six digits. After you approve, the trusted browser sends the root key, sealed for the new browser.</figcaption>
+          <div>
+            <p class="zone">New browser</p>
+            <p class="digits">482 917</p>
+            <p>Waits for your approval</p>
+          </div>
+          <p class="pairing-link"><svg class="icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 10h16v11H4zM7 10V7a5 5 0 1 1 10 0v3m-5 4v3"/></svg><span>Root key, sealed for the new browser</span></p>
+          <div>
+            <p class="zone">Browser you trust</p>
+            <p class="digits">482 917</p>
+            <p>You compare, then tap Approve</p>
+          </div>
+        </figure>
+        <div class="arch-columns">
+          <div>
+            <h3>Why the digits matter</h3>
+            <p>The digits come from the keys both browsers are using. If a server in the middle swapped in its own key, it would have a one-in-a-million chance of showing you matching digits. If they differ, don’t approve.</p>
+          </div>
+          <div>
+            <h3>No trusted browser nearby?</h3>
+            <p>Use your passkey if you set one up to unlock your data, or enter the code from your Emergency Kit. Approval requests expire after five minutes.</p>
+          </div>
+          <div>
+            <h3>Removing a browser</h3>
+            <p>A browser you remove can’t fetch your keys again. Removing it can’t take back keys or files that it already copied.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="apps" aria-labelledby="apps-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="apps-title">What each app does.</h2>
+          <p>Every app starts from its own key. What happens next depends on what the app has to do.</p>
+        </div>
+        <div class="arch-apps">
+          <article>
+            <h3><picture class="app-icon"><source srcset="assets/icons/mail-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/mail.svg" width="36" height="36" alt=""></picture>Mail</h3>
+            <div>
+              <p>Every account has its own OpenPGP key, held in your browser. Turn on Encrypt when you write to another Krotri user, and the message is end-to-end encrypted, including its subject and attachments.</p>
+              <p>Mail from outside Krotri usually arrives as ordinary email, so other mail servers may have read it on the way. We scan it for spam and malware in memory, encrypt it to your public key, and then store it. If your key isn’t set up yet, we use your organization’s server key until it is.</p>
+          <figure class="flow flow-row">
+            <figcaption>A message from outside Krotri</figcaption>
+            <ol>
+              <li class="at-other"><strong>Sender’s provider</strong> <span>Delivers ordinary email.</span></li>
+              <li class="at-krotri"><strong>Krotri’s servers</strong> <span>Scan it in memory, encrypt it to your public key, then store it.</span></li>
+              <li class="at-you"><strong>Your browser</strong> <span>Opens it with your private key.</span></li>
+            </ol>
+          </figure>
+            </div>
+          </article>
+          <article>
+            <h3><picture class="app-icon"><source srcset="assets/icons/contacts-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/contacts.svg" width="36" height="36" alt=""></picture>Contacts</h3>
+            <div>
+              <p>Your browser encrypts names, addresses, phone numbers, notes, and photos before upload. To find an address later, it sends a scrambled tag instead of the address. The tag is made with a key that only you have.</p>
+            </div>
+          </article>
+          <article>
+            <h3><picture class="app-icon"><source srcset="assets/icons/drive-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/drive.svg" width="36" height="36" alt=""></picture>Drive</h3>
+            <div>
+              <p>Each version of a file is encrypted on your device with a key of its own. That key is sealed to your Drive vault’s key, which only you can open. File and folder names are encrypted too.</p>
+              <p>A public link carries its key after the <code>#</code> in the address, so our servers don’t receive it when someone opens the link. Anyone who has the full link can open the file.</p>
+          <figure class="flow flow-row">
+            <figcaption>A file you upload</figcaption>
+            <ol>
+              <li class="at-you"><strong>Your browser</strong> <span>Encrypts the file and its name, then seals the file’s key to your vault.</span></li>
+              <li class="at-krotri"><strong>Krotri’s servers</strong> <span>Store the encrypted file and the sealed key.</span></li>
+              <li class="at-you"><strong>Your other browser</strong> <span>Opens your vault, then the file’s key, then the file.</span></li>
+            </ol>
+          </figure>
+            </div>
+          </article>
+          <article>
+            <h3><picture class="app-icon"><source srcset="assets/icons/notes-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/notes.svg" width="36" height="36" alt=""></picture>Notes</h3>
+            <div>
+              <p>Each notebook has its own key. Your browser encrypts pages, ink, comments, and attachments before saving. When you share a notebook, its key is sealed and signed for each person you add.</p>
+            </div>
+          </article>
+          <article>
+            <h3><picture class="app-icon"><source srcset="assets/icons/calendar-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/calendar.svg" width="36" height="36" alt=""></picture>Calendar and Tasks</h3>
+            <div>
+              <p>Titles, descriptions, locations, notes, and reminders are encrypted with a key for each calendar. Dates, times, and repeat rules stay readable so the service can handle your schedule.</p>
+            </div>
+          </article>
+          <article>
+            <h3><picture class="app-icon"><source srcset="assets/icons/messages-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/messages.svg" width="36" height="36" alt=""></picture>Chat</h3>
+            <div>
+              <p>Every browser or phone you use has its own Chat keys. Messages and files are encrypted before they’re sent, and the key for a conversation goes only to devices its members have verified. When someone leaves a room, the next message uses a new key.</p>
+              <p>Calls between members are designed to be end-to-end encrypted. Calls that outside guests join are encrypted in transit only.</p>
+            </div>
+          </article>
+          <article>
+            <h3><picture class="app-icon"><source srcset="assets/icons/vault-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/vault.svg" width="36" height="36" alt=""></picture>Vault</h3>
+            <div>
+              <p>Your browser encrypts logins, cards, notes, and attachments before saving. Your account’s encryption key opens Vault. You can also add a master password, which never leaves your device.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sharing" aria-labelledby="sharing-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="sharing-title">Sharing without showing us.</h2>
+          <p>Everyone has a public key that others can use to lock something for them. Only the matching private key, which stays with its owner, can open it.</p>
+        </div>
+        <div class="arch-split">
+          <div class="arch-prose">
+            <h3>Locking it for one person</h3>
+            <p>When you share a notebook with Ana, your browser seals the notebook’s key with Ana’s public key. We pass the sealed key along, but we can’t open it. Encrypted Mail and Chat use the same idea.</p>
+            <h3>Checking it’s really them</h3>
+            <p>Your browser gets other people’s public keys from our servers. In Chat, you can compare a colleague’s fingerprint in person or on a call. Chat remembers it and warns you if it changes.</p>
+          </div>
+          <figure class="flow">
+            <figcaption>Sharing a notebook with Ana</figcaption>
+            <ol>
+              <li class="at-you"><strong>Your browser</strong> <span>Seals the notebook’s key with Ana’s public key, then signs it.</span></li>
+              <li class="at-krotri"><strong>Krotri’s servers</strong> <span>Pass along the sealed key. They can’t open it.</span></li>
+              <li class="at-other"><strong>Ana’s browser</strong> <span>Checks your signature and opens the key with Ana’s private key.</span></li>
+            </ol>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="recovery" aria-labelledby="recovery-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="recovery-title">If you lose everything else.</h2>
+          <p>Your Emergency Kit is one printable code that opens your data in every app. Your browser creates it during setup, and we never receive it.</p>
+        </div>
+        <div class="arch-columns">
+          <div>
+            <h3>Keep it on paper</h3>
+            <p>Store the Kit somewhere safe, away from your devices. Anyone who has it and can sign in as you can open your data.</p>
+          </div>
+          <div>
+            <h3>It isn’t a sign-in code</h3>
+            <p>Backup codes for two-factor sign-in get you into your account. They don’t unlock your data. Keep both.</p>
+          </div>
+          <div>
+            <h3>We can’t replace it</h3>
+            <p>If you lose every trusted browser, your passkey, and your Kit, nobody can recover your encrypted data. That includes us.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section limits" id="limits" aria-labelledby="limits-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="limits-title">What we can still see.</h2>
+          <p>Apps need some details to work, and encryption can’t solve everything. Our <a href="privacy.html#data">privacy policy</a> has the full list for each app.</p>
+        </div>
+        <table class="limits-table">
+          <thead>
+            <tr><th scope="col">App</th><th scope="col">Locked to us</th><th scope="col">Visible to us</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Mail</th>
+              <td data-label="Locked to us">Messages sent with Encrypt turned on, drafts, and stored mail that’s encrypted to your key</td>
+              <td data-label="Visible to us">Sender, recipients, dates, sizes, and folder names. Mail sent without Encrypt.</td>
+            </tr>
+            <tr>
+              <th scope="row">Contacts</th>
+              <td data-label="Locked to us">Names, addresses, phone numbers, notes, groups, and photos</td>
+              <td data-label="Visible to us">Address tags, public primary keys, and data sizes</td>
+            </tr>
+            <tr>
+              <th scope="row">Calendar and Tasks</th>
+              <td data-label="Locked to us">Titles, descriptions, locations, notes, and reminders</td>
+              <td data-label="Visible to us">Dates, times, repeat rules, status, and priority. Outside calendars you subscribe to, when we fetch them.</td>
+            </tr>
+            <tr>
+              <th scope="row">Drive</th>
+              <td data-label="Locked to us">File contents, version history, and file and folder names</td>
+              <td data-label="Visible to us">Workspace names, folder structure, file sizes, and sharing permissions</td>
+            </tr>
+            <tr>
+              <th scope="row">Notes</th>
+              <td data-label="Locked to us">Notebook names, pages, ink, comments, and attachments</td>
+              <td data-label="Visible to us">Who shares a notebook, reminder times, and data sizes</td>
+            </tr>
+            <tr>
+              <th scope="row">Chat</th>
+              <td data-label="Locked to us">Messages, edits, files, and file names</td>
+              <td data-label="Visible to us">Room names, members, reactions, read receipts, and message times</td>
+            </tr>
+            <tr>
+              <th scope="row">Vault</th>
+              <td data-label="Locked to us">Logins, cards, notes, folder names, and attachments</td>
+              <td data-label="Visible to us">Item types and counts, and your password hint if you add one</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="arch-columns">
+          <div>
+            <h3>You trust the code we send</h3>
+            <p>Web apps load their code from our servers each time. If someone took over those servers, they could send altered code that steals your keys. We’re building Krotri Verify, a browser extension that checks the code first. It isn’t available yet.</p>
+          </div>
+          <div>
+            <h3>You trust your device</h3>
+            <p>Encryption can’t protect you from malware on your computer or from someone using your unlocked browser. People you share with can also keep copies.</p>
+          </div>
+          <div>
+            <h3>No independent audit yet</h3>
+            <p>Our source code is public, so anyone can check how this works. An independent security audit of the Krotri suite is still ahead.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="details" aria-labelledby="details-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="details-title">Implementation details.</h2>
+          <p>We use published algorithms and formats. Most keys are protected by two methods at once: a well-tested one, and a newer one built to resist quantum computers. An attacker has to break both.</p>
+        </div>
+        <dl class="spec">
+          <div><dt>Root key and app keys</dt><dd>32 random bytes each, created in your browser. Locked with AES-256-GCM, using keys derived with HKDF-SHA-256.</dd></div>
+          <div><dt>Emergency Kit</dt><dd>A 256-bit random key, printed as 64 characters after <code>KYR1-</code></dd></div>
+          <div><dt>Passing keys between browsers and apps</dt><dd><a href="https://www.rfc-editor.org/rfc/rfc9180">HPKE</a> with <a href="https://datatracker.ietf.org/doc/draft-connolly-cfrg-xwing-kem/">X-Wing</a> (ML-KEM-768 and X25519), HKDF-SHA-256, and AES-256-GCM. Approving a new browser also uses a one-time Ed25519 signature.</dd></div>
+          <div><dt>Password sign-in</dt><dd><a href="https://www.rfc-editor.org/rfc/rfc9807">OPAQUE</a> with ristretto255, SHA-512, and <a href="https://www.rfc-editor.org/rfc/rfc9106">Argon2id</a> (64 MiB, 3 passes, 4 lanes)</dd></div>
+          <div><dt>Mail</dt><dd><a href="https://www.rfc-editor.org/rfc/rfc9580">OpenPGP</a> with Ed25519 and Curve25519, plus a <a href="https://www.rfc-editor.org/rfc/rfc9980">post-quantum OpenPGP</a> key that pairs Ed25519 with ML-DSA-65 and X25519 with ML-KEM-768</dd></div>
+          <div><dt>Contacts</dt><dd>Address tags use HMAC-SHA-256 with a key unique to your account</dd></div>
+          <div><dt>Drive</dt><dd><a href="https://age-encryption.org/v1">age</a> files encrypted with ChaCha20-Poly1305, with keys sealed using ML-KEM-768 and X25519. Names use AES-256-GCM. Signatures use ML-DSA-65 and Ed25519.</dd></div>
+          <div><dt>Notes</dt><dd>Notebook keys are sealed with HPKE and X-Wing, and signed with ML-DSA-65 and Ed25519</dd></div>
+          <div><dt>Calendar and Tasks</dt><dd>AES-256-GCM, with keys sealed using X-Wing and signed with ML-DSA-65 and Ed25519</dd></div>
+          <div><dt>Chat</dt><dd>Olm and Megolm, using <a href="https://github.com/matrix-org/vodozemac">vodozemac</a>. Room keys are also sealed with X-Wing. Device identities are signed with ML-DSA-65 and Ed25519.</dd></div>
+          <div><dt>Vault</dt><dd>Bitwarden’s encryption format: XAES-256-GCM, RSA-2048, and ML-DSA-44</dd></div>
+        </dl>
+        <p class="spec-note"><strong>Not post-quantum yet:</strong> Vault’s encryption, password sign-in, and call encryption. Mail uses post-quantum encryption only when the recipient’s key supports it. The standards behind our newer methods are <a href="https://csrc.nist.gov/pubs/fips/203/final">ML-KEM</a> and <a href="https://csrc.nist.gov/pubs/fips/204/final">ML-DSA</a>.</p>
+        <div class="arch-columns arch-further">
+          <div>
+            <h3>Read the specifications</h3>
+            <ul>
+              <li><a href="https://github.com/Busnes-app/KyIdentity-server/blob/HEAD/docs/KEYRING.md">Root key, app keys, and device approval</a></li>
+              <li><a href="https://github.com/Busnes-app/KyPost-Server/blob/HEAD/docs/E2E_PGP.md">Mail encryption</a></li>
+              <li><a href="https://github.com/Busnes-app/KyDrive-server/blob/HEAD/docs/STRONG-CRYPTO.md">Drive key strength</a></li>
+              <li><a href="https://github.com/Busnes-app/KyNotes-server/blob/HEAD/docs/PQC.md">Notes keys</a></li>
+              <li><a href="https://github.com/Busnes-app/KyMessages-Native/blob/HEAD/docs/superpowers/specs/2026-11-22-e2ee-design.md">Chat encryption</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Read the code</h3>
+            <p>Krotri runs on the open-source Ky apps. You can <a href="https://github.com/Busnes-app">browse the source on GitHub</a> or run the apps on your own server.</p>
+          </div>
+          <div>
+            <h3>Found a problem?</h3>
+            <p>Report security issues privately through our <a href="https://busnes.app/security.html">security policy</a>. For anything else, email <a href="mailto:support@krotri.com">support@krotri.com</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <a class="wordmark" href="index.html">
+          <img src="assets/mark-dark.svg" width="30" height="30" alt="">
+          <span>Krotri</span>
+        </a>
+        <p>Security starts with Trust</p>
+      </div>
+      <div class="footer-meta">
+        <nav class="footer-nav" aria-label="Footer">
+          <a class="footer-contact" href="index.html">Home</a>
+          <a class="footer-contact" href="pricing.html">Plans</a>
+          <a class="footer-contact" href="compare.html">Compare</a>
+          <a class="footer-contact" href="founders.html">Founders</a>
+          <a class="footer-contact" href="mailto:support@krotri.com">Support</a>
+          <a class="footer-contact" href="https://status.krotri.com/">Status</a>
+          <a class="footer-contact" href="mailto:abuse@krotri.com">Report Abuse</a>
+          <a class="footer-contact" href="refund.html">Refund Policy</a>
+          <a class="footer-contact" href="eula.html">EULA</a>
+          <a class="footer-contact" href="privacy.html">Privacy Policy</a>
+        </nav>
+        <p class="footer-tech"><a href="https://github.com/Busnes-app">Krotri, built on Ky Technologies.</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

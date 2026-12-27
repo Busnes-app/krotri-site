@@ -111,7 +111,7 @@ test('Krotri is highlighted consistently across comparison sections and themes',
 });
 
 test('headings and tables fit with enlarged text on phones and tablets', async ({ page }) => {
-  for (const name of ['index', 'pricing', 'founders', 'privacy', 'refund', 'eula', '404']) {
+  for (const name of ['index', 'pricing', 'architecture', 'founders', 'privacy', 'refund', 'eula', '404']) {
     await page.goto('/' + name + '.html');
     await page.evaluate(() => document.fonts.ready);
     for (const width of [320, 768, 1024]) {

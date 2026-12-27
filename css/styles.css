@@ -1907,6 +1907,155 @@ body > main { flex: 1; }
   #billing-monthly:checked ~ .billing-bar .billing-thumb { transform: translateY(100%); }
 }
 
+/* Architecture page: prose beside diagrams that stay readable text at every size. */
+.architecture h3 { text-wrap: balance; }
+.architecture .section a { font-weight: 700; }
+.architecture .section:not(.limits) a { color: var(--accent); }
+.architecture :is(#keys, #apps, #recovery) { background: var(--panel); }
+
+.zone { font-size: 0.9375rem; font-weight: 700; }
+
+.keychain { display: grid; gap: 0.75rem; margin: 0; }
+.keychain-you, .keychain-krotri { padding: clamp(1rem, 3cqi, 2rem); border-radius: 1rem; }
+.keychain-you { background: var(--accent-soft); }
+.keychain-krotri { border: 1px dashed var(--line-strong); }
+.keychain ul { margin: 0; padding: 0; list-style: none; }
+.keychain-steps { display: grid; gap: 1.5rem; margin-top: 1.25rem; }
+.keychain h3 { font-size: 1.125rem; }
+.keychain-list { display: grid; gap: 0.5rem; }
+.keychain h3 + .keychain-list { margin-top: 0.75rem; }
+.keychain-list li { padding: 0.625rem 0.875rem; border-radius: 0.625rem; background: var(--panel); line-height: 1.35; }
+.keychain-root {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: var(--accent);
+  color: var(--button-text);
+  text-align: center;
+}
+.keychain-krotri { display: grid; gap: 0.75rem 2rem; }
+.keychain-krotri ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
+.keychain-krotri li { color: var(--ink); }
+
+@container section (min-width: 52rem) {
+  .keychain-steps { grid-template-columns: 1fr 11rem 1.35fr; gap: 0; align-items: center; }
+  .keychain-steps > :first-child { padding-inline-end: 3rem; }
+  .keychain-steps > :last-child { padding-inline-start: 3rem; }
+  .keychain-root { position: relative; min-height: 11rem; }
+  .keychain-root::before, .keychain-root::after {
+    position: absolute;
+    top: 50%;
+    width: 2.25rem;
+    border-top: 2px solid var(--accent);
+    content: "";
+  }
+  .keychain-root::before { right: 100%; }
+  .keychain-root::after { left: 100%; }
+  .keychain-apps { grid-template-columns: 1fr 1fr; }
+  .keychain-krotri { grid-template-columns: auto 1fr; align-items: baseline; }
+}
+
+.arch-split { display: grid; gap: 2.5rem clamp(2rem, 6vw, 6rem); }
+.keychain + .arch-split { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.arch-prose p { max-width: 38rem; }
+.arch-prose h3 + p { margin-top: 0.625rem; }
+.arch-prose p + p { margin-top: 1rem; }
+.arch-prose p + h3 { margin-top: 2.25rem; }
+
+@container section (min-width: 52rem) {
+  .arch-split { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+
+/* Each step says who acts: filled steps are yours, dashed ones are Krotri's. */
+.flow { min-width: 0; margin: 0; }
+.flow figcaption { margin-bottom: 0.875rem; font-weight: 700; }
+.flow ol { display: grid; gap: 1.25rem; padding: 0; list-style: none; }
+.flow li {
+  position: relative;
+  padding: 0.875rem 1.125rem;
+  border: 1px solid transparent;
+  border-radius: 0.875rem;
+  line-height: 1.45;
+}
+.flow li strong { display: block; font-size: 0.9375rem; }
+.flow li span { color: var(--ink); }
+.flow .at-you { background: var(--accent-soft); }
+.flow .at-krotri { border: 1px dashed var(--line-strong); }
+.flow .at-other { border-color: var(--line-strong); }
+.flow li + li::before {
+  position: absolute;
+  bottom: calc(100% + 1px);
+  left: 1.75rem;
+  height: 1.25rem;
+  border-inline-start: 2px solid var(--line-strong);
+  content: "";
+}
+
+@container (min-width: 40rem) {
+  .flow-row ol { grid-template-columns: repeat(3, 1fr); }
+  .flow-row li + li::before {
+    top: 1.75rem;
+    right: calc(100% + 1px);
+    bottom: auto;
+    left: auto;
+    width: 1.25rem;
+    height: 0;
+    border-inline-start: 0;
+    border-top: 2px solid var(--line-strong);
+  }
+}
+
+.pairing { display: grid; gap: 1rem; margin: 0; text-align: center; }
+.pairing > div { padding: clamp(1.25rem, 3cqi, 2rem) 1rem; border: 1px solid var(--line-strong); border-radius: 1rem; background: var(--panel); }
+.pairing .digits {
+  color: var(--ink-strong);
+  font-size: min(15cqi, clamp(2.5rem, 5cqi, 3.75rem));
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.pairing-link { display: grid; justify-items: center; align-content: center; gap: 0.5rem; line-height: 1.35; }
+.pairing-link .icon { color: var(--accent); }
+
+@container section (min-width: 44rem) {
+  .pairing { grid-template-columns: 1fr 11rem 1fr; }
+}
+
+.arch-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 2rem clamp(1.5rem, 4vw, 3.5rem);
+}
+.arch-columns h3 + * { margin-top: 0.625rem; }
+.arch-columns ul { display: grid; gap: 0.5rem; margin-bottom: 0; padding-inline-start: 1.125rem; }
+:is(.pairing, .limits-table, .spec-note) + .arch-columns { margin-top: clamp(2.25rem, 4vw, 3.5rem); }
+
+.arch-apps article { display: grid; gap: 1rem 2rem; padding-block: 2rem; border-top: 1px solid var(--line); }
+.arch-apps article:first-child { border-top: 2px solid var(--ink-strong); }
+.arch-apps article:last-child { padding-bottom: 0; }
+.arch-apps h3 { display: flex; align-items: center; gap: 0.75rem; align-self: start; font-size: 1.5rem; }
+.arch-apps article > div { container-type: inline-size; min-width: 0; }
+.arch-apps p { max-width: 42rem; }
+.arch-apps p + p { margin-top: 1rem; }
+.arch-apps .flow { margin-top: 1.75rem; }
+
+@container section (min-width: 52rem) {
+  .arch-apps article { grid-template-columns: 15rem minmax(0, 1fr); }
+}
+.spec { margin: 0; border-top: 2px solid var(--ink-strong); }
+.spec > div { display: grid; gap: 0.25rem 2rem; padding-block: 1.125rem; border-bottom: 1px solid var(--line); }
+.spec dt { font-weight: 800; line-height: 1.4; }
+.spec dd { max-width: 46rem; margin: 0; color: var(--ink); }
+.spec-note { max-width: 46rem; margin-top: 1.5rem; }
+
+@container section (min-width: 44rem) {
+  .spec > div { grid-template-columns: 15rem minmax(0, 1fr); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
