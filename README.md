@@ -11,7 +11,7 @@ npm ci
 npm run test:browser
 ```
 
-The browser suite serves the exact allowlisted `_site` artifact built by `scripts/build-site.sh`, which the Pages workflow also uses. All eight pages are checked in light/dark at 1280/390px and at 320px with 200% text: exact `textContent`, safe legal links, bottom placement, contrast, fitting and nonbreaking legal names.
+The browser suite serves the exact allowlisted `_site` artifact built by `scripts/build-site.sh`, which the Pages workflow also uses. All nine pages are checked in light/dark at 1280/390px and at 320px with 200% text: exact `textContent`, safe legal links, bottom placement, contrast, fitting and nonbreaking legal names.
 
 ## Shared legal footer
 
