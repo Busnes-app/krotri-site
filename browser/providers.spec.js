@@ -1,11 +1,26 @@
 import { test, expect } from '@playwright/test';
 
+// Amazon Route 53 holds the public DNS keys for customers' own domains. It is not a mail provider.
+const dkimDnsTexts = [
+  'through Amazon Route 53, a DNS service of Amazon Web Services, Inc.,',
+  'Amazon does not receive your mail, name or address from us.',
+  'Amazon Web Services, Inc. (USA) for the public DNS keys that sign mail from customers’ own domains',
+  'Cloudflare, Inc., Amazon Web Services, Inc., and Twilio are established in the United States',
+];
+
 const pages = ['index', 'pricing', 'compare', 'founders', 'eula', 'privacy', 'refund', '404'];
 
 for (const surface of pages) {
   test(`${surface} has no retired mail provider claims`, async ({ page }) => {
     await page.goto(`/${surface}.html`);
-    expect(await page.content()).not.toMatch(/\b(?:AWS|Amazon|SES|SNS)\b|EU email provider|outbound mail delivery in the EU/i);
+    let content = await page.content();
+    if (surface === 'privacy') {
+      for (const text of dkimDnsTexts) {
+        expect(content).toContain(text);
+        content = content.replace(text, '');
+      }
+    }
+    expect(content).not.toMatch(/\b(?:AWS|Amazon|SES|SNS)\b|EU email provider|outbound mail delivery in the EU/i);
   });
 }
 
@@ -22,7 +37,7 @@ test('privacy names Twilio and the international transfer scope', async ({ page 
   await page.goto('/privacy.html');
   const recipients = page.locator('#recipients + p + p');
   await expect(recipients).toContainText('Twilio (US) for system email through Twilio Email and recovery texts and calls through Twilio Verify');
-  await expect(recipients).toContainText('Cloudflare, Inc., and Twilio are established in the United States');
+  await expect(recipients).toContainText('Cloudflare, Inc., Amazon Web Services, Inc., and Twilio are established in the United States');
   await expect(recipients).toContainText('the email addresses, phone numbers, and messages used for system email and recovery, may be processed outside the EEA, UK, or Switzerland');
 });
 
