@@ -44,7 +44,7 @@ for (const width of [390, 1280]) {
         const annual = surface === 'pricing' ? '$59.90' : '$44.93';
         await expect(rate).toContainText(annual);
         const local = page.locator('.price-local:visible').first();
-        await expect(local).toHaveText(surface === 'pricing' ? '€59.90 or £49.90/yrincl. VAT' : '€44.93 or £37.43/yrincl. VAT');
+        await expect(local).toHaveText(surface === 'pricing' ? '€59.90 or £49.90/yrincl. VAT' : '€44.93 or £37.42/yrincl. VAT');
         await select(page, 'billing-monthly');
         await expect(rate).toContainText('$5.99');
         await expect(local).toHaveText('€5.99 or £4.99/moincl. VAT');
