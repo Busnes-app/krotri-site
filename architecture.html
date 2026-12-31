@@ -186,7 +186,8 @@
           <article>
             <h3><picture class="app-icon"><source srcset="assets/icons/mail-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/icons/mail.svg" width="36" height="36" alt=""></picture>Mail</h3>
             <div>
-              <p>Every account has its own OpenPGP key, held in your browser. Turn on Encrypt when you write to another Krotri user, and the message is end-to-end encrypted, including its subject and attachments.</p>
+              <p>Every account has its own OpenPGP key, held in your browser. Mail between Krotri users is end-to-end encrypted automatically, including its subject and attachments.</p>
+              <p>People without a key get ordinary email, and Krotri Mail names them before you send. On the web, you can send them a one-time link instead. Your browser encrypts the message, and we store only the encrypted copy. The link opens once, expires after 7 days, and can’t carry attachments. Its key is in the link, so anyone who can read that email can open the message, and our servers handle the key when they send it.</p>
               <p>Mail from outside Krotri usually arrives as ordinary email, so other mail servers may have read it on the way. We scan it for spam and malware in memory, encrypt it to your public key, and then store it. If your key isn’t set up yet, we use your organization’s server key until it is.</p>
           <figure class="flow flow-row">
             <figcaption>A message from outside Krotri</figcaption>
@@ -309,8 +310,8 @@
           <tbody>
             <tr>
               <th scope="row">Mail</th>
-              <td data-label="Locked to us">Messages sent with Encrypt turned on, drafts, and stored mail that’s encrypted to your key</td>
-              <td data-label="Visible to us">Sender, recipients, dates, sizes, and folder names. Mail sent without Encrypt.</td>
+              <td data-label="Locked to us">Mail between Krotri users, drafts, and stored mail that’s encrypted to your key</td>
+              <td data-label="Visible to us">Sender, recipients, dates, sizes, and folder names. Mail to people without a key, and the keys in one-time links while we send them.</td>
             </tr>
             <tr>
               <th scope="row">Contacts</th>

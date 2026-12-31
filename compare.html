@@ -185,7 +185,7 @@
           <tbody>
             <tr>
               <th scope="row">Email</th>
-              <td data-label="Krotri">End-to-end between Krotri users when you turn on Encrypt, including subjects and attachments. Routing headers stay visible.</td>
+              <td data-label="Krotri">End-to-end between Krotri users, including subjects and attachments. Routing headers stay visible. Others get ordinary email or, if you choose, an encrypted one-time link.</td>
               <td data-label="Proton">Enforced, including mail from other providers. Subject lines are not end-to-end encrypted.</td>
               <td data-label="Tuta">Tuta encrypts mail between accounts, including subjects and names. Addresses and dates stay visible. Others read encrypted mail via a password-protected link on Tuta’s site.</td>
               <td data-label="mailbox.org">Opt-in. Done on mailbox.org’s servers.</td>
@@ -294,7 +294,8 @@
           </tbody>
         </table>
         <p class="table-note">How Krotri handles outside mail</p>
-        <p>Without OpenPGP, mail servers can read messages in transit. Krotri scans incoming mail for spam and malware, then encrypts it to your public key. If you haven’t set up a key yet, Krotri uses your organization’s server key until yours is ready. <a href="privacy.html#app-mail">Mail privacy details</a></p>
+        <p>People without a key get ordinary email, which mail servers can read along the way. On the web, you can send them a one-time link instead. Your browser encrypts the message, and the link opens once and expires after 7 days. It can’t carry attachments, and anyone who can read that email can open the message, because the link contains its key.</p>
+        <p>Krotri scans incoming mail for spam and malware, then encrypts it to your public key. If you haven’t set up a key yet, Krotri uses your organization’s server key until yours is ready. <a href="privacy.html#app-mail">Mail privacy details</a></p>
         <p class="table-note">What’s still in development</p>
         <p>Krotri’s column describes the planned launch. We’re still working on hosted Calendar and Tasks, and calls. Encrypted Office editing in Drive will come after launch. See <a href="architecture.html">how our encryption works</a>, <a href="privacy.html#data">what each app encrypts</a>, and <a href="privacy.html#app-calendar">what stays visible for scheduling</a>.</p>
       </div>
@@ -440,7 +441,7 @@
         </div>
         <ul class="edge-list">
           <li><strong>Tuta and Aster</strong> encrypt calendar event times. Krotri keeps event times readable for scheduling.</li>
-          <li><strong>Proton, Tuta, and Aster</strong> encrypt mail between their own users automatically. In Krotri Mail, you turn on Encrypt when you write.</li>
+          <li><strong><a href="https://proton.me/support/password-protected-emails">Proton</a> and Tuta</strong> can protect a message to outsiders with a password that stays out of the email. Our one-time link contains its key, so anyone who can read that email can open the message.</li>
           <li><strong><a href="https://proton.me/meet">Proton Meet</a></strong> keeps calls encrypted end to end when guests join. Krotri calls with external guests use transport encryption only.</li>
           <li><strong>Proton</strong> has published independent security audits. Ours is still ahead.</li>
           <li><strong>Aster Mail</strong> includes 10&nbsp;GB and one custom domain <a href="https://astermail.org/pricing/">for free</a>. Its <a href="https://help.aster.me/articles/account-billing/plans-and-pricing">Family plan</a> shares 3 TB among up to six people. Ours shares 100&nbsp;GB.</li>
@@ -454,7 +455,7 @@
       <div class="wrap">
         <div class="section-heading">
           <h2 id="sources-title">Sources.</h2>
-          <p>We checked Proton, Tuta, mailbox.org, Fastmail, and Aster Mail against their own pages on 26 December 2026. We last reviewed Krotri’s column on 13 December 2026.</p>
+          <p>We checked Proton, Tuta, mailbox.org, Fastmail, and Aster Mail against their own pages on 26 December 2026. We last reviewed Krotri’s column on 13 December 2026, and its Email row on 31 December 2026.</p>
         </div>
         <ul class="source-list">
           <li>Krotri: <a href="pricing.html#plans">plans</a>, <a href="privacy.html#data">privacy by app</a>, <a href="https://github.com/Busnes-app/KyPost-Server/blob/main/docs/RUNNING.md">self-hosted mail</a>, <a href="https://github.com/Busnes-app/kyverify">Krotri Verify</a></li>

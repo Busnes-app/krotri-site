@@ -403,6 +403,7 @@ class EncryptionClaimTests(unittest.TestCase):
             "outside a vault", "non-vault files", "E2EE Vaults", "Not end-to-end: the server decrypts",
             "Each device gets its own app password", "separate master password",
             "Messages, files, and calls are end-to-end encrypted",
+            "Encrypt turned on", "urn on Encrypt", "without Encrypt",
         )
         for name in ("index.html", "pricing.html", "founders.html", "compare.html", "architecture.html", "privacy.html"):
             text = (ROOT / name).read_text(encoding="utf-8")
@@ -410,4 +411,7 @@ class EncryptionClaimTests(unittest.TestCase):
                 with self.subTest(page=name, claim=claim):
                     self.assertNotIn(claim, text)
             with self.subTest(page=name, claim="mail"):
-                self.assertRegex(text, r"Encrypt turned on|[Tt]urn on Encrypt")
+                self.assertRegex(text, r"(?i)mail between Krotri users|end-to-end between Krotri users|you send to other Krotri users, automatically")
+            with self.subTest(page=name, claim="one-time link"):
+                self.assertIn("one-time link", text)
+                self.assertRegex(text, r"anyone who can read that email can open the message")
