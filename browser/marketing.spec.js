@@ -56,7 +56,7 @@ for (const width of [390, 960, 1280]) {
   test(`comparison keeps each answer with its provider at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.goto('/compare.html');
-    const providers = ['Krotri', 'Proton', 'Tuta', 'mailbox.org', 'Fastmail', 'Aster Mail'];
+    const providers = ['Krotri', 'Proton', 'Tuta', 'mailbox.org', 'Fastmail', 'Aster Mail', 'Secria Mail'];
     const tables = page.locator('main table');
     await expect(tables).toHaveCount(4);
     for (const table of await tables.all()) {
@@ -68,12 +68,16 @@ for (const width of [390, 960, 1280]) {
     }
     const freeTier = page.locator('#prices tbody tr').first();
     await expect(freeTier.locator('th')).toHaveText('Free tier');
-    await expect(freeTier.getByRole('img')).toHaveText(['✕', '✓', '✓', '✕', '✕', '✓']);
+    await expect(freeTier.getByRole('img')).toHaveText(['✕', '✓', '✓', '✕', '✕', '✓', '✓']);
     const aster = page.locator('#apps td[data-label="Aster Mail"]');
     await expect(aster.getByRole('img', { name: 'Yes' })).toHaveText(Array(4).fill('✓'));
     await expect(aster.getByRole('img', { name: 'No' })).toHaveText(Array(4).fill('✕'));
     await expect(aster.filter({ hasText: 'Public beta' })).toBeVisible();
     await expect(aster.filter({ hasText: 'In the Calendar beta' })).toBeVisible();
+    const secria = page.locator('#apps td[data-label="Secria Mail"]');
+    await expect(secria.getByRole('img', { name: 'Yes' })).toHaveText(Array(4).fill('✓'));
+    await expect(secria.getByRole('img', { name: 'No' })).toHaveText(Array(3).fill('✕'));
+    await expect(secria.filter({ hasText: 'Early access' })).toBeVisible();
     await expect(page.locator('td').filter({ hasText: /^(Yes|No)\b/ })).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   });

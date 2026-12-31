@@ -285,8 +285,8 @@
             </tr>
             <tr>
               <th scope="row">Mail encryption</th>
-              <td data-label="What it does">Every account gets its own OpenPGP key, held in your browser. Incoming mail is encrypted to your key as it arrives. Turn on Encrypt when you write to another Krotri user and the message is end-to-end encrypted, including its subject and attachments.</td>
-              <td data-label="Where it stops">Mail you send without Encrypt, or to people without a key, travels as ordinary email. Mail to outside addresses carries no attachments; create a link in Drive and paste it in instead. Anyone who can read the message can open the file, because the link contains its key. You can’t send files at all until 7 days after your first payment. Mail from outside is readable to the servers that carry it before it reaches us. Routing details, and sometimes the subject line, stay visible.</td>
+              <td data-label="What it does">Every account gets its own OpenPGP key, held in your browser. Incoming mail is encrypted to your key as it arrives. Mail between Krotri users is end-to-end encrypted automatically, including its subject and attachments. For people without a key, you can send an encrypted one-time link from the web app.</td>
+              <td data-label="Where it stops">People without a key get ordinary email unless you choose a one-time link. The link opens once, expires after 7 days, and contains its key, so anyone who can read that email can open the message. Mail to outside addresses carries no attachments; create a link in Drive and paste it in instead. Anyone who can read the message can open the file, because the link contains its key. You can’t send files at all until 7 days after your first payment. Mail from outside is readable to the servers that carry it before it reaches us. Routing details, and sometimes the subject line, stay visible.</td>
             </tr>
             <tr>
               <th scope="row">Notes encryption</th>
@@ -393,7 +393,7 @@
         <div class="question-list">
           <details>
             <summary>Is everything end-to-end encrypted?</summary>
-            <p>Not everything — here’s the exact breakdown. End-to-end encrypted: mail you send to Krotri users with Encrypt turned on, contacts, calendar and task details, notebooks, Drive files, chat messages and files, and password vault contents. Calls between members are designed to be end-to-end encrypted, but calls with outside guests are encrypted in transit only. Details such as event times, room names, and file sizes stay readable so the apps can work. Mail sent without Encrypt, and mail from outside Krotri, travels as ordinary email, and incoming mail is encrypted to your key as soon as it arrives.</p>
+            <p>Not everything — here’s the exact breakdown. End-to-end encrypted: mail between Krotri users, contacts, calendar and task details, notebooks, Drive files, chat messages and files, and password vault contents. Calls between members are designed to be end-to-end encrypted, but calls with outside guests are encrypted in transit only. Details such as event times, room names, and file sizes stay readable so the apps can work. Mail to people without a key travels as ordinary email unless you send an encrypted one-time link instead. Mail from outside Krotri usually arrives as ordinary email, and we encrypt it to your key as soon as it arrives.</p>
           </details>
           <details>
             <summary>Can I use my phone’s calendar app?</summary>
