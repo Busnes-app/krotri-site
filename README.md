@@ -28,6 +28,10 @@ The generator executes ky-ui's build helper, so use a reviewed checkout. It pres
 
 Pushes to `main` run the test suite and deploy the allowlisted static files to GitHub Pages via [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml).
 
+## Promo card page
+
+`krotri14.html` is the page behind the printed cards, at `krotri.com/KROTRI14` and `krotri.com/krotri14`. It is linked from no other page, carries `noindex` and is not in the sitemap. Its button hands the code to the trial signup, where billing decides whether it still works.
+
 ## Contact
 
 - Support: `support@krotri.com`
